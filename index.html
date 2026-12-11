@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>3-Month Feminine Sculpting & Fat Loss Plan</title>
+  <title>3-Month Feminine Sculpting & Fat Loss Plan v11.0</title>
 
   <!-- Cross-Platform PWA Meta Tags (iOS Safari, Android Chrome, HarmonyOS Browser) -->
   <meta name="application-name" content="3-Month Feminine Sculpting & Fat Loss Plan" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Feminine Sculpt" />
-  <meta name="description" content="โปรแกรมปั้นหุ่นผู้หญิง ลดไขมันหน้าท้อง และลดขนาดกล้ามเนื้อคอ 3 เดือน พร้อมภาพท่าทางจาก Infographic ต้นฉบับและระบบจับเวลาเสียง" />
+  <meta name="description" content="โปรแกรมปั้นหุ่นผู้หญิง ลดไขมันหน้าท้อง และลดขนาดกล้ามเนื้อคอ 3 เดือน พร้อมเสียงพากย์โค้ชภาษาไทยและระบบจับเวลาอัจฉริยะ" />
 
   <!-- Dynamic Favicon & Apple Touch Icons -->
   <link id="dynamic-favicon" rel="icon" type="image/png" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23f43f5e'/><path d='M32 25 C45 45, 45 55, 32 75 M68 25 C55 45, 55 55, 68 75' stroke='white' stroke-width='8' stroke-linecap='round' fill='none'/></svg>" />
@@ -50,7 +50,7 @@
       color: #1F2937;
       -webkit-tap-highlight-color: transparent;
       overscroll-behavior-y: none;
-      padding-bottom: 5.25rem;
+      padding-bottom: 5.5rem;
     }
     .no-scrollbar::-webkit-scrollbar {
       display: none;
@@ -58,6 +58,13 @@
     .no-scrollbar {
       -ms-overflow-style: none;
       scrollbar-width: none;
+    }
+    @keyframes pulseRing {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.03); }
+    }
+    .timer-active-ring {
+      animation: pulseRing 1.5s infinite ease-in-out;
     }
   </style>
 </head>
@@ -81,7 +88,7 @@
             <h1 class="text-sm sm:text-base font-bold text-gray-800 leading-tight truncate">
               3-Month Feminine Sculpting & Fat Loss Plan
             </h1>
-            <span class="px-1.5 py-0.5 text-[10px] font-bold rounded-full bg-rose-100 text-rose-700 shrink-0">v10.0</span>
+            <span class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-gradient-to-r from-rose-500 to-purple-600 text-white shrink-0 shadow-2xs">v11.0</span>
           </div>
           <p id="header-user-profile" class="text-[11px] text-gray-500 truncate">
             ปั้นหุ่นผู้หญิง ลดหน้าท้อง & ลดลำคอ • อายุ 30 ปี | 159 ซม. | 70 กก.
@@ -89,15 +96,19 @@
         </div>
       </div>
 
-      <!-- Compact Action Buttons (Zero Upload UI) -->
+      <!-- Compact Action Buttons -->
       <div class="flex items-center gap-1.5 shrink-0">
         <button onclick="openOnboardingModal(true)" title="แก้ไขข้อมูลส่วนตัว"
           class="h-10 px-2.5 rounded-xl text-xs font-semibold bg-rose-50 text-rose-700 active:scale-95 border border-rose-200 transition flex items-center gap-1">
           <span>👤</span> <span class="hidden sm:inline">ข้อมูลส่วนตัว</span>
         </button>
-        <button id="btn-toggle-sound" onclick="toggleSound()" title="เปิด/ปิดเสียง"
+        <button id="btn-toggle-voice" onclick="toggleVoiceCoach()" title="เปิด/ปิดเสียงพากย์โค้ช"
+          class="h-10 px-2.5 rounded-xl text-xs font-semibold bg-purple-50 text-purple-700 active:scale-95 border border-purple-200 transition flex items-center gap-1">
+          <span id="voice-icon">🗣️</span> <span id="voice-label" class="hidden sm:inline">โค้ชพากย์</span>
+        </button>
+        <button id="btn-toggle-sound" onclick="toggleSound()" title="เปิด/ปิดเสียงนาฬิกา"
           class="h-10 px-2.5 rounded-xl text-xs font-semibold bg-teal-50 text-teal-700 active:scale-95 border border-teal-200 transition flex items-center gap-1">
-          <span id="sound-icon">🔊</span> <span id="sound-label" class="hidden sm:inline">เปิดเสียง</span>
+          <span id="sound-icon">🔊</span> <span id="sound-label" class="hidden sm:inline">เสียงติ๊ก</span>
         </button>
         <button id="btn-install-app" onclick="openInstallModal()" title="ติดตั้งลงมือถือ"
           class="h-10 px-3 rounded-xl text-xs font-bold bg-gradient-to-r from-rose-500 to-pink-600 text-white active:scale-95 shadow-xs transition flex items-center gap-1">
@@ -113,8 +124,10 @@
     <!-- Compact 3-Month Phase Selector -->
     <section class="bg-white rounded-2xl p-3 shadow-xs border border-rose-100">
       <div class="flex items-center justify-between gap-2 mb-2">
-        <span class="text-[11px] font-bold text-rose-600">🌸 เป้าหมาย 3 เดือน (12 สัปดาห์)</span>
-        <span class="text-[10px] font-medium text-gray-500">ภาพท่าฝึกจาก Infographic ต้นฉบับทั้ง 7 วัน</span>
+        <span class="text-[11px] font-bold text-rose-600">🌸 เป้าหมาย 3 เดือน (12 สัปดาห์ / 84 วัน)</span>
+        <span id="phase-tip-badge" class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-rose-50 text-rose-700">
+          โฟกัสเดือน 1: ปรับสมดุล & ลดบวมน้ำ
+        </span>
       </div>
       <div class="grid grid-cols-3 gap-1.5">
         <button onclick="selectPhase(1)" id="phase-card-1"
@@ -136,22 +149,22 @@
     </section>
 
     <!-- ========================================================= -->
-    <!-- TAB 1: WORKOUT TIMER & 7-DAY SCHEDULE (CROPPED REAL IMAGES)-->
+    <!-- TAB 1: WORKOUT TIMER & 7-DAY SCHEDULE (v11.0 STUDIO)      -->
     <!-- ========================================================= -->
     <div id="tab-workout" class="space-y-4">
 
       <!-- Active Workout & Timer Card -->
       <section id="timer-studio" class="bg-gradient-to-br from-slate-900 via-slate-800 to-rose-950 text-white rounded-3xl p-4 shadow-lg border border-rose-400/30 space-y-3">
         <!-- Top Status Bar -->
-        <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
           <div class="flex items-center gap-1.5 min-w-0">
-            <span class="w-2 h-2 rounded-full bg-rose-400 shrink-0"></span>
+            <span id="timer-live-dot" class="w-2.5 h-2.5 rounded-full bg-rose-400 shrink-0"></span>
             <span id="timer-status-badge" class="text-[11px] font-semibold text-rose-200 truncate">
               พร้อมฝึก • แตะท่าด้านล่างเพื่อเริ่ม
             </span>
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
-            <button onclick="testAudioSystem()" class="px-2 py-1 rounded-lg bg-white/10 active:bg-white/20 text-[11px] font-medium text-amber-200">
+            <button onclick="testAudioSystem()" class="px-2.5 py-1 rounded-lg bg-white/10 active:bg-white/20 text-[11px] font-medium text-amber-200">
               🔔 เทสเสียง
             </button>
             <label class="flex items-center gap-1 bg-amber-500/20 text-amber-200 border border-amber-400/30 px-2 py-1 rounded-lg text-[11px] cursor-pointer">
@@ -161,7 +174,7 @@
           </div>
         </div>
 
-        <!-- Infographic Exercise Pose Card -->
+        <!-- Exercise Pose Visual Card (Auto-Crop Infographic OR Crisp Custom Illustration) -->
         <div class="bg-white rounded-2xl overflow-hidden border border-white/20 shadow-inner text-gray-800">
           <div class="px-3 py-1.5 bg-rose-50/90 border-b border-rose-100 flex items-center justify-between gap-2">
             <span id="timer-rhythm-cue" class="text-[11px] font-bold text-rose-700 truncate">
@@ -173,15 +186,31 @@
           </div>
 
           <div id="trainer-pose-stage" class="w-full h-52 sm:h-60 flex items-center justify-center p-2 bg-white relative">
-            <!-- Real Cropped Infographic Pose Rendered Automatically by JS -->
+            <!-- Rendered dynamically by JS -->
           </div>
 
-          <div class="px-3 py-1.5 bg-slate-100 border-t border-gray-200 flex items-center justify-between text-[11px] text-gray-600">
-            <span>🖼️ ภาพท่าฝึกตัดจาก Infographic ต้นฉบับทั้ง 7 วัน</span>
-            <label class="flex items-center gap-1 cursor-pointer font-medium text-gray-700">
-              <input type="checkbox" id="chk-tick-every-sec" checked class="accent-rose-500" />
-              <span>เสียงติ๊กทุกวิ</span>
-            </label>
+          <!-- Audio & Rest Duration Controls Strip -->
+          <div class="px-3 py-2 bg-slate-100 border-t border-gray-200 flex items-center justify-between gap-2 flex-wrap text-[11px] text-gray-700">
+            <div class="flex items-center gap-3">
+              <label class="flex items-center gap-1 cursor-pointer font-medium">
+                <input type="checkbox" id="chk-tick-every-sec" checked class="accent-rose-500" />
+                <span>เสียงติ๊กทุกวิ</span>
+              </label>
+              <label class="flex items-center gap-1 cursor-pointer font-medium">
+                <input type="checkbox" id="chk-voice-coach" checked onchange="syncVoiceCheckbox()" class="accent-purple-600" />
+                <span>เสียงโค้ชไทย</span>
+              </label>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <span class="text-gray-500 font-medium">เวลาพัก:</span>
+              <select id="sel-rest-seconds" onchange="saveRestPreference()"
+                class="bg-white border border-gray-300 rounded-lg px-2 py-0.5 text-[11px] font-bold text-gray-800">
+                <option value="15">15 วิ</option>
+                <option value="30" selected>30 วิ</option>
+                <option value="45">45 วิ</option>
+                <option value="60">60 วิ</option>
+              </select>
+            </div>
           </div>
         </div>
 
@@ -190,7 +219,7 @@
           <div>
             <div class="flex items-center justify-between gap-2">
               <h2 id="timer-ex-title" class="text-base sm:text-lg font-bold text-white leading-snug">
-                สะพานละโพก (Glute Bridges)
+                สะพานสะโพก (Glute Bridges)
               </h2>
               <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-teal-500/25 text-teal-200 border border-teal-400/30 shrink-0">
                 เซต <span id="timer-set-display">1/3</span>
@@ -203,21 +232,27 @@
 
           <!-- Big Clock + Touch Buttons Row -->
           <div class="flex items-center gap-3">
-            <div id="timer-clock-circle" class="w-24 h-24 shrink-0 rounded-full border-4 border-rose-400 bg-black/40 flex flex-col items-center justify-center">
+            <div id="timer-clock-circle" class="w-24 h-24 shrink-0 rounded-full border-4 border-rose-400 bg-black/40 flex flex-col items-center justify-center transition-all">
               <span id="timer-phase-label" class="text-[10px] font-semibold text-rose-300">เวลาฝึก</span>
               <span id="timer-digits" class="text-2xl font-bold tabular-nums text-white leading-none my-0.5">00:45</span>
               <span id="timer-target-display" class="text-[10px] text-gray-400">00:45</span>
             </div>
 
             <div class="flex-1 space-y-2">
-              <button id="btn-timer-start" onclick="startOrResumeTimer()"
-                class="w-full h-12 rounded-2xl bg-gradient-to-r from-rose-500 to-pink-600 active:scale-[0.99] text-white font-bold text-sm shadow-md flex items-center justify-center gap-2">
-                <span>▶️</span> <span id="btn-start-label">เริ่มจับเวลา</span>
-              </button>
+              <div class="flex gap-1.5">
+                <button id="btn-timer-start" onclick="startOrResumeTimer()"
+                  class="flex-1 h-12 rounded-2xl bg-gradient-to-r from-rose-500 to-pink-600 active:scale-[0.99] text-white font-bold text-sm shadow-md flex items-center justify-center gap-2">
+                  <span>▶️</span> <span id="btn-start-label">เริ่มจับเวลา</span>
+                </button>
+                <button onclick="addExtraTime(15)" title="เพิ่มเวลา +15 วินาที"
+                  class="h-12 px-3 rounded-2xl bg-white/15 active:bg-white/25 text-amber-200 border border-white/15 font-bold text-xs shrink-0">
+                  +15วิ
+                </button>
+              </div>
               <div class="grid grid-cols-3 gap-1.5">
                 <button onclick="pauseTimer()"
                   class="h-10 rounded-xl bg-white/10 active:bg-white/20 text-white text-xs font-semibold">
-                  ⏸️ พัก
+                  ⏸️ พักชั่วคราว
                 </button>
                 <button onclick="resetCurrentTimer()"
                   class="h-10 rounded-xl bg-white/10 active:bg-white/20 text-white text-xs font-semibold">
@@ -225,7 +260,7 @@
                 </button>
                 <button onclick="skipToNextSetOrFinish()"
                   class="h-10 rounded-xl bg-teal-500/25 active:bg-teal-500/40 text-teal-200 border border-teal-400/30 text-xs font-semibold">
-                  ⏭️ ถัดไป
+                  ⏭️ เซตถัดไป
                 </button>
               </div>
             </div>
@@ -615,7 +650,7 @@
   </div>
 
   <!-- ========================================================= -->
-  <!-- JAVASCRIPT LOGIC: AUTOMATIC REAL IMAGE CROP + TIMER       -->
+  <!-- JAVASCRIPT LOGIC: v11.0 VOICE COACH + REAL CROP + TIMER   -->
   <!-- ========================================================= -->
   <script>
     // -----------------------------------------------------------
@@ -668,7 +703,7 @@
         if (appleIcon) appleIcon.href = iconDataUrl;
 
         const manifestObj = {
-          name: '3-Month Feminine Sculpting & Fat Loss Plan',
+          name: '3-Month Feminine Sculpting & Fat Loss Plan v11',
           short_name: 'Feminine Sculpt',
           start_url: '.',
           display: 'standalone',
@@ -706,22 +741,22 @@
     }
 
     // -----------------------------------------------------------
-    // 2. AUTOMATIC REAL INFOGRAPHIC CROP ENGINE (ZERO USER UPLOAD)
+    // 2. AUTOMATIC REAL INFOGRAPHIC CROP + VECTOR FALLBACK ENGINE
     // -----------------------------------------------------------
     const CROPPED_REAL_POSES = {};
 
     const DAY_SOURCE_CANDIDATES = {
-      1: ['images/day1.jpg', 'images/day1.png', 'Screenshot 2026-12-09 004154.jpg', 'Screenshot 2026-12-09 004154_2.jpg', 'image_52802b.jpg', 'Screenshot 2026-12-08 160927_3.png'],
-      2: ['images/day2.jpg', 'images/day2.png', 'Screenshot 2026-12-09 004202.jpg', 'Screenshot 2026-12-09 004202_2.jpg', 'image_528047.jpg', 'Screenshot 2026-12-08 160934_3.png'],
-      3: ['images/day3.jpg', 'images/day3.png', 'image_52804e.png', 'Screenshot 2026-12-08 160939_3.png'],
-      4: ['images/day4.jpg', 'images/day4.png', 'Screenshot 2026-12-09 004222.png', 'Screenshot 2026-12-09 004222_2.png', 'image_528086.png', 'Screenshot 2026-12-08 160956_3.png'],
-      5: ['images/day5.jpg', 'images/day5.png', 'Screenshot 2026-12-09 004229.jpg', 'Screenshot 2026-12-09 004229_2.jpg', 'image_52808c.png', 'Screenshot 2026-12-08 161002_3.png'],
-      6: ['images/day6.jpg', 'images/day6.png', 'Screenshot 2026-12-09 004236.png', 'Screenshot 2026-12-09 004236_2.png', 'image_5280a8.png', 'Screenshot 2026-12-08 161007_3.png'],
-      7: ['images/day7.jpg', 'images/day7.png', 'Screenshot 2026-12-09 004241.png', 'Screenshot 2026-12-09 004241_2.png', 'image_5280c4.png', 'Screenshot 2026-12-08 161028_3.png']
+      1: ['images/day1.jpg', 'images/day1.png'],
+      2: ['images/day2.jpg', 'images/day2.png'],
+      3: ['images/day3.jpg', 'images/day3.png'],
+      4: ['images/day4.jpg', 'images/day4.png'],
+      5: ['images/day5.jpg', 'images/day5.png'],
+      6: ['images/day6.jpg', 'images/day6.png'],
+      7: ['images/day7.jpg', 'images/day7.png']
     };
 
     const INFOGRAPHIC_POSE_CROPS = {
-      glute_bridge:   { day: 1, title: 'สะพานละโพก (Glute Bridges)', x: 0.03, y: 0.17, w: 0.42, h: 0.24 },
+      glute_bridge:   { day: 1, title: 'สะพานสะโพก (Glute Bridges)', x: 0.03, y: 0.17, w: 0.42, h: 0.24 },
       donkey_kick:    { day: 1, title: 'ดองกี้คิก (Donkey Kicks)', x: 0.03, y: 0.41, w: 0.42, h: 0.27 },
       curtsy_lunge:   { day: 1, title: 'เคิร์ตซีลันจ์ (Curtsy Lunges)', x: 0.05, y: 0.69, w: 0.36, h: 0.29 },
       stomach_vacuum: { day: 2, title: 'แขม่วท้อง (Stomach Vacuums)', x: 0.03, y: 0.17, w: 0.42, h: 0.24 },
@@ -835,6 +870,58 @@
       return map[pose] || 'ปั้นสัดส่วนผู้หญิง';
     }
 
+    // Crisp Visual SVG Pose Artwork Fallback when external JPG cards are not yet uploaded
+    function renderVectorPoseIllustration(poseKey, title) {
+      const floorPose = ['glute_bridge', 'bicycle_crunch', 'clamshell', 'hip_thrust', 'plank', 'seated_fold'].includes(poseKey);
+      const quadPose = ['donkey_kick', 'stomach_vacuum', 'cat_cow', 'fire_hydrant', 'bird_dog'].includes(poseKey);
+      const seatedPose = ['neck_stretch', 'chin_tuck', 'neck_release', 'mobility_flow'].includes(poseKey);
+
+      let figureSVG = '';
+      if (floorPose) {
+        figureSVG = `
+          <line x1="30" y1="125" x2="250" y2="125" stroke="#FDA4AF" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="65" cy="112" r="11" fill="#F43F5E"/>
+          <path d="M76 116 L132 94 L165 122 L205 122" stroke="#1E293B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <path d="M132 94 L175 76" stroke="#0D9488" stroke-width="6" stroke-linecap="round"/>
+          <path d="M132 82 L132 64 M126 70 L132 64 L138 70" stroke="#E11D48" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        `;
+      } else if (quadPose) {
+        figureSVG = `
+          <line x1="30" y1="125" x2="250" y2="125" stroke="#FDA4AF" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="72" cy="76" r="11" fill="#F43F5E"/>
+          <path d="M84 82 L152 82 L152 122 M95 82 L95 122" stroke="#1E293B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <path d="M152 82 L198 62" stroke="#0D9488" stroke-width="7" stroke-linecap="round"/>
+          <path d="M192 50 L206 42 M198 40 L206 42 L203 50" stroke="#E11D48" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        `;
+      } else if (seatedPose) {
+        figureSVG = `
+          <line x1="55" y1="125" x2="225" y2="125" stroke="#FDA4AF" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="136" cy="48" r="12" fill="#F43F5E"/>
+          <path d="M140 60 L140 105 L110 122 M140 105 L170 122" stroke="#1E293B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <path d="M140 72 Q122 58 130 44 M140 74 L168 96" stroke="#0D9488" stroke-width="6" stroke-linecap="round" fill="none"/>
+          <path d="M114 48 Q112 36 122 32" stroke="#7C3AED" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+        `;
+      } else {
+        figureSVG = `
+          <line x1="55" y1="132" x2="225" y2="132" stroke="#FDA4AF" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="140" cy="34" r="11" fill="#F43F5E"/>
+          <path d="M140 46 L140 86 L118 128 M140 86 L165 128" stroke="#1E293B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <path d="M140 58 L116 78 M140 58 L164 78" stroke="#0D9488" stroke-width="6" stroke-linecap="round"/>
+          <path d="M140 94 L140 112 M134 106 L140 112 L146 106" stroke="#E11D48" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+        `;
+      }
+
+      return `
+        <div class="w-full h-full rounded-xl bg-gradient-to-b from-rose-50/60 to-white border border-rose-100 flex flex-col items-center justify-center p-2 text-center">
+          <svg viewBox="0 0 280 142" class="w-full max-h-28 overflow-visible">
+            ${figureSVG}
+          </svg>
+          <div class="text-xs font-bold text-gray-800 mt-1 line-clamp-1">${title}</div>
+          <div class="text-[10px] text-rose-600 font-medium">แตะเพื่อโหลดท่าฝึก & เริ่มจับเวลา</div>
+        </div>
+      `;
+    }
+
     function renderExercisePoseHTML(poseKey) {
       const croppedUrl = CROPPED_REAL_POSES[poseKey];
       const spec = INFOGRAPHIC_POSE_CROPS[poseKey] || { day: 1, title: poseKey };
@@ -845,12 +932,7 @@
             class="w-full h-full object-contain select-none pointer-events-none" />
         `;
       }
-      return `
-        <div class="w-full h-full rounded-xl bg-rose-50/40 border border-rose-100 flex flex-col items-center justify-center p-3 text-center">
-          <div class="text-xs font-bold text-rose-700">${spec.title}</div>
-          <div class="text-[11px] text-gray-500 mt-1">ภาพจากไฟล์ images/day${spec.day}.jpg</div>
-        </div>
-      `;
+      return renderVectorPoseIllustration(poseKey, spec.title);
     }
 
     // -----------------------------------------------------------
@@ -866,7 +948,7 @@
         exercises: [
           {
             id: 'd1_e1',
-            name: 'สะพานละโพก (Glute Bridges)',
+            name: 'สะพานสะโพก (Glute Bridges)',
             pose: 'glute_bridge',
             rhythmCue: 'ท่าฝึก: นอนหงาย ยกสะโพก เกร็งก้น',
             sets: 3,
@@ -1160,10 +1242,12 @@
     // -----------------------------------------------------------
     // 4. APPLICATION STATE & LOCALSTORAGE PERSISTENCE
     // -----------------------------------------------------------
-    const STORAGE_KEY = 'mtf_sculpt_plan_v4';
+    const STORAGE_KEY = 'mtf_sculpt_plan_v11';
 
     let appState = {
       hasOnboarded: false,
+      restSeconds: 30,
+      voiceCoachEnabled: true,
       profile: {
         name: 'โปรไฟล์ของฉัน',
         age: 30,
@@ -1186,7 +1270,7 @@
 
     function loadState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('mtf_sculpt_plan_v3') || localStorage.getItem('mtf_sculpt_plan_v2');
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('mtf_sculpt_plan_v4') || localStorage.getItem('mtf_sculpt_plan_v3');
         if (raw) {
           const parsed = JSON.parse(raw);
           appState = {
@@ -1214,6 +1298,15 @@
     function getTodayKey() {
       const d = new Date();
       return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+    }
+
+    function saveRestPreference() {
+      const sel = document.getElementById('sel-rest-seconds');
+      if (sel) {
+        appState.restSeconds = parseInt(sel.value, 10) || 30;
+        saveState();
+        showToast(`ตั้งเวลาพักระหว่างเซตเป็น ${appState.restSeconds} วินาทีแล้ว`, '⏱️');
+      }
     }
 
     // -----------------------------------------------------------
@@ -1343,11 +1436,59 @@
     }
 
     // -----------------------------------------------------------
-    // 6. SYNTHESIZED WEB AUDIO CLOCK & CHIME ENGINE + WAKE LOCK
+    // 6. v11.0 THAI VOICE COACH (TTS) + WEB AUDIO CLOCK ENGINE
     // -----------------------------------------------------------
     let audioCtx = null;
     let soundEnabled = true;
+    let voiceCoachEnabled = true;
     let wakeLockSentinel = null;
+
+    function speakThaiCoach(text) {
+      if (!voiceCoachEnabled) return;
+      try {
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(text);
+          utter.lang = 'th-TH';
+          utter.rate = 1.05;
+          utter.pitch = 1.08;
+          window.speechSynthesis.speak(utter);
+        }
+      } catch (e) {}
+    }
+
+    function toggleVoiceCoach() {
+      voiceCoachEnabled = !voiceCoachEnabled;
+      appState.voiceCoachEnabled = voiceCoachEnabled;
+      saveState();
+      updateVoiceCoachUI();
+      if (voiceCoachEnabled) {
+        speakThaiCoach('เปิดเสียงพากย์โค้ชภาษาไทยแล้วค่ะ');
+        showToast('เปิดเสียงพากย์โค้ชภาษาไทยแล้ว', '🗣️');
+      } else {
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        showToast('ปิดเสียงพากย์โค้ชแล้ว', '🤐');
+      }
+    }
+
+    function syncVoiceCheckbox() {
+      const chk = document.getElementById('chk-voice-coach');
+      if (chk) {
+        voiceCoachEnabled = chk.checked;
+        appState.voiceCoachEnabled = voiceCoachEnabled;
+        saveState();
+        updateVoiceCoachUI();
+      }
+    }
+
+    function updateVoiceCoachUI() {
+      const icon = document.getElementById('voice-icon');
+      const label = document.getElementById('voice-label');
+      const chk = document.getElementById('chk-voice-coach');
+      if (icon) icon.textContent = voiceCoachEnabled ? '🗣️' : '🤐';
+      if (label) label.textContent = voiceCoachEnabled ? 'โค้ชพากย์' : 'ปิดพากย์';
+      if (chk) chk.checked = voiceCoachEnabled;
+    }
 
     function unlockAudioContext() {
       if (!audioCtx) {
@@ -1457,7 +1598,7 @@
     function toggleSound() {
       soundEnabled = !soundEnabled;
       document.getElementById('sound-icon').textContent = soundEnabled ? '🔊' : '🔇';
-      document.getElementById('sound-label').textContent = soundEnabled ? 'เปิดเสียง' : 'ปิดเสียง';
+      document.getElementById('sound-label').textContent = soundEnabled ? 'เสียงติ๊ก' : 'ปิดเสียง';
       if (soundEnabled) {
         playStartSound();
         showToast('เปิดระบบเสียงนาฬิกาและกระดิ่งแจ้งเตือนแล้ว', '🔊');
@@ -1469,15 +1610,16 @@
     function testAudioSystem() {
       soundEnabled = true;
       document.getElementById('sound-icon').textContent = '🔊';
-      document.getElementById('sound-label').textContent = 'เปิดเสียง';
+      document.getElementById('sound-label').textContent = 'เสียงติ๊ก';
       playClockTickSound(false);
       setTimeout(() => playClockTickSound(true), 250);
       setTimeout(() => playCompletionChime(), 500);
-      showToast('ทดสอบเสียงนาฬิกาเดิน & เสียงกระดิ่งจบเซตสำเร็จ!', '🔔');
+      speakThaiCoach('พร้อมเริ่มฝึกแล้วค่ะ ลุยเลย');
+      showToast('ทดสอบเสียงนาฬิกา กระดิ่ง และเสียงโค้ชภาษาไทยสำเร็จ!', '🔔');
     }
 
     // -----------------------------------------------------------
-    // 7. REAL-TIME WORKOUT TIMER ENGINE
+    // 7. REAL-TIME WORKOUT TIMER ENGINE (v11.0 ENHANCED)
     // -----------------------------------------------------------
     let timerState = {
       dayNum: 1,
@@ -1538,6 +1680,13 @@
       }
     }
 
+    function addExtraTime(extraSec) {
+      timerState.remainingSeconds += extraSec;
+      timerState.totalSecondsForPhase += extraSec;
+      updateTimerUI();
+      showToast(`เพิ่มเวลา +${extraSec} วินาที`, '⏱️');
+    }
+
     function startOrResumeTimer() {
       if (!timerState.exercise) {
         const defaultDay = WORKOUT_PLAN.find(d => d.day === appState.selectedDay) || WORKOUT_PLAN[0];
@@ -1554,6 +1703,12 @@
       timerState.isRunning = true;
       requestScreenWakeLock();
       playStartSound();
+
+      if (!timerState.isResting) {
+        const cleanName = timerState.exercise.name.split('(')[0].trim();
+        speakThaiCoach(`เริ่มท่า ${cleanName} เซตที่ ${timerState.currentSet}`);
+      }
+
       updateTimerUI();
 
       timerState.intervalId = setInterval(() => {
@@ -1562,6 +1717,9 @@
           const tickEverySec = document.getElementById('chk-tick-every-sec').checked;
           if (timerState.remainingSeconds <= 5) {
             playClockTickSound(true);
+            if (timerState.remainingSeconds === 5) {
+              speakThaiCoach('5 วินาทีสุดท้ายค่ะ');
+            }
           } else if (tickEverySec) {
             playClockTickSound(false);
           }
@@ -1607,13 +1765,15 @@
       pauseTimer();
       playCompletionChime();
       const isFastDemo = document.getElementById('chk-fast-demo').checked;
+      const preferredRest = parseInt(document.getElementById('sel-rest-seconds')?.value, 10) || appState.restSeconds || 30;
 
       if (!timerState.isResting) {
         if (timerState.currentSet < timerState.totalSets) {
           timerState.isResting = true;
-          const restSec = isFastDemo ? 3 : 30;
+          const restSec = isFastDemo ? 3 : preferredRest;
           timerState.remainingSeconds = restSec;
           timerState.totalSecondsForPhase = restSec;
+          speakThaiCoach(`ครบเซตที่ ${timerState.currentSet} แล้ว พักหายใจ ${restSec} วินาทีค่ะ`);
           showToast(`ครบเซตที่ ${timerState.currentSet} แล้ว! พักหายใจ ${restSec} วินาที`, '🔔');
           updateTimerUI();
           startOrResumeTimer();
@@ -1624,6 +1784,7 @@
           saveState();
           renderExercisesForDay(appState.selectedDay);
           updateDayCompletionBadge();
+          speakThaiCoach('เก่งมากค่ะ ฝึกท่านี้ครบทุกเซตแล้ว');
           showToast(`ยอดเยี่ยม! ฝึกท่า "${timerState.exercise.name}" ครบทุกเซตแล้ว 🎉`, '🏆');
           document.getElementById('timer-status-badge').textContent = 'สำเร็จครบทุกเซต! 🎉';
           document.getElementById('timer-phase-label').textContent = 'เสร็จสิ้น';
@@ -1654,6 +1815,7 @@
       const progEl = document.getElementById('timer-progress-text');
       const circleEl = document.getElementById('timer-clock-circle');
       const startLabelEl = document.getElementById('btn-start-label');
+      const liveDotEl = document.getElementById('timer-live-dot');
 
       digitsEl.textContent = formatMMSS(timerState.remainingSeconds);
       setEl.textContent = `${timerState.currentSet}/${timerState.totalSets}`;
@@ -1661,19 +1823,21 @@
       if (timerState.isResting) {
         phaseEl.textContent = 'พักเซต';
         phaseEl.className = 'text-[10px] font-semibold text-teal-300';
-        circleEl.className = 'w-24 h-24 shrink-0 rounded-full border-4 border-teal-400 bg-teal-950/50 flex flex-col items-center justify-center';
+        circleEl.className = `w-24 h-24 shrink-0 rounded-full border-4 border-teal-400 bg-teal-950/50 flex flex-col items-center justify-center ${timerState.isRunning ? 'timer-active-ring' : ''}`;
       } else {
         phaseEl.textContent = 'เวลาฝึก';
         phaseEl.className = 'text-[10px] font-semibold text-rose-300';
-        circleEl.className = 'w-24 h-24 shrink-0 rounded-full border-4 border-rose-400 bg-black/40 flex flex-col items-center justify-center';
+        circleEl.className = `w-24 h-24 shrink-0 rounded-full border-4 border-rose-400 bg-black/40 flex flex-col items-center justify-center ${timerState.isRunning ? 'timer-active-ring' : ''}`;
       }
 
       if (timerState.isRunning) {
+        liveDotEl.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping shrink-0';
         statusEl.textContent = timerState.isResting ? 'กำลังพักระหว่างเซต...' : 'กำลังจับเวลาฝึก...';
         statusEl.className = 'text-[11px] font-semibold text-emerald-300 truncate';
         progEl.textContent = timerState.remainingSeconds <= 5 ? 'ใกล้ครบเวลาแล้ว!' : 'นาฬิกากำลังเดิน';
         startLabelEl.textContent = 'กำลังจับเวลา...';
       } else {
+        liveDotEl.className = 'w-2.5 h-2.5 rounded-full bg-rose-400 shrink-0';
         statusEl.textContent = 'พร้อมฝึก • แตะปุ่มเริ่มจับเวลา';
         statusEl.className = 'text-[11px] font-semibold text-rose-200 truncate';
         progEl.textContent = 'กดเริ่มจับเวลาเพื่อเริ่มต้น';
@@ -1707,6 +1871,14 @@
     function selectPhase(phaseNum) {
       appState.selectedPhase = phaseNum;
       saveState();
+      const tips = {
+        1: 'โฟกัสเดือน 1: ปรับสมดุล ลดบวมน้ำ & ยืดคลายบ่าคอ',
+        2: 'โฟกัสเดือน 2: ปั้นก้นกลมกลึง & เพิ่มความกระชับรอบเอว',
+        3: 'โฟกัสเดือน 3: รีดไขมันหน้าท้องส่วนล่างให้หุ่นลีน & คอเรียว'
+      };
+      const tipBadge = document.getElementById('phase-tip-badge');
+      if (tipBadge) tipBadge.textContent = tips[phaseNum] || tips[1];
+
       [1, 2, 3].forEach(p => {
         const card = document.getElementById(`phase-card-${p}`);
         if (p === phaseNum) {
@@ -1840,6 +2012,7 @@
       saveState();
       renderExercisesForDay(appState.selectedDay);
       playCompletionChime();
+      speakThaiCoach(`ยินดีด้วยค่ะ บันทึกการฝึก ${dayObj.shortName} เรียบร้อยแล้ว`);
       showToast(`บันทึกความสำเร็จ ${dayObj.shortName} ลงในตาราง 3 เดือนแล้ว! 🎉`, '✅');
     }
 
@@ -2059,7 +2232,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `feminine-sculpting-backup-${getTodayKey()}.json`;
+      a.download = `feminine-sculpting-v11-backup-${getTodayKey()}.json`;
       a.click();
       URL.revokeObjectURL(url);
       showToast('ดาวน์โหลดไฟล์สำรองข้อมูลเรียบร้อยแล้ว', '⬇️');
@@ -2076,14 +2249,9 @@
             throw new Error('Invalid schema');
           }
           appState = {
-            hasOnboarded: imported.hasOnboarded !== undefined ? imported.hasOnboarded : true,
-            profile: imported.profile ? { ...appState.profile, ...imported.profile } : appState.profile,
-            selectedDay: imported.selectedDay || 1,
-            selectedPhase: imported.selectedPhase || 1,
-            completedExercises: imported.completedExercises || {},
-            challengeDays: imported.challengeDays || {},
-            measurements: imported.measurements,
-            dailyMeals: imported.dailyMeals || {}
+            ...appState,
+            ...imported,
+            profile: imported.profile ? { ...appState.profile, ...imported.profile } : appState.profile
           };
           saveState();
           applyPersonalizationToUI();
@@ -2176,6 +2344,15 @@
       generateAppIconsAndManifest();
       autoLoadAndCropAllDayCards();
       loadState();
+
+      voiceCoachEnabled = appState.voiceCoachEnabled !== undefined ? appState.voiceCoachEnabled : true;
+      updateVoiceCoachUI();
+
+      const selRest = document.getElementById('sel-rest-seconds');
+      if (selRest && appState.restSeconds) {
+        selRest.value = String(appState.restSeconds);
+      }
+
       applyPersonalizationToUI();
       selectPhase(appState.selectedPhase || 1);
       renderDayTabs();
