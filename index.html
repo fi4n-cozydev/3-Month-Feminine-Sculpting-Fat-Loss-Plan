@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>3-Month Feminine Sculpting & Fat Loss Plan v11.0</title>
+  <title>3-Month Feminine Sculpting & Fat Loss Plan v12.0.1</title>
 
   <!-- Cross-Platform PWA Meta Tags (iOS Safari, Android Chrome, HarmonyOS Browser) -->
   <meta name="application-name" content="3-Month Feminine Sculpting & Fat Loss Plan" />
@@ -88,7 +88,7 @@
             <h1 class="text-sm sm:text-base font-bold text-gray-800 leading-tight truncate">
               3-Month Feminine Sculpting & Fat Loss Plan
             </h1>
-            <span class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-gradient-to-r from-rose-500 to-purple-600 text-white shrink-0 shadow-2xs">v11.0</span>
+            <span class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-gradient-to-r from-rose-500 to-purple-600 text-white shrink-0 shadow-2xs">v12.0.1</span>
           </div>
           <p id="header-user-profile" class="text-[11px] text-gray-500 truncate">
             ปั้นหุ่นผู้หญิง ลดหน้าท้อง & ลดลำคอ • อายุ 30 ปี | 159 ซม. | 70 กก.
@@ -149,9 +149,23 @@
     </section>
 
     <!-- ========================================================= -->
-    <!-- TAB 1: WORKOUT TIMER & 7-DAY SCHEDULE (v11.0 STUDIO)      -->
+    <!-- TAB 1: WORKOUT TIMER & 7-DAY SCHEDULE (v12.0.1 STUDIO)    -->
     <!-- ========================================================= -->
     <div id="tab-workout" class="space-y-4">
+
+      <!-- Daily Workout Progress Bar Banner -->
+      <section class="bg-white rounded-2xl p-3.5 border border-rose-100 shadow-xs space-y-2">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-bold text-gray-800 flex items-center gap-1.5">
+            <span>🔥</span> ความสำเร็จการฝึกวันนี้
+          </span>
+          <span id="workout-top-progress-text" class="text-xs font-bold text-rose-600">0% (0/3 ท่า)</span>
+        </div>
+        <div class="w-full h-3 bg-gray-100 rounded-full overflow-hidden p-0.5">
+          <div id="workout-top-progress-bar" class="h-full rounded-full bg-gradient-to-r from-rose-500 to-pink-500 transition-all duration-500" style="width: 0%"></div>
+        </div>
+        <p id="workout-top-progress-cue" class="text-[11px] text-gray-500">เริ่มต้นฝึกท่าแรกเพื่อเก็บแต้มความสำเร็จของวันนี้!</p>
+      </section>
 
       <!-- Active Workout & Timer Card -->
       <section id="timer-studio" class="bg-gradient-to-br from-slate-900 via-slate-800 to-rose-950 text-white rounded-3xl p-4 shadow-lg border border-rose-400/30 space-y-3">
@@ -310,6 +324,20 @@
     <!-- TAB 2: PROGRESS DASHBOARD (84 DAYS & BODY MEASUREMENTS)   -->
     <!-- ========================================================= -->
     <div id="tab-dashboard" class="hidden space-y-4">
+      <!-- Overall 84-Day Challenge Progress Bar Banner -->
+      <section class="bg-white rounded-2xl p-3.5 border border-purple-100 shadow-xs space-y-2">
+        <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-bold text-gray-800 flex items-center gap-1.5">
+            <span>🏆</span> ความคืบหน้าภารกิจปั้นหุ่น 3 เดือน (84 วัน)
+          </span>
+          <span id="dashboard-top-progress-text" class="text-xs font-bold text-purple-600">0% (0/84 วัน)</span>
+        </div>
+        <div class="w-full h-3 bg-gray-100 rounded-full overflow-hidden p-0.5">
+          <div id="dashboard-top-progress-bar" class="h-full rounded-full bg-gradient-to-r from-purple-500 via-pink-500 to-rose-500 transition-all duration-500" style="width: 0%"></div>
+        </div>
+        <p id="dashboard-top-progress-cue" class="text-[11px] text-gray-500">ทุกวันที่ฝึกครบจะช่วยให้เอวคอดและลำคอเรียวระหงขึ้นอย่างชัดเจน!</p>
+      </section>
+
       <!-- Personalized Profile Summary Banner -->
       <section class="bg-gradient-to-r from-rose-500 via-pink-500 to-purple-600 text-white rounded-3xl p-4 shadow-md space-y-2.5">
         <div class="flex items-start justify-between gap-2">
@@ -465,16 +493,40 @@
     </div>
 
     <!-- ========================================================= -->
-    <!-- TAB 3: DAILY NUTRITION & HYDRATION TRACKER                -->
+    <!-- TAB 3: DAILY NUTRITION & HYDRATION TRACKER (v12.0.1)      -->
     <!-- ========================================================= -->
     <div id="tab-nutrition" class="hidden space-y-4">
-      <section class="bg-white rounded-3xl p-4 border border-gray-200 shadow-xs space-y-3">
+      <!-- Top Daily Nutrition & Hydration Progress Bar Banner -->
+      <section class="bg-white rounded-2xl p-3.5 border border-teal-100 shadow-xs space-y-2">
         <div class="flex items-center justify-between gap-2">
+          <span class="text-xs font-bold text-gray-800 flex items-center gap-1.5">
+            <span>🥗</span> ความสำเร็จโภชนาการ & น้ำดื่มวันนี้
+          </span>
+          <span id="nutrition-top-progress-text" class="text-xs font-bold text-teal-600">0%</span>
+        </div>
+        <div class="w-full h-3 bg-gray-100 rounded-full overflow-hidden p-0.5">
+          <div id="nutrition-top-progress-bar" class="h-full rounded-full bg-gradient-to-r from-teal-500 to-emerald-500 transition-all duration-500" style="width: 0%"></div>
+        </div>
+        <p id="nutrition-top-progress-cue" class="text-[11px] text-gray-500">ทานครบ 4 มื้อ + ดื่มน้ำครบเป้าหมาย เพื่อลดบวมน้ำและเผาผลาญไขมัน</p>
+      </section>
+
+      <!-- Meal Randomizer & Daily Lock Control Card -->
+      <section class="bg-white rounded-3xl p-4 border border-gray-200 shadow-xs space-y-3">
+        <div class="flex items-start justify-between gap-2 flex-wrap">
           <div>
             <h3 id="nutrition-plan-heading" class="text-sm sm:text-base font-bold text-gray-800">🥗 แผนโภชนาการประจำวัน (~1,400–1,500 กิโลแคลอรี)</h3>
             <p class="text-xs text-gray-500 mt-0.5">เน้นโปรตีนไขมันต่ำ ใยอาหารสูง และลดโซเดียมลดบวมน้ำ</p>
           </div>
+          <span id="meal-total-kcal-badge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200 shrink-0">
+            รวม ~1,400 kcal
+          </span>
         </div>
+
+        <!-- Randomizer & Lock Status Bar -->
+        <div id="meal-lock-control-box" class="p-3 rounded-2xl bg-amber-50/80 border border-amber-200 space-y-2.5">
+          <!-- Rendered dynamically by JS based on lock status -->
+        </div>
+
         <div id="meal-checklist-container" class="space-y-2.5"></div>
       </section>
 
@@ -650,7 +702,7 @@
   </div>
 
   <!-- ========================================================= -->
-  <!-- JAVASCRIPT LOGIC: v11.0 VOICE COACH + REAL CROP + TIMER   -->
+  <!-- JAVASCRIPT LOGIC: v12.0.1 MEAL RANDOMIZER + VOICE COACH   -->
   <!-- ========================================================= -->
   <script>
     // -----------------------------------------------------------
@@ -703,7 +755,7 @@
         if (appleIcon) appleIcon.href = iconDataUrl;
 
         const manifestObj = {
-          name: '3-Month Feminine Sculpting & Fat Loss Plan v11',
+          name: '3-Month Feminine Sculpting & Fat Loss Plan v12.0.1',
           short_name: 'Feminine Sculpt',
           start_url: '.',
           display: 'standalone',
@@ -774,8 +826,8 @@
       plank:          { day: 6, title: 'แพลงก์ศอก (Forearm Plank)', x: 0.02, y: 0.23, w: 0.45, h: 0.19 },
       bird_dog:       { day: 6, title: 'ท่าเบิร์ด-ด็อก (Bird-Dog)', x: 0.02, y: 0.46, w: 0.46, h: 0.21 },
       cardio_jack:    { day: 6, title: 'คาร์ดิโอแรงกระแทกต่ำ / กระโดดตบ', x: 0.06, y: 0.68, w: 0.34, h: 0.30 },
-      neck_release:   { day: 7, title: 'ผ่อนคลายคอ & บ่า (Neck Release)', x: 0.10, y: 0.21, w: 0.80, h: 0.26 },
-      seated_fold:    { day: 7, title: 'พับตัวท่านั่ง & ท่าเด็ก', x: 0.06, y: 0.61, w: 0.88, h: 0.18 }
+      neck_release:   { day: 7, title: 'ผ่อนคลายคอ & บ่า (Deep Neck & Shoulder Release)', x: 0.10, y: 0.21, w: 0.80, h: 0.26 },
+      seated_fold:    { day: 7, title: 'พับตัวท่านั่ง & ท่าเด็ก (Seated Forward Fold)', x: 0.06, y: 0.61, w: 0.88, h: 0.18 }
     };
 
     function cropCardImageToPoseDataUrl(imgElement, cropSpec) {
@@ -870,7 +922,6 @@
       return map[pose] || 'ปั้นสัดส่วนผู้หญิง';
     }
 
-    // Crisp Visual SVG Pose Artwork Fallback when external JPG cards are not yet uploaded
     function renderVectorPoseIllustration(poseKey, title) {
       const floorPose = ['glute_bridge', 'bicycle_crunch', 'clamshell', 'hip_thrust', 'plank', 'seated_fold'].includes(poseKey);
       const quadPose = ['donkey_kick', 'stomach_vacuum', 'cat_cow', 'fire_hydrant', 'bird_dog'].includes(poseKey);
@@ -936,7 +987,7 @@
     }
 
     // -----------------------------------------------------------
-    // 3. 7-DAY WORKOUT PLAN DATA (19 EXERCISES)
+    // 3. 7-DAY WORKOUT PLAN DATA (ALL 20 EXERCISES COMPLETE)
     // -----------------------------------------------------------
     const WORKOUT_PLAN = [
       {
@@ -1098,151 +1149,257 @@
       {
         day: 5,
         shortName: 'วันที่ 5',
-        title: 'ปั้นสะโพก & ก้น (สไตล์นาฬิกาทราย)',
-        desc: 'เน้นสร้างส่วนโค้งเว้าช่วงล่างให้ชัดเจน ตัดกับรอบเอวที่เล็กลง',
+        title: 'ปั้นก้น & กระชับช่วงล่างเต็มรูปแบบ',
+        desc: 'สร้างความกลมกลึงให้ก้นและกระชับต้นขาด้านในให้เรียวสวยรับกับเอวที่คอดลง',
         badgeColor: 'bg-rose-100 text-rose-800',
         exercises: [
           {
             id: 'd5_e1',
             name: 'ฮิปทรัสต์ (Hip Thrusts)',
             pose: 'hip_thrust',
-            rhythmCue: 'ท่าฝึก: พิงหลังบนเบาะ ยกสะโพก ใส่ยางยืดที่ต้นขา',
+            rhythmCue: 'ท่าฝึก: วางแผ่นหลังบนโซฟา/ม้านั่ง ดันสะโพกขึ้นสุด',
             sets: 3,
             repsText: '3 เซต × 15 ครั้ง',
             secondsPerSet: 45,
-            instructions: 'พิงหลังส่วนบนกับขอบโซฟาหรือม้านั่ง (สวมยางยืดรอบต้นขาถ้ามี) ดันสะโพกขึ้นจนขนานพื้น เกร็งก้นแน่นแล้วค่อยๆ ลดลง'
+            instructions: 'วางสะบักบนขอบโซฟาหรือม้านั่ง ชันเข่า 90 องศา ดันสะโพกขึ้นจนขนานพื้น เกร็งก้นค้างไว้ 1 วินาทีแล้วผ่อนลงช้าๆ'
           },
           {
             id: 'd5_e2',
             name: 'ดับเพลิงยกขา (Fire Hydrants)',
             pose: 'fire_hydrant',
-            rhythmCue: 'ท่าฝึก: คุกเข่าสี่ขา ยกเข่าเปิดออกด้านข้าง',
+            rhythmCue: 'ท่าฝึก: คุกเข่าสี่ขา กางเข่าออกด้านข้างลำตัว',
             sets: 3,
             repsText: '3 เซต × 15 ครั้ง/ข้าง',
             secondsPerSet: 40,
-            instructions: 'คุกเข่าสี่ขา ยกเข่าข้างหนึ่งกางออกด้านข้างให้สูงที่สุดเท่าที่ทำได้โดยไม่เอียงตัว ช่วยปั้นขอบสะโพกด้านนอกให้กลมมน'
+            instructions: 'คุกเข่าสี่ขา เกร็งหน้าท้อง กางขาข้างหนึ่งออกด้านข้างโดยรักษามุมเข่า 90 องศา ช่วยกลึงขอบสะโพกให้ผายสวย'
           },
           {
             id: 'd5_e3',
             name: 'ซูโม่สควอต (Sumo Squats)',
             pose: 'sumo_squat',
-            rhythmCue: 'ท่าฝึก: ยืนขากว้าง ย่อตัว เน้นก้นและต้นขาด้านใน',
+            rhythmCue: 'ท่าฝึก: ยืนกางขากว้าง ปลายเท้าชี้เฉียง ย่อสะโพกลง',
             sets: 3,
             repsText: '3 เซต × 15 ครั้ง',
             secondsPerSet: 45,
-            instructions: 'ยืนกางขากว้างกว่าช่วงไหล่ ปลายเท้าชี้ออก 45 องศา ย่อสะโพกลงลึกโดยรักษาหลังให้ตรง เน้นกระชับต้นขาด้านในและก้น'
+            instructions: 'ยืนกางขากว้างกว่าหัวไหล่ เปิดปลายเท้าออก 45 องศา ย่อสะโพกลงตรงๆ เน้นกระชับต้นขาด้านในและก้นโดยไม่เน้นต้นขาหน้า'
           }
         ]
       },
       {
         day: 6,
         shortName: 'วันที่ 6',
-        title: 'เบิร์นหน้าท้อง & กระชับแกนกลาง',
-        desc: 'รีดไขมันหน้าท้องส่วนล่างและสร้างแกนกลางลำตัวที่แบนราบกระชับ',
+        title: 'แกนกลางลำตัว & คาร์ดิโอเบิร์นไขมัน',
+        desc: 'สร้างแนวหน้าท้องแบนราบและเร่งระบบเผาผลาญไขมันส่วนเกินทั่วร่างกาย',
         badgeColor: 'bg-purple-100 text-purple-800',
         exercises: [
           {
             id: 'd6_e1',
             name: 'แพลงก์ศอก (Forearm Plank)',
             pose: 'plank',
-            rhythmCue: 'ท่าฝึก: ตัวตรง เกร็งหน้าท้อง ผ่อนคลายหัวไหล่',
+            rhythmCue: 'ท่าฝึก: ตั้งศอกลำตัวตรงเป็นเส้นเดียว เกร็งหน้าท้อง',
             sets: 3,
-            repsText: '3 เซต × 30–45 วินาที',
+            repsText: '3 เซต × ค้าง 30–45 วินาที',
             secondsPerSet: 40,
-            instructions: 'วางข้อศอกตั้งฉากใต้หัวไหล่ เหยียดขาตรง เกร็งหน้าท้องและก้นให้ตัวเป็นเส้นตรง ระวังอย่าให้ไหล่ห่อขึ้นไปใกล้หู'
+            instructions: 'ตั้งศอกให้ตรงกับหัวไหล่ ลำตัวเหยียดตรงตั้งแต่ศีรษะจรดส้นเท้า ไม่แอ่นหลังหรือยกก้นสูงเกินไป หายใจเข้าออกสม่ำเสมอ'
           },
           {
             id: 'd6_e2',
             name: 'ท่าเบิร์ด-ด็อก (Bird-Dog)',
             pose: 'bird_dog',
-            rhythmCue: 'ท่าฝึก: คุกเข่า ยืดแขนและขาฝั่งตรงข้ามสลับกัน',
+            rhythmCue: 'ท่าฝึก: คุกเข่าสี่ขา เหยียดแขนขวาและขาซ้ายสลับข้าง',
             sets: 3,
             repsText: '3 เซต × 12 ครั้ง/ข้าง',
-            secondsPerSet: 45,
-            instructions: 'คุกเข่าสี่ขา เหยียดแขนขวาไปด้านหน้าพร้อมเหยียดขาซ้ายไปด้านหลังให้ขนานพื้น เกร็งหน้าท้องไม่ให้หลังแอ่น สลับข้าง'
+            secondsPerSet: 40,
+            instructions: 'คุกเข่าสี่ขา เหยียดแขนขวาไปด้านหน้าพร้อมเหยียดขาซ้ายไปด้านหลังให้ขนานพื้น ทรงตัวนิ่ง 1 วินาทีแล้วสลับข้าง'
           },
           {
             id: 'd6_e3',
-            name: 'คาร์ดิโอแรงกระแทกต่ำ / กระโดดตบ (Low-Impact Cardio)',
+            name: 'คาร์ดิโอแรงกระแทกต่ำ (Low-Impact Cardio Jacks)',
             pose: 'cardio_jack',
-            rhythmCue: 'ท่าฝึก: วงจรแอโรบิกเผาผลาญไขมัน 15–20 นาที',
-            sets: 1,
-            repsText: '1 รอบ × 15 นาที',
-            secondsPerSet: 900,
-            instructions: 'ก้าวขาแตะสลับซ้าย-ขวาพร้อมวาดแขนขึ้น-ลงอย่างต่อเนื่อง (Step Jacks) เพื่อเร่งการเผาผลาญไขมันโดยไม่กระแทกข้อเข่า'
+            rhythmCue: 'ท่าฝึก: ก้าวแตะสลับซ้าย-ขวาพร้อมวาดแขนต่อเนื่อง',
+            sets: 3,
+            repsText: '3 เซต × 45 วินาที',
+            secondsPerSet: 45,
+            instructions: 'ก้าวเท้าแตะด้านข้างสลับซ้าย-ขวาพร้อมยกแขนวาดขึ้นเหนือศีรษะในจังหวะกระฉับกระเฉง ช่วยเบิร์นไขมันโดยไม่กระแทกเข่า'
           }
         ]
       },
       {
         day: 7,
         shortName: 'วันที่ 7',
-        title: 'พักผ่อน, ยืดกล้ามเนื้อคอ & ฟื้นฟู',
-        desc: 'วันพักฟื้นกล้ามเนื้อและยืดคลายคอบ่าให้เรียวเล็ก เตรียมพร้อมสำหรับสัปดาห์ถัดไป',
+        title: 'ฟื้นฟูร่างกาย & ยืดคลายคอ-บ่าลึก',
+        desc: 'วันพักฟื้นกล้ามเนื้อ ยืดเหยียดคลายบ่าและคอให้เรียวสวย เตรียมพร้อมสำหรับสัปดาห์ถัดไป',
         badgeColor: 'bg-teal-100 text-teal-800',
         exercises: [
           {
             id: 'd7_e1',
-            name: 'ผ่อนคลายคอ & บ่า (Trapezius & Neck Release)',
+            name: 'ผ่อนคลายคอ & บ่า (Deep Neck & Shoulder Release)',
             pose: 'neck_release',
-            rhythmCue: 'ท่าฝึก: นั่งเอียงคอเบาๆ และหมุนไหล่คลายกล้ามเนื้อ',
+            rhythmCue: 'ท่าฝึก: หมุนไหล่ไปด้านหลังช้าๆ และยืดคอซ้าย-ขวา',
             sets: 2,
-            repsText: '2 เซต × 45 วินาที',
-            secondsPerSet: 45,
-            instructions: 'นั่งขัดสมาธิสบายๆ ค่อยๆ เอียงศีรษะซ้าย-ขวาและหมุนหัวไหล่ไปด้านหลังช้าๆ เพื่อสลายพังผืดและลดความตึงของกล้ามเนื้อคอ'
+            repsText: '2 เซต × 60 วินาที',
+            secondsPerSet: 60,
+            instructions: 'นั่งขัดสมาธิสบายๆ หมุนหัวไหล่ไปด้านหลังช้าๆ 10 รอบ แล้วเอียงศีรษะยืดกล้ามเนื้อคอซ้าย-ขวาค้างไว้ข้างละ 30 วินาที'
           },
           {
             id: 'd7_e2',
             name: 'พับตัวท่านั่ง & ท่าเด็ก (Seated Forward Fold & Child’s Pose)',
             pose: 'seated_fold',
-            rhythmCue: 'ท่าฝึก: ท่ายืดผ่อนคลายเพื่อฟื้นฟูกล้ามเนื้อ',
+            rhythmCue: 'ท่าฝึก: นั่งเหยียดขาพับตัวผ่อนคลายหลังและเส้นขา',
             sets: 2,
             repsText: '2 เซต × 60 วินาที',
             secondsPerSet: 60,
-            instructions: 'นั่งเหยียดขาตรง หายใจเข้ายืดหลัง หายใจออกค่อยๆ พับตัวไปด้านหน้าแตะปลายเท้า แล้วต่อด้วยท่าเด็กเพื่อผ่อนคลายกล้ามเนื้อทั้งตัว'
+            instructions: 'นั่งเหยียดขาตรง หายใจเข้ายืดหลังตรง หายใจออกค่อยๆ พับตัวไปด้านหน้าเท่าที่รู้สึกตึงสบาย คลายความล้าทั่วร่างกาย'
           }
         ]
       }
     ];
 
-    const MEAL_PLAN = [
-      {
-        id: 'meal_breakfast',
-        time: 'มื้อเช้า',
-        kcal: '~350 kcal',
-        icon: '🥣',
-        title: 'ข้าวโอ๊ตต้มเบอร์รี + ไข่ขาว 3 ฟอง',
-        desc: 'ข้าวโอ๊ต 40 กรัม ต้มกับนมอัลมอนด์ โรยเมล็ดเจีย 1 ช้อนชา ผลไม้ตระกูลเบอร์รี และไข่ขาวต้ม 3 ฟอง (หรือโปรตีนพืช)'
-      },
-      {
-        id: 'meal_lunch',
-        time: 'มื้อกลางวัน',
-        kcal: '~450 kcal',
-        icon: '🥗',
-        title: 'สลัดอกไก่ย่าง / เต้าหู้อบ + อะโวคาโด & ควินัว',
-        desc: 'อกไก่ลอกหนังย่าง 120 กรัม (หรือเต้าหู้แข็งอบ) ผักสลัดใบเขียวจัดเต็ม อะโวคาโด 1/4 ลูก และควินัว 1 ทัพพี'
-      },
-      {
-        id: 'meal_snack',
-        time: 'มื้อว่างบ่าย',
-        kcal: '~150 kcal',
-        icon: '🍨',
-        title: 'กรีกโยเกิร์ตไขมันต่ำ + แตงกวา/อัลมอนด์',
-        desc: 'กรีกโยเกิร์ตรสธรรมชาติ 1 ถ้วยเล็ก ทานคู่กับแตงกวาญี่ปุ่นหั่นแว่นหรืออัลมอนด์อบไม่โรยเกลือ 10 เม็ด'
-      },
-      {
-        id: 'meal_dinner',
-        time: 'มื้อเย็น',
-        kcal: '~450 kcal',
-        icon: '🐟',
-        title: 'แซลมอนอบ / อกไก่ย่าง + บรอกโคลี & มันหวาน',
-        desc: 'ปลาแซลมอนอบเกลือเล็กน้อย 100 กรัม บรอกโคลีย่าง 1 ถ้วย และมันหวานญี่ปุ่นนึ่ง 80 กรัม (งดอาหารเค็มจัดมื้อเย็น)'
-      }
-    ];
+    const MEAL_DATABASE = {
+      meal_breakfast: [
+        {
+          id: 'bf_1',
+          time: 'มื้อเช้า',
+          kcal: 350,
+          icon: '🥣',
+          title: 'ข้าวโอ๊ตต้มเบอร์รี + ไข่ขาว 3 ฟอง',
+          desc: 'ข้าวโอ๊ต 40 กรัม ต้มกับนมอัลมอนด์ โรยเมล็ดเจีย 1 ช้อนชา ผลไม้ตระกูลเบอร์รี และไข่ขาวต้ม 3 ฟอง (หรือโปรตีนพืช)'
+        },
+        {
+          id: 'bf_2',
+          time: 'มื้อเช้า',
+          kcal: 340,
+          icon: '🥑',
+          title: 'ขนมปังโฮลวีตปิ้ง + อะโวคาโดบด & ไข่ต้ม 2 ฟอง',
+          desc: 'ขนมปังโฮลวีต 2 แผ่น ทาอะโวคาโดบด 1/4 ลูก โรยพริกไทยดำ ทานคู่ไข่ต้ม 2 ฟอง และกาแฟดำไม่ใส่น้ำตาล'
+        },
+        {
+          id: 'bf_3',
+          time: 'มื้อเช้า',
+          kcal: 330,
+          icon: '🍓',
+          title: 'สมูทตี้โปรตีนเบอร์รีรวม + เมล็ดแฟลกซ์',
+          desc: 'เวย์โปรตีน/โปรตีนถั่วลันเตา 1 สกู๊ป ปั่นรวมกับสตรอว์เบอร์รี บลูเบอร์รี กล้วยหอมครึ่งลูก และนมอัลมอนด์ไม่หวาน'
+        },
+        {
+          id: 'bf_4',
+          time: 'มื้อเช้า',
+          kcal: 360,
+          icon: '🍳',
+          title: 'ไข่คนผักโขม + มันหวานญี่ปุ่นนึ่ง',
+          desc: 'ไข่ไก่ 2 ฟองผัดน้ำกับผักโขมและมะเขือเทศราชินี ทานคู่กับมันหวานญี่ปุ่นนึ่ง 80 กรัม อิ่มนานไม่หิวจุกจิก'
+        }
+      ],
+      meal_lunch: [
+        {
+          id: 'ln_1',
+          time: 'มื้อกลางวัน',
+          kcal: 450,
+          icon: '🥗',
+          title: 'สลัดอกไก่ย่าง / เต้าหู้อบ + อะโวคาโด & ควินัว',
+          desc: 'อกไก่ลอกหนังย่าง 120 กรัม (หรือเต้าหู้แข็งอบ) ผักสลัดใบเขียวจัดเต็ม อะโวคาโด 1/4 ลูก และควินัว 1 ทัพพี'
+        },
+        {
+          id: 'ln_2',
+          time: 'มื้อกลางวัน',
+          kcal: 440,
+          icon: '🍚',
+          title: 'ข้าวไรซ์เบอร์รี + ปลากะพงนึ่งมะนาว & ผักลวก',
+          desc: 'ข้าวไรซ์เบอร์รี 1 ทัพพี ปลากะพงนึ่งมะนาวปรุงรสอ่อนลดโซเดียม ทานคู่กับบล็อกโคลีและแครอทลวก'
+        },
+        {
+          id: 'ln_3',
+          time: 'มื้อกลางวัน',
+          kcal: 460,
+          icon: '🥙',
+          title: 'แร็พโฮลวีตอกไก่ฉีก + ผักสามสี & น้ำสลัดงาญี่ปุ่น',
+          desc: 'แผ่นแป้งตอร์ติญาโฮลวีต อกไก่ต้มฉีก 120 กรัม ผักกาดแก้ว แครอท แตงกวา ราดน้ำสลัดงาญี่ปุ่นสูตรลดไขมัน 1 ช้อนโต๊ะ'
+        },
+        {
+          id: 'ln_4',
+          time: 'มื้อกลางวัน',
+          kcal: 430,
+          icon: '🍲',
+          title: 'สุกี้น้ำอกไก่ + เต้าหู้ไข่ & วุ้นเส้นถั่วเขียว',
+          desc: 'อกไก่หมักพริกไทยดำ 120 กรัม เต้าหู้ไข่ครึ่งหลอด ผักกาดขาว ผักบุ้ง วุ้นเส้น 40 กรัม จิ้มน้ำจิ้มสุกี้แต่น้อย'
+        }
+      ],
+      meal_snack: [
+        {
+          id: 'sn_1',
+          time: 'มื้อว่างบ่าย',
+          kcal: 150,
+          icon: '🍨',
+          title: 'กรีกโยเกิร์ตไขมันต่ำ + แตงกวา/อัลมอนด์',
+          desc: 'กรีกโยเกิร์ตรสธรรมชาติ 1 ถ้วยเล็ก ทานคู่กับแตงกวาญี่ปุ่นหั่นแว่นหรืออัลมอนด์อบไม่โรยเกลือ 10 เม็ด'
+        },
+        {
+          id: 'sn_2',
+          time: 'มื้อว่างบ่าย',
+          kcal: 140,
+          icon: '🍏',
+          title: 'แอปเปิลเขียว 1 ลูก + เนยถั่วคลีน 1 ช้อนชา',
+          desc: 'แอปเปิลเขียวหั่นชิ้น ไฟเบอร์สูงช่วยลดไขมันหน้าท้อง จิ้มเนยถั่วธรรมชาติไม่ผสมน้ำตาล 1 ช้อนชา'
+        },
+        {
+          id: 'sn_3',
+          time: 'มื้อว่างบ่าย',
+          kcal: 150,
+          icon: '🫛',
+          title: 'ถั่วแระญี่ปุ่นต้ม 1 ถ้วยเล็ก + ชาเขียวร้อนไม่หวาน',
+          desc: 'ถั่วแระญี่ปุ่นต้มไม่โรยเกลือ อุดมด้วยโปรตีนพืชและไอโซฟลาโวน ช่วยให้ผิวพรรณสดใสพร้อมชาเขียวช่วยเบิร์น'
+        },
+        {
+          id: 'sn_4',
+          time: 'มื้อว่างบ่าย',
+          kcal: 130,
+          icon: '🥝',
+          title: 'กีวีสด 2 ลูก + เมล็ดฟักทองอบ 1 ช้อนโต๊ะ',
+          desc: 'กีวีช่วยย่อยโปรตีนและลดอาการท้องอืดบวมน้ำ ทานคู่เมล็ดฟักทองอบกรอบไม่ใส่เกลือ'
+        }
+      ],
+      meal_dinner: [
+        {
+          id: 'dn_1',
+          time: 'มื้อเย็น',
+          kcal: 450,
+          icon: '🐟',
+          title: 'แซลมอนอบ / อกไก่ย่าง + บรอกโคลี & มันหวาน',
+          desc: 'ปลาแซลมอนอบเกลือเล็กน้อย 100 กรัม บรอกโคลีย่าง 1 ถ้วย และมันหวานญี่ปุ่นนึ่ง 80 กรัม (งดอาหารเค็มจัดมื้อเย็น)'
+        },
+        {
+          id: 'dn_2',
+          time: 'มื้อเย็น',
+          kcal: 410,
+          icon: '🥗',
+          title: 'ยำทูน่าในน้ำแร่สมุนไพร + ไข่ต้ม 1 ฟอง',
+          desc: 'ทูน่าในน้ำแร่ 1 กระป๋อง ยำกับตะไคร้ หอมแดง มะนาวสด ลดน้ำปลา ทานคู่ผักสลัดและไข่ต้ม 1 ฟอง'
+        },
+        {
+          id: 'dn_3',
+          time: 'มื้อเย็น',
+          kcal: 420,
+          icon: '🍄',
+          title: 'แกงจืดเต้าหู้หมูสับไม่ติดมัน + ข้าวกล้องครึ่งทัพพี',
+          desc: 'ซุปใสคล่องคอ ใส่เต้าหู้ขาว หมูสับลีน 100 กรัม เห็ดหอม และตำลึง ทานคู่ข้าวกล้องร้อนๆ ครึ่งทัพพี'
+        },
+        {
+          id: 'dn_4',
+          time: 'มื้อเย็น',
+          kcal: 440,
+          icon: '🦐',
+          title: 'กุ้งอบวุ้นเส้นสูตรคลีน + ผัดผักรวมน้ำมันมะกอก',
+          desc: 'กุ้งสด 6–8 ตัว อบกับวุ้นเส้น 40 กรัม ขิงแก่ และขึ้นฉ่าย ลดซีอิ๊ว ทานคู่ผักรวมผัดน้ำมันมะกอก 1 ช้อนชา'
+        }
+      ]
+    };
+
+    const MEAL_SLOT_KEYS = ['meal_breakfast', 'meal_lunch', 'meal_snack', 'meal_dinner'];
 
     // -----------------------------------------------------------
-    // 4. APPLICATION STATE & LOCALSTORAGE PERSISTENCE
+    // 4. APPLICATION STATE & LOCALSTORAGE PERSISTENCE (v12.0.1)
     // -----------------------------------------------------------
-    const STORAGE_KEY = 'mtf_sculpt_plan_v11';
+    const STORAGE_KEY = 'mtf_sculpt_plan_v12';
 
     let appState = {
       hasOnboarded: false,
@@ -1270,7 +1427,7 @@
 
     function loadState() {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('mtf_sculpt_plan_v4') || localStorage.getItem('mtf_sculpt_plan_v3');
+        const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('mtf_sculpt_plan_v11') || localStorage.getItem('mtf_sculpt_plan_v4');
         if (raw) {
           const parsed = JSON.parse(raw);
           appState = {
@@ -1436,7 +1593,7 @@
     }
 
     // -----------------------------------------------------------
-    // 6. v11.0 THAI VOICE COACH (TTS) + WEB AUDIO CLOCK ENGINE
+    // 6. THAI VOICE COACH (TTS) + WEB AUDIO CLOCK ENGINE
     // -----------------------------------------------------------
     let audioCtx = null;
     let soundEnabled = true;
@@ -1619,7 +1776,7 @@
     }
 
     // -----------------------------------------------------------
-    // 7. REAL-TIME WORKOUT TIMER ENGINE (v11.0 ENHANCED)
+    // 7. REAL-TIME WORKOUT TIMER ENGINE
     // -----------------------------------------------------------
     let timerState = {
       dayNum: 1,
@@ -1784,6 +1941,7 @@
           saveState();
           renderExercisesForDay(appState.selectedDay);
           updateDayCompletionBadge();
+          updateAllTopProgressBars();
           speakThaiCoach('เก่งมากค่ะ ฝึกท่านี้ครบทุกเซตแล้ว');
           showToast(`ยอดเยี่ยม! ฝึกท่า "${timerState.exercise.name}" ครบทุกเซตแล้ว 🎉`, '🏆');
           document.getElementById('timer-status-badge').textContent = 'สำเร็จครบทุกเซต! 🎉';
@@ -1866,6 +2024,7 @@
       } else if (tabName === 'nutrition') {
         renderNutrition();
       }
+      updateAllTopProgressBars();
     }
 
     function selectPhase(phaseNum) {
@@ -1982,6 +2141,7 @@
       appState.completedExercises[key] = !appState.completedExercises[key];
       saveState();
       renderExercisesForDay(appState.selectedDay);
+      updateAllTopProgressBars();
     }
 
     function updateDayCompletionBadge() {
@@ -1990,6 +2150,7 @@
       const today = getTodayKey();
       const doneCount = dayObj.exercises.filter(ex => appState.completedExercises[`${today}_${ex.id}`]).length;
       document.getElementById('day-completion-badge').textContent = `สำเร็จ ${doneCount}/${dayObj.exercises.length} ท่า`;
+      updateAllTopProgressBars();
     }
 
     function markEntireDayComplete() {
@@ -2011,6 +2172,7 @@
 
       saveState();
       renderExercisesForDay(appState.selectedDay);
+      updateAllTopProgressBars();
       playCompletionChime();
       speakThaiCoach(`ยินดีด้วยค่ะ บันทึกการฝึก ${dayObj.shortName} เรียบร้อยแล้ว`);
       showToast(`บันทึกความสำเร็จ ${dayObj.shortName} ลงในตาราง 3 เดือนแล้ว! 🎉`, '✅');
@@ -2027,10 +2189,7 @@
 
       document.getElementById('kpi-challenge-pct').textContent = `${pct}%`;
       document.getElementById('kpi-days-done').textContent = `ฝึกสำเร็จ ${completedCount} / ${totalDays} วัน`;
-
-      const currentWeek = Math.min(12, Math.floor(completedCount / 7) + 1);
-      document.getElementById('current-week-badge').textContent = currentWeek;
-
+      updateAllTopProgressBars();
       const sorted = [...appState.measurements].sort((a, b) => a.week - b.week);
       const latest = sorted[sorted.length - 1] || { weight: appState.profile.startWeight, waist: null, hip: null, neck: null };
       const initial = sorted[0] || { weight: appState.profile.startWeight, waist: null, hip: null, neck: null };
@@ -2113,6 +2272,7 @@
       appState.challengeDays[key] = !appState.challengeDays[key];
       saveState();
       renderDashboard();
+      updateAllTopProgressBars();
     }
 
     function saveMeasurement(e) {
@@ -2232,7 +2392,7 @@
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `feminine-sculpting-v11-backup-${getTodayKey()}.json`;
+      a.download = `feminine-sculpting-v12-backup-${getTodayKey()}.json`;
       a.click();
       URL.revokeObjectURL(url);
       showToast('ดาวน์โหลดไฟล์สำรองข้อมูลเรียบร้อยแล้ว', '⬇️');
@@ -2267,55 +2427,275 @@
     }
 
     // -----------------------------------------------------------
-    // 10. DAILY NUTRITION & HYDRATION TRACKER
+    // 10. DAILY NUTRITION, MEAL RANDOMIZER & LOCK ENGINE (v12.0.1)
     // -----------------------------------------------------------
-    function renderNutrition() {
+    let countdownIntervalId = null;
+
+    function ensureTodayMealRecord() {
       const today = getTodayKey();
       if (!appState.dailyMeals[today]) {
-        appState.dailyMeals[today] = { water: 0 };
+        appState.dailyMeals[today] = {
+          water: 0,
+          isLocked: false,
+          selectedMeals: {
+            meal_breakfast: MEAL_DATABASE.meal_breakfast[0],
+            meal_lunch: MEAL_DATABASE.meal_lunch[0],
+            meal_snack: MEAL_DATABASE.meal_snack[0],
+            meal_dinner: MEAL_DATABASE.meal_dinner[0]
+          }
+        };
+        saveState();
+      } else if (!appState.dailyMeals[today].selectedMeals) {
+        appState.dailyMeals[today].isLocked = !!appState.dailyMeals[today].isLocked;
+        appState.dailyMeals[today].selectedMeals = {
+          meal_breakfast: MEAL_DATABASE.meal_breakfast[0],
+          meal_lunch: MEAL_DATABASE.meal_lunch[0],
+          meal_snack: MEAL_DATABASE.meal_snack[0],
+          meal_dinner: MEAL_DATABASE.meal_dinner[0]
+        };
+        saveState();
       }
-      const todayLog = appState.dailyMeals[today];
+      return appState.dailyMeals[today];
+    }
 
+    function getTimeUntilMidnightText() {
+      const now = new Date();
+      const tomorrow = new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1, 0, 0, 0);
+      const diffMs = Math.max(0, tomorrow - now);
+      const hrs = Math.floor(diffMs / (1000 * 60 * 60));
+      const mins = Math.floor((diffMs % (1000 * 60 * 60)) / (1000 * 60));
+      return `${hrs} ชม. ${mins} นาที`;
+    }
+
+    function randomizeAllMealsToday() {
+      const todayLog = ensureTodayMealRecord();
+      if (todayLog.isLocked) {
+        showToast('ยืนยันแผนอาหารวันนี้แล้ว สามารถสุ่มใหม่ได้ในวันพรุ่งนี้ค่ะ', '🔒');
+        return;
+      }
+
+      MEAL_SLOT_KEYS.forEach(slotKey => {
+        const pool = MEAL_DATABASE[slotKey];
+        const currentId = todayLog.selectedMeals[slotKey]?.id;
+        const candidates = pool.filter(item => item.id !== currentId);
+        const pickPool = candidates.length > 0 ? candidates : pool;
+        const randomItem = pickPool[Math.floor(Math.random() * pickPool.length)];
+        todayLog.selectedMeals[slotKey] = randomItem;
+      });
+
+      saveState();
+      renderNutrition();
+      playStartSound();
+      showToast('สุ่มชุดเมนูอาหารสุขภาพใหม่ทั้ง 4 มื้อแล้ว! กดยืนยันหากถูกใจ', '🎲');
+    }
+
+    function randomizeSingleMealSlot(event, slotKey) {
+      event.stopPropagation();
+      const todayLog = ensureTodayMealRecord();
+      if (todayLog.isLocked) {
+        showToast('เมนูวันนี้ถูกล็อกแล้ว เปลี่ยนได้อีกทีพรุ่งนี้ค่ะ', '🔒');
+        return;
+      }
+
+      const pool = MEAL_DATABASE[slotKey];
+      const currentId = todayLog.selectedMeals[slotKey]?.id;
+      const candidates = pool.filter(item => item.id !== currentId);
+      const pickPool = candidates.length > 0 ? candidates : pool;
+      todayLog.selectedMeals[slotKey] = pickPool[Math.floor(Math.random() * pickPool.length)];
+
+      saveState();
+      renderNutrition();
+      showToast('เปลี่ยนเมนูมื้อนี้ให้ใหม่แล้วค่ะ', '🔄');
+    }
+
+    function confirmAndLockTodayMeals() {
+      const todayLog = ensureTodayMealRecord();
+      if (todayLog.isLocked) return;
+
+      todayLog.isLocked = true;
+      todayLog.lockedAt = new Date().toISOString();
+      saveState();
+      renderNutrition();
+      playCompletionChime();
+      speakThaiCoach('ยืนยันแผนอาหารวันนี้เรียบร้อยแล้วค่ะ ทานให้ครบตามเป้าหมายนะคะ');
+      showToast('ยืนยัน & ล็อกเมนูอาหารวันนี้เรียบร้อยแล้ว! (สุ่มใหม่ได้พรุ่งนี้)', '🔒');
+    }
+
+    function renderNutrition() {
+      const todayLog = ensureTodayMealRecord();
+      const isLocked = !!todayLog.isLocked;
+      const lockBox = document.getElementById('meal-lock-control-box');
+
+      if (lockBox) {
+        if (isLocked) {
+          lockBox.className = 'p-3 rounded-2xl bg-teal-50/90 border border-teal-200 space-y-1.5';
+          lockBox.innerHTML = `
+            <div class="flex items-center justify-between gap-2 flex-wrap">
+              <span class="text-xs font-bold text-teal-800 flex items-center gap-1.5">
+                <span>🔒</span> ยืนยันแผนอาหารวันนี้แล้ว (ล็อกข้อมูลป้องกันการทับซ้อน)
+              </span>
+              <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-white text-teal-700 border border-teal-200">
+                สุ่มใหม่ได้ในอีก <strong id="meal-midnight-countdown">${getTimeUntilMidnightText()}</strong>
+              </span>
+            </div>
+            <p class="text-[11px] text-teal-700">แตะที่การ์ดแต่ละมื้อด้านล่างเพื่อเช็คลิสต์เมื่อทานเสร็จเรียบร้อย</p>
+          `;
+        } else {
+          lockBox.className = 'p-3 rounded-2xl bg-amber-50/90 border border-amber-200 space-y-2.5';
+          lockBox.innerHTML = `
+            <div class="flex items-start gap-2">
+              <span class="text-base leading-none mt-0.5">💡</span>
+              <p class="text-[11px] text-amber-900 leading-relaxed">
+                <strong>ยังไม่ได้ล็อกเมนูวันนี้:</strong> สามารถกดสุ่มเปลี่ยนเมนูทั้งวันหรือเปลี่ยนเฉพาะมื้อที่ต้องการได้ เมื่อถูกใจแล้วกด <strong>"ยืนยันแผนอาหารวันนี้"</strong> เพื่อบันทึกข้อมูลประจำวัน
+              </p>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <button onclick="randomizeAllMealsToday()"
+                class="h-11 px-3 rounded-xl bg-white active:scale-[0.98] text-rose-600 border border-rose-300 font-bold text-xs shadow-2xs flex items-center justify-center gap-1.5 transition">
+                <span>🎲</span> สุ่มเมนูทั้งวัน
+              </button>
+              <button onclick="confirmAndLockTodayMeals()"
+                class="h-11 px-3 rounded-xl bg-gradient-to-r from-teal-600 to-emerald-600 active:scale-[0.98] text-white font-bold text-xs shadow-xs flex items-center justify-center gap-1.5 transition">
+                <span>🔒</span> ยืนยันแผนอาหารวันนี้
+              </button>
+            </div>
+          `;
+        }
+      }
+
+      let totalKcal = 0;
       const container = document.getElementById('meal-checklist-container');
-      container.innerHTML = MEAL_PLAN.map(meal => {
-        const checked = !!todayLog[meal.id];
+      container.innerHTML = MEAL_SLOT_KEYS.map(slotKey => {
+        const meal = todayLog.selectedMeals[slotKey] || MEAL_DATABASE[slotKey][0];
+        totalKcal += Number(meal.kcal) || 0;
+        const checked = !!todayLog[slotKey];
+
         return `
-          <div onclick="toggleMeal('${meal.id}')"
+          <div onclick="toggleMeal('${slotKey}')"
             class="cursor-pointer p-4 rounded-2xl border ${checked ? 'border-teal-400 bg-teal-50/40' : 'border-gray-200 bg-gray-50/40'} transition flex items-start gap-3">
             <div class="text-2xl mt-0.5">${meal.icon}</div>
-            <div class="flex-1">
+            <div class="flex-1 min-w-0">
               <div class="flex items-center justify-between gap-2">
-                <span class="text-xs font-bold text-rose-600">${meal.time} • ${meal.kcal}</span>
-                <input type="checkbox" ${checked ? 'checked' : ''} class="w-4 h-4 accent-teal-600 pointer-events-none" />
+                <span class="text-xs font-bold text-rose-600">${meal.time} • ~${meal.kcal} kcal</span>
+                <div class="flex items-center gap-2 shrink-0">
+                  ${
+                    !isLocked
+                      ? `<button onclick="randomizeSingleMealSlot(event, '${slotKey}')" title="สุ่มเปลี่ยนเฉพาะมื้อนี้"
+                          class="px-2 py-1 rounded-lg bg-white border border-rose-200 text-rose-600 text-[11px] font-bold hover:bg-rose-50 active:scale-95 transition">
+                          🎲 เปลี่ยนมื้อนี้
+                        </button>`
+                      : ''
+                  }
+                  <input type="checkbox" ${checked ? 'checked' : ''} class="w-4 h-4 accent-teal-600 pointer-events-none" />
+                </div>
               </div>
-              <h4 class="text-sm font-bold text-gray-800 mt-0.5">${meal.title}</h4>
+              <h4 class="text-sm font-bold text-gray-800 mt-1">${meal.title}</h4>
               <p class="text-xs text-gray-600 mt-1 leading-relaxed">${meal.desc}</p>
             </div>
           </div>
         `;
       }).join('');
 
+      const kcalBadge = document.getElementById('meal-total-kcal-badge');
+      if (kcalBadge) {
+        kcalBadge.textContent = `รวมชุดนี้ ~${totalKcal.toLocaleString()} kcal`;
+      }
+
       const glasses = todayLog.water || 0;
       const calc = calculatePersonalizedTargets();
       document.getElementById('water-glasses').textContent = glasses;
       document.getElementById('water-target-glasses').textContent = calc.waterGlasses;
       document.getElementById('water-liters').textContent = `${(glasses * 0.25).toFixed(2)} ลิตร`;
+
+      updateAllTopProgressBars();
     }
 
-    function toggleMeal(mealId) {
-      const today = getTodayKey();
-      if (!appState.dailyMeals[today]) appState.dailyMeals[today] = { water: 0 };
-      appState.dailyMeals[today][mealId] = !appState.dailyMeals[today][mealId];
+    function toggleMeal(slotKey) {
+      const todayLog = ensureTodayMealRecord();
+      todayLog[slotKey] = !todayLog[slotKey];
       saveState();
       renderNutrition();
     }
 
     function updateWater(delta) {
-      const today = getTodayKey();
-      if (!appState.dailyMeals[today]) appState.dailyMeals[today] = { water: 0 };
-      appState.dailyMeals[today].water = Math.max(0, Math.min(20, (appState.dailyMeals[today].water || 0) + delta));
+      const todayLog = ensureTodayMealRecord();
+      todayLog.water = Math.max(0, Math.min(20, (todayLog.water || 0) + delta));
       saveState();
       renderNutrition();
+    }
+
+    // -----------------------------------------------------------
+    // 10.5 UNIFIED DAILY PROGRESS BARS ACROSS ALL TABS (v12.0.1)
+    // -----------------------------------------------------------
+    function updateAllTopProgressBars() {
+      const today = getTodayKey();
+
+      // 1. Workout Tab Top Progress Bar
+      const dayObj = WORKOUT_PLAN.find(d => d.day === (appState.selectedDay || 1)) || WORKOUT_PLAN[0];
+      const totalEx = dayObj.exercises.length;
+      const doneEx = dayObj.exercises.filter(ex => appState.completedExercises[`${today}_${ex.id}`]).length;
+      const workoutPct = totalEx > 0 ? Math.round((doneEx / totalEx) * 100) : 0;
+
+      const wText = document.getElementById('workout-top-progress-text');
+      const wBar = document.getElementById('workout-top-progress-bar');
+      const wCue = document.getElementById('workout-top-progress-cue');
+      if (wText) wText.textContent = `${workoutPct}% (${doneEx}/${totalEx} ท่า)`;
+      if (wBar) {
+        wBar.style.width = `${workoutPct}%`;
+        wBar.className = workoutPct === 100
+          ? 'h-full rounded-full bg-gradient-to-r from-teal-500 to-emerald-500 transition-all duration-500'
+          : 'h-full rounded-full bg-gradient-to-r from-rose-500 to-pink-500 transition-all duration-500';
+      }
+      if (wCue) {
+        wCue.textContent = workoutPct === 100
+          ? '🎉 เยี่ยมมาก! คุณฝึกครบทุกท่าของวันนี้แล้ว อย่าลืมกดบันทึกครบทั้งวันด้านล่างนะคะ'
+          : doneEx > 0
+            ? `กำลังไปได้สวย! เหลืออีก ${totalEx - doneEx} ท่าจะครบเป้าหมายวันนี้`
+            : 'เริ่มต้นฝึกท่าแรกเพื่อเก็บแต้มความสำเร็จของวันนี้!';
+      }
+
+      // 2. Dashboard Tab Top Progress Bar (84-Day Challenge)
+      const totalDays = 84;
+      const completedDays = Object.values(appState.challengeDays).filter(Boolean).length;
+      const dashPct = Math.round((completedDays / totalDays) * 100);
+
+      const dText = document.getElementById('dashboard-top-progress-text');
+      const dBar = document.getElementById('dashboard-top-progress-bar');
+      const dCue = document.getElementById('dashboard-top-progress-cue');
+      if (dText) dText.textContent = `${dashPct}% (${completedDays}/${totalDays} วัน)`;
+      if (dBar) dBar.style.width = `${dashPct}%`;
+      if (dCue) {
+        dCue.textContent = completedDays === 0
+          ? 'เริ่มต้นเช็คอินวันแรกของคุณ! ความสม่ำเสมอคือกุญแจสำคัญ'
+          : `สะสมวินัยได้ ${completedDays} วันแล้ว เดินหน้าสู่เป้าหมายหุ่นลีนเอวคอด!`;
+      }
+
+      // 3. Nutrition Tab Top Progress Bar (50% Meals + 50% Water)
+      const todayLog = ensureTodayMealRecord();
+      const mealsChecked = MEAL_SLOT_KEYS.filter(k => !!todayLog[k]).length;
+      const mealScore = (mealsChecked / MEAL_SLOT_KEYS.length) * 50;
+
+      const calc = calculatePersonalizedTargets();
+      const targetGlasses = Math.max(1, calc.waterGlasses);
+      const waterRatio = Math.min(1, (todayLog.water || 0) / targetGlasses);
+      const waterScore = waterRatio * 50;
+
+      const nutritionPct = Math.round(mealScore + waterScore);
+      const nText = document.getElementById('nutrition-top-progress-text');
+      const nBar = document.getElementById('nutrition-top-progress-bar');
+      const nCue = document.getElementById('nutrition-top-progress-cue');
+      if (nText) nText.textContent = `${nutritionPct}% (ทาน ${mealsChecked}/4 มื้อ • น้ำ ${todayLog.water || 0}/${targetGlasses} แก้ว)`;
+      if (nBar) {
+        nBar.style.width = `${nutritionPct}%`;
+        nBar.className = nutritionPct === 100
+          ? 'h-full rounded-full bg-gradient-to-r from-emerald-500 to-teal-500 transition-all duration-500'
+          : 'h-full rounded-full bg-gradient-to-r from-teal-500 to-cyan-500 transition-all duration-500';
+      }
+      if (nCue) {
+        nCue.textContent = nutritionPct === 100
+          ? '🌟 สมบูรณ์แบบ! คุณดูแลโภชนาการและดื่มน้ำครบเป้าหมาย 100% ของวันนี้แล้ว'
+          : 'ทานครบ 4 มื้อ + ดื่มน้ำครบเป้าหมาย เพื่อลดบวมน้ำและเร่งการเผาผลาญไขมัน';
+      }
     }
 
     // -----------------------------------------------------------
@@ -2361,6 +2741,13 @@
       selectExerciseForTimer(initialDayObj.day, initialDayObj.exercises[0].id, false);
       renderDashboard();
       renderNutrition();
+      updateAllTopProgressBars();
+
+      if (countdownIntervalId) clearInterval(countdownIntervalId);
+      countdownIntervalId = setInterval(() => {
+        const cdEl = document.getElementById('meal-midnight-countdown');
+        if (cdEl) cdEl.textContent = getTimeUntilMidnightText();
+      }, 30000);
 
       if (!appState.hasOnboarded) {
         openOnboardingModal(true);
