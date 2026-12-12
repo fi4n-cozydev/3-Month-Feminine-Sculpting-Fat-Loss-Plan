@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>3-Month Feminine Sculpting & Fat Loss Plan v13.3</title>
+  <title>3-Month Feminine Sculpting & Fat Loss Plan v13.3.1</title>
 
   <!-- Cross-Platform PWA Meta Tags -->
   <meta name="application-name" content="3-Month Feminine Sculpting & Fat Loss Plan" />
@@ -87,7 +87,7 @@
             <h1 class="text-sm sm:text-base font-bold text-gray-800 leading-tight truncate">
               3-Month Feminine Sculpting & Fat Loss Plan
             </h1>
-            <span class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-gradient-to-r from-rose-500 to-purple-600 text-white shrink-0 shadow-2xs">v13.3</span>
+            <span class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-gradient-to-r from-rose-500 to-purple-600 text-white shrink-0 shadow-2xs">v13.3.1</span>
           </div>
           <p id="header-user-profile" class="text-[11px] text-gray-500 truncate">
             ปั้นหุ่นผู้หญิง ลดหน้าท้อง & ลดลำคอ • อายุ 30 ปี | 159 ซม. | 70 กก.
@@ -732,7 +732,7 @@
     const STORAGE_KEY = 'feminine_sculpt_v13_state';
 
     let appState = {
-      version: '13.3.0',
+      version: '13.3.1',
       hasOnboarded: false,
       selectedPhase: 1,
       selectedDay: 1,
@@ -768,7 +768,7 @@
 
     function saveState() {
       try {
-        appState.version = '13.3.0';
+        appState.version = '13.3.1';
         localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
       } catch (e) {}
     }
@@ -789,7 +789,7 @@
               appState = {
                 ...appState,
                 ...parsed,
-                version: '13.3.0',
+                version: '13.3.1',
                 voiceCoachLang: parsed.voiceCoachLang || 'th',
                 profile: parsed.profile ? { ...appState.profile, ...parsed.profile } : appState.profile
               };
@@ -810,7 +810,7 @@
           appState = {
             ...appState,
             ...parsed,
-            version: '13.3.0',
+            version: '13.3.1',
             voiceCoachLang: parsed.voiceCoachLang || 'th',
             profile: parsed.profile ? { ...appState.profile, ...parsed.profile } : appState.profile,
             completedExercises: parsed.completedExercises || {},
@@ -836,7 +836,7 @@
         if (appleIcon) appleIcon.href = iconUrl;
 
         const manifestObj = {
-          name: '3-Month Feminine Sculpting & Fat Loss Plan v13.3',
+          name: '3-Month Feminine Sculpting & Fat Loss Plan v13.3.1',
           short_name: 'Feminine Sculpt',
           start_url: '.',
           display: 'standalone',
@@ -1390,6 +1390,7 @@
     // 4. ILLUSTRATION-ONLY AUTO-CROP (ZERO TEXT OVERLAP 100%)
     // -----------------------------------------------------------
     const croppedPoseCache = {};
+    const cssFallbackPoseMap = {};
 
     const POSE_CROP_MAP = {
       // Day 1 (Left-Column Illustration Only: x=0.02..0.44)
@@ -1434,21 +1435,29 @@
     };
 
     function tryLoadPosterImage(srcBase) {
-      const exts = ['.jpg', '.png', '.jpeg'];
+      const candidates = [
+        `${srcBase}.jpg`,
+        `${srcBase}.png`,
+        `${srcBase}.jpeg`,
+        `${srcBase}_4.jpg`,
+        `${srcBase}_3.jpg`,
+        `${srcBase}_2.jpg`
+      ];
       return new Promise((resolve) => {
         let idx = 0;
         function tryNext() {
-          if (idx >= exts.length) {
+          if (idx >= candidates.length) {
             resolve(null);
             return;
           }
+          const fullSrc = candidates[idx];
           const img = new Image();
-          img.onload = () => resolve(img);
+          img.onload = () => resolve({ img, fullSrc });
           img.onerror = () => {
             idx += 1;
             tryNext();
           };
-          img.src = srcBase + exts[idx];
+          img.src = fullSrc;
         }
         tryNext();
       });
@@ -1459,17 +1468,29 @@
       const loadedImages = {};
 
       await Promise.all(uniqueBases.map(async (base) => {
-        const img = await tryLoadPosterImage(base);
-        if (img) loadedImages[base] = img;
+        const res = await tryLoadPosterImage(base);
+        if (res) loadedImages[base] = res;
       }));
 
-      let anyCropped = false;
+      let anyUpdated = false;
       Object.entries(POSE_CROP_MAP).forEach(([poseKey, cfg]) => {
-        const img = loadedImages[cfg.srcBase];
-        if (!img || !img.naturalWidth || !img.naturalHeight) return;
+        const loaded = loadedImages[cfg.srcBase];
+        if (!loaded || !loaded.img || !loaded.img.naturalWidth || !loaded.img.naturalHeight) return;
+
+        const { img, fullSrc } = loaded;
+        const [rx, ry, rw, rh] = cfg.rect;
+
+        // Register CSS Background-Crop fallback (works even on strict file:// protocols)
+        cssFallbackPoseMap[poseKey] = {
+          src: fullSrc,
+          rx,
+          ry,
+          rw,
+          rh
+        };
+        anyUpdated = true;
 
         try {
-          const [rx, ry, rw, rh] = cfg.rect;
           const sx = Math.round(img.naturalWidth * rx);
           const sy = Math.round(img.naturalHeight * ry);
           const sw = Math.max(10, Math.round(img.naturalWidth * rw));
@@ -1481,11 +1502,12 @@
           const ctx = canvas.getContext('2d');
           ctx.drawImage(img, sx, sy, sw, sh, 0, 0, sw, sh);
           croppedPoseCache[poseKey] = canvas.toDataURL('image/png');
-          anyCropped = true;
-        } catch (e) {}
+        } catch (e) {
+          // Canvas tainted on local file:// -> will seamlessly use cssFallbackPoseMap
+        }
       });
 
-      if (anyCropped) {
+      if (anyUpdated) {
         renderExercisesForDay(appState.selectedDay || 1);
         if (timerState.exercise) {
           const stage = document.getElementById('trainer-pose-stage');
@@ -1864,6 +1886,20 @@
     function renderExercisePoseHTML(poseKey) {
       if (croppedPoseCache[poseKey]) {
         return `<img src="${croppedPoseCache[poseKey]}" alt="${poseKey}" class="w-full h-full object-contain rounded-xl" />`;
+      }
+
+      if (cssFallbackPoseMap[poseKey]) {
+        const { src, rx, ry, rw, rh } = cssFallbackPoseMap[poseKey];
+        const bgSizeX = (100 / rw).toFixed(2);
+        const bgSizeY = (100 / rh).toFixed(2);
+        const bgPosX = rw < 1 ? ((rx / (1 - rw)) * 100).toFixed(2) : 0;
+        const bgPosY = rh < 1 ? ((ry / (1 - rh)) * 100).toFixed(2) : 0;
+        return `
+          <div role="img" aria-label="${poseKey}"
+            class="w-full h-full max-w-[230px] mx-auto rounded-xl bg-no-repeat"
+            style="background-image: url('${src}'); background-size: ${bgSizeX}% ${bgSizeY}%; background-position: ${bgPosX}% ${bgPosY}%;">
+          </div>
+        `;
       }
 
       const isSlideBoard = poseKey.startsWith('sb_');
@@ -2953,7 +2989,127 @@
     // -----------------------------------------------------------
     function updateAllTopProgressBars() {
       const today = getTodayKey();
-// ... existing code ... -->
+
+      // 1. Workout Tab Top Progress Bar
+      const dayExercises = getExercisesForDay(appState.selectedDay || 1);
+      const totalEx = Math.max(1, dayExercises.length);
+      const doneEx = dayExercises.filter(ex => appState.completedExercises[`${today}_${ex.id}`]).length;
+      const exPct = Math.round((doneEx / totalEx) * 100);
+
+      const wkBar = document.getElementById('workout-top-progress-bar');
+      const wkText = document.getElementById('workout-top-progress-text');
+      const wkCue = document.getElementById('workout-top-progress-cue');
+      if (wkBar) wkBar.style.width = `${exPct}%`;
+      if (wkText) wkText.textContent = `${exPct}% (${doneEx}/${dayExercises.length} ท่า)`;
+      if (wkCue) {
+        wkCue.textContent = exPct === 100
+          ? '🎉 สุดยอด! คุณฝึกครบทุกท่าของวันนี้แล้ว อย่าลืมกดบันทึกผลด้านล่างนะคะ'
+          : doneEx > 0
+            ? `เยี่ยมมาก! ทำไปแล้ว ${doneEx} ท่า เหลืออีก ${dayExercises.length - doneEx} ท่าจะครบเป้าหมายวันนี้`
+            : 'เริ่มต้นฝึกท่าแรกเพื่อเก็บแต้มความสำเร็จของวันนี้!';
+      }
+
+      // 2. Dashboard Tab Top Progress Bar (84-Day Challenge)
+      const totalDays = 84;
+      const doneDays = Object.values(appState.challengeDays).filter(Boolean).length;
+      const dayPct = Math.round((doneDays / totalDays) * 100);
+
+      const dbBar = document.getElementById('dashboard-top-progress-bar');
+      const dbText = document.getElementById('dashboard-top-progress-text');
+      const dbCue = document.getElementById('dashboard-top-progress-cue');
+      if (dbBar) dbBar.style.width = `${dayPct}%`;
+      if (dbText) dbText.textContent = `${dayPct}% (${doneDays}/${totalDays} วัน)`;
+      if (dbCue) {
+        dbCue.textContent = doneDays > 0
+          ? `คุณผ่านภารกิจมาแล้ว ${doneDays} วัน! ความสม่ำเสมอคือกุญแจสู่หุ่นสวยเอวคอด`
+          : 'เริ่มต้นเช็คอินวันแรกของคุณ! ความสม่ำเสมอคือกุญแจสำคัญ';
+      }
+
+      // 3. Nutrition Tab Top Progress Bar (4 Meals + Hydration)
+      const todayLog = ensureTodayMealRecord();
+      const mealsDone = MEAL_SLOT_KEYS.filter(k => !!todayLog[k]).length;
+      const calc = calculatePersonalizedTargets();
+      const waterRatio = Math.min(1, (todayLog.water || 0) / Math.max(1, calc.waterGlasses));
+      const nutPct = Math.round(((mealsDone / 4) * 0.7 + waterRatio * 0.3) * 100);
+
+      const nuBar = document.getElementById('nutrition-top-progress-bar');
+      const nuText = document.getElementById('nutrition-top-progress-text');
+      const nuCue = document.getElementById('nutrition-top-progress-cue');
+      if (nuBar) nuBar.style.width = `${nutPct}%`;
+      if (nuText) nuText.textContent = `${nutPct}% (ทาน ${mealsDone}/4 มื้อ • น้ำ ${todayLog.water || 0}/${calc.waterGlasses} แก้ว)`;
+      if (nuCue) {
+        nuCue.textContent = nutPct >= 100
+          ? '✨ ยอดเยี่ยมมาก! วันนี้คุณดูแลโภชนาการและการดื่มน้ำได้ครบ 100% เต็ม'
+          : 'ทานครบ 4 มื้อ + ดื่มน้ำครบเป้าหมาย เพื่อลดบวมน้ำและเร่งการเผาผลาญไขมัน';
+      }
+    }
+
+    // -----------------------------------------------------------
+    // 11. TOAST NOTIFICATIONS & INITIALIZATION
+    // -----------------------------------------------------------
+    let toastTimeoutId = null;
+
+    function showToast(message, icon = '✨') {
+      const box = document.getElementById('toast-box');
+      const iconEl = document.getElementById('toast-icon');
+      const msgEl = document.getElementById('toast-msg');
+      if (!box || !iconEl || !msgEl) return;
+
+      iconEl.textContent = icon;
+      msgEl.textContent = message;
+      box.classList.remove('translate-y-20', 'opacity-0');
+      box.classList.add('translate-y-0', 'opacity-100');
+
+      if (toastTimeoutId) clearTimeout(toastTimeoutId);
+      toastTimeoutId = setTimeout(() => {
+        box.classList.remove('translate-y-0', 'opacity-100');
+        box.classList.add('translate-y-20', 'opacity-0');
+      }, 3200);
+    }
+
+    window.addEventListener('resize', () => {
+      if (!document.getElementById('tab-dashboard').classList.contains('hidden')) {
+        const sorted = [...appState.measurements].sort((a, b) => a.week - b.week);
+        drawProgressChart(sorted);
+      }
+    });
+
+    window.onload = function () {
+      loadState();
+      generateAppIconsAndManifest();
+
+      voiceCoachEnabled = appState.voiceCoachEnabled !== false;
+      voiceCoachLang = appState.voiceCoachLang || 'th';
+      updateVoiceCoachUI();
+      updateSlideBoardToggleUI();
+
+      const restSel = document.getElementById('sel-rest-seconds');
+      if (restSel && appState.restSeconds) {
+        restSel.value = String(appState.restSeconds);
+      }
+
+      applyPersonalizationToUI();
+      selectPhase(appState.selectedPhase || 1);
+      renderDayTabs();
+      renderExercisesForDay(appState.selectedDay || 1);
+
+      const initialExercises = getExercisesForDay(appState.selectedDay || 1);
+      if (initialExercises.length > 0) {
+        selectExerciseForTimer(appState.selectedDay || 1, initialExercises[0].id, false);
+      }
+
+      renderNutrition();
+      updateAllTopProgressBars();
+      autoLoadAndCropAllDayCards();
+
+      if (countdownIntervalId) clearInterval(countdownIntervalId);
+      countdownIntervalId = setInterval(() => {
+        const cdEl = document.getElementById('meal-midnight-countdown');
+        if (cdEl) {
+          cdEl.textContent = getTimeUntilMidnightText();
+        }
+      }, 60000);
+
       if (!appState.hasOnboarded) {
         openOnboardingModal(true);
       }

@@ -2,6 +2,11 @@
 
 All notable changes to the **3-Month Feminine Sculpting & Fat Loss Plan** web application are documented in this file.
 
+## [13.3.1] - 2026-12-12
+### Fixed
+- **Initial Load Blank Screen & Truncated Script Repair:** Restored the complete initialization block (`updateAllTopProgressBars()`, `showToast()`, and `window.onload`) in `index.html` so all tabs, exercise cards, and timers render immediately upon opening.
+- **Dual-Layer Auto-Crop (`Canvas` + `CSS Background Fallback`):** Added `cssFallbackPoseMap` and flexible filename resolution (`day1.jpg`, `day1.png`, `slideboard_guide.jpg`) so exercise illustrations render reliably even when opened directly from local storage (`file://`) where browsers restrict `<canvas>` pixel extraction.
+
 ## [13.3.0] - 2026-12-12
 ### Added
 - **Bilingual Female AI Coach (`TH` / `EN` Switchable):** Added a language switcher (`🇹🇭 TH` / `🇬🇧 EN`), smart female voice matching (`Premwadee`/`Kanya` for Thai, `Samantha`/`Victoria`/Female voices for English), and friendly mid-set motivational cues.

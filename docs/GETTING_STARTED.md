@@ -1,4 +1,4 @@
-# Getting Started & Deployment Guide (v13.3.0) 🌸
+# Getting Started & Deployment Guide (v13.3.1) 🌸
 
 ## 1. Local Preview
 
@@ -9,7 +9,7 @@
 ## 2. Folder `images/` Setup (8 Vertical Infographic Files)
 
 Place these **8 vertical poster files** inside the `images/` folder (supports `.jpg`, `.png`, or `.jpeg`):
-* `images/day1.jpg` through `images/day7.jpg` — 7-day vertical workout infographic posters (the app automatically crops out the text and displays only the character pose illustrations).
+* `images/day1.jpg` through `images/day7.jpg` — 7-day vertical workout infographic posters (the app automatically crops out the text and displays only the character pose illustrations via Canvas or CSS Background fallback).
 * `images/slideboard_guide.jpg` — 4-pose vertical **บอร์ดสไลด์พิลาทิส (Auto-Rebound Pilates Slide Board)** poster (automatically cropped to character illustrations for Days 1, 2, 5, and 6).
 
 *(Note: Even if `images/` is empty, the app automatically renders inline SVG vector illustrations for all 24 exercises.)*
