@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>3-Month Feminine Sculpting & Fat Loss Plan v13.1</title>
+  <title>3-Month Feminine Sculpting & Fat Loss Plan v13.2</title>
 
   <!-- Cross-Platform PWA Meta Tags -->
   <meta name="application-name" content="3-Month Feminine Sculpting & Fat Loss Plan" />
@@ -87,7 +87,7 @@
             <h1 class="text-sm sm:text-base font-bold text-gray-800 leading-tight truncate">
               3-Month Feminine Sculpting & Fat Loss Plan
             </h1>
-            <span class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-gradient-to-r from-rose-500 to-purple-600 text-white shrink-0 shadow-2xs">v13.1</span>
+            <span class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-gradient-to-r from-rose-500 to-purple-600 text-white shrink-0 shadow-2xs">v13.2</span>
           </div>
           <p id="header-user-profile" class="text-[11px] text-gray-500 truncate">
             ปั้นหุ่นผู้หญิง ลดหน้าท้อง & ลดลำคอ • อายุ 30 ปี | 159 ซม. | 70 กก.
@@ -147,7 +147,7 @@
     </section>
 
     <!-- ========================================================= -->
-    <!-- TAB 1: WORKOUT TIMER & 7-DAY SCHEDULE (v13.1 STUDIO)      -->
+    <!-- TAB 1: WORKOUT TIMER & 7-DAY SCHEDULE (v13.2 STUDIO)      -->
     <!-- ========================================================= -->
     <div id="tab-workout" class="space-y-4">
 
@@ -316,153 +316,113 @@
     </div>
 
     <!-- ========================================================= -->
-    <!-- TAB 2: PROGRESS DASHBOARD (84 DAYS & BODY MEASUREMENTS)   -->
+    <!-- TAB 2: PERSONALIZED DASHBOARD, 84-DAY GRID & MEASUREMENTS -->
     <!-- ========================================================= -->
     <div id="tab-dashboard" class="hidden space-y-4">
       <section class="bg-white rounded-2xl p-3.5 border border-purple-100 shadow-xs space-y-2">
         <div class="flex items-center justify-between gap-2">
           <span class="text-xs font-bold text-gray-800 flex items-center gap-1.5">
-            <span>🏆</span> ความคืบหน้าภารกิจปั้นหุ่น 3 เดือน (84 วัน)
+            <span>🏆</span> ความคืบหน้าภารกิจ 3 เดือน (84 วัน)
           </span>
           <span id="dashboard-top-progress-text" class="text-xs font-bold text-purple-600">0% (0/84 วัน)</span>
         </div>
         <div class="w-full h-3 bg-gray-100 rounded-full overflow-hidden p-0.5">
-          <div id="dashboard-top-progress-bar" class="h-full rounded-full bg-gradient-to-r from-purple-500 via-pink-500 to-rose-500 transition-all duration-500" style="width: 0%"></div>
+          <div id="dashboard-top-progress-bar" class="h-full rounded-full bg-gradient-to-r from-purple-500 to-rose-500 transition-all duration-500" style="width: 0%"></div>
         </div>
-        <p id="dashboard-top-progress-cue" class="text-[11px] text-gray-500">ทุกวันที่ฝึกครบจะช่วยให้เอวคอดและลำคอเรียวระหงขึ้นอย่างชัดเจน!</p>
+        <p id="dashboard-top-progress-cue" class="text-[11px] text-gray-500">เริ่มต้นเช็คอินวันแรกของคุณ! ความสม่ำเสมอคือกุญแจสำคัญ</p>
       </section>
 
-      <section class="bg-gradient-to-r from-rose-500 via-pink-500 to-purple-600 text-white rounded-3xl p-4 shadow-md space-y-2.5">
-        <div class="flex items-start justify-between gap-2">
+      <section class="bg-gradient-to-r from-rose-50 via-pink-50 to-purple-50 rounded-3xl p-4 border border-rose-200 shadow-xs flex items-center justify-between gap-3 flex-wrap">
+        <div class="space-y-1">
+          <h3 id="dash-profile-name" class="text-sm sm:text-base font-bold text-gray-800">Dashboard เฉพาะบุคคล: โปรไฟล์ของฉัน</h3>
+          <p id="dash-profile-stats" class="text-xs text-gray-600">อายุ 30 ปี • ส่วนสูง 159 ซม. • เริ่มต้น 70 กก. • BMI: 27.7</p>
+          <p id="dash-calorie-recommendation" class="text-[11px] font-bold text-rose-700">🎯 แคลอรีแนะนำ: ~1,450 kcal/วัน | ดื่มน้ำเป้าหมาย: 2.5 ลิตร/วัน (10 แก้ว)</p>
+        </div>
+        <button onclick="openOnboardingModal(true)" class="px-3.5 py-2 rounded-xl bg-white border border-rose-200 text-rose-700 text-xs font-bold shadow-2xs active:scale-95">
+          ✏️ แก้ไขข้อมูลเริ่มต้น
+        </button>
+      </section>
+
+      <!-- 4 KPI Cards -->
+      <section class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+        <div class="bg-white rounded-2xl p-3.5 border border-gray-200 shadow-xs">
+          <div class="text-[11px] font-semibold text-gray-500">ความสำเร็จ 84 วัน</div>
+          <div id="kpi-challenge-pct" class="text-2xl font-bold text-rose-600 mt-1">0%</div>
+          <div id="kpi-days-done" class="text-[11px] text-gray-500 mt-0.5">ฝึกสำเร็จ 0 / 84 วัน</div>
+        </div>
+        <div class="bg-white rounded-2xl p-3.5 border border-gray-200 shadow-xs">
+          <div class="text-[11px] font-semibold text-gray-500">น้ำหนักปัจจุบัน (กก.)</div>
+          <div id="kpi-current-weight" class="text-2xl font-bold text-teal-600 mt-1">70.0</div>
+          <div id="kpi-weight-diff" class="text-[11px] text-gray-500 mt-0.5">เริ่มต้น 70 กก.</div>
+        </div>
+        <div class="bg-white rounded-2xl p-3.5 border border-gray-200 shadow-xs">
+          <div class="text-[11px] font-semibold text-gray-500">รอบเอว / สะโพก (ซม.)</div>
+          <div class="text-2xl font-bold text-purple-600 mt-1"><span id="kpi-waist">--</span> / <span id="kpi-hip">--</span></div>
+          <div id="kpi-whr-ratio" class="text-[11px] text-gray-500 mt-0.5">สัดส่วนเอว/สะโพก: --</div>
+        </div>
+        <div class="bg-white rounded-2xl p-3.5 border border-gray-200 shadow-xs">
+          <div class="text-[11px] font-semibold text-gray-500">รอบลำคอ (ซม.)</div>
+          <div id="kpi-neck" class="text-2xl font-bold text-amber-600 mt-1">--</div>
+          <div class="text-[11px] text-gray-500 mt-0.5">โฟกัสลดกล้ามเนื้อบ่าคอ</div>
+        </div>
+      </section>
+
+      <!-- Weight Trend Chart -->
+      <section class="bg-white rounded-3xl p-4 border border-gray-200 shadow-xs space-y-2">
+        <div class="flex items-center justify-between">
+          <h4 class="text-sm font-bold text-gray-800">📈 กราฟแนวโน้มน้ำหนักตัว (12 สัปดาห์)</h4>
+          <span class="text-[11px] text-gray-400">อัปเดตอัตโนมัติ</span>
+        </div>
+        <div class="w-full h-44">
+          <canvas id="progress-chart" class="w-full h-full"></canvas>
+        </div>
+      </section>
+
+      <!-- Weekly Measurement Log Form & Table -->
+      <section class="bg-white rounded-3xl p-4 border border-gray-200 shadow-xs space-y-3">
+        <h4 class="text-sm font-bold text-gray-800">📏 บันทึกน้ำหนัก & สัดส่วนรายสัปดาห์</h4>
+        <form onsubmit="saveMeasurement(event)" class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-xs">
           <div>
-            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-white/20">✨ โปรไฟล์สุขภาพเฉพาะบุคคล</span>
-            <h2 id="dash-profile-name" class="text-base sm:text-lg font-bold mt-1">Dashboard เฉพาะบุคคล: โปรไฟล์ของฉัน</h2>
+            <label class="block text-gray-600 font-medium mb-1">สัปดาห์ที่ (1–12)</label>
+            <input type="number" id="inp-week" min="1" max="12" value="1" required
+              class="w-full h-10 px-2.5 rounded-xl border border-gray-300 bg-gray-50" />
           </div>
-          <button onclick="openOnboardingModal(true)"
-            class="h-9 px-3 rounded-xl bg-white text-rose-600 text-xs font-bold shadow-xs shrink-0">
-            ✏️ แก้ไข
-          </button>
-        </div>
-        <p id="dash-profile-stats" class="text-xs text-rose-100">
-          อายุ 30 ปี • ส่วนสูง 159 ซม. • เริ่มต้น 70 กก. (เป้าหมาย 60 กก.) • BMI: 27.7
-        </p>
-        <p id="dash-calorie-recommendation" class="text-xs font-semibold text-amber-200">
-          🎯 แคลอรีแนะนำ: ~1,450 kcal/วัน | ดื่มน้ำเป้าหมาย: 2.5 ลิตร/วัน
-        </p>
-      </section>
-
-      <div class="grid grid-cols-2 gap-2.5">
-        <div class="bg-white p-3.5 rounded-2xl border border-rose-100 shadow-xs">
-          <div class="text-[11px] text-gray-500">ความสำเร็จ 3 เดือน</div>
-          <div id="kpi-challenge-pct" class="text-2xl font-bold text-rose-600 mt-0.5">0%</div>
-          <div id="kpi-days-done" class="text-[11px] text-gray-400 mt-0.5">ฝึกสำเร็จ 0 / 84 วัน</div>
-        </div>
-        <div class="bg-white p-3.5 rounded-2xl border border-teal-100 shadow-xs">
-          <div class="text-[11px] text-gray-500">น้ำหนักปัจจุบัน</div>
-          <div class="flex items-baseline gap-1 mt-0.5">
-            <span id="kpi-current-weight" class="text-2xl font-bold text-teal-600">70.0</span>
-            <span class="text-xs text-gray-500">กก.</span>
+          <div>
+            <label class="block text-gray-600 font-medium mb-1">น้ำหนัก (กก.) *</label>
+            <input type="number" step="0.1" id="inp-weight" placeholder="เช่น 69.2" required
+              class="w-full h-10 px-2.5 rounded-xl border border-gray-300 bg-gray-50" />
           </div>
-          <div id="kpi-weight-diff" class="text-[11px] text-gray-400 mt-0.5">เป้าหมายลดไขมันหน้าท้อง</div>
-        </div>
-        <div class="bg-white p-3.5 rounded-2xl border border-purple-100 shadow-xs">
-          <div class="text-[11px] text-gray-500">สัดส่วน เอว / สะโพก</div>
-          <div class="flex items-baseline gap-1 mt-0.5">
-            <span id="kpi-waist" class="text-lg font-bold text-purple-600">--</span>
-            <span class="text-xs text-gray-400">/</span>
-            <span id="kpi-hip" class="text-lg font-bold text-pink-600">--</span>
-            <span class="text-xs text-gray-500">ซม.</span>
+          <div>
+            <label class="block text-gray-600 font-medium mb-1">รอบเอว (ซม.)</label>
+            <input type="number" step="0.1" id="inp-waist" placeholder="ซม."
+              class="w-full h-10 px-2.5 rounded-xl border border-gray-300 bg-gray-50" />
           </div>
-          <div id="kpi-whr-ratio" class="text-[11px] text-gray-400 mt-0.5">เน้นเอวคอด สะโพกผาย</div>
-        </div>
-        <div class="bg-white p-3.5 rounded-2xl border border-amber-100 shadow-xs">
-          <div class="text-[11px] text-gray-500">รอบลำคอ (ลดกล้ามเนื้อบ่า)</div>
-          <div class="flex items-baseline gap-1 mt-0.5">
-            <span id="kpi-neck" class="text-2xl font-bold text-amber-600">--</span>
-            <span class="text-xs text-gray-500">ซม.</span>
+          <div>
+            <label class="block text-gray-600 font-medium mb-1">รอบสะโพก (ซม.)</label>
+            <input type="number" step="0.1" id="inp-hip" placeholder="ซม."
+              class="w-full h-10 px-2.5 rounded-xl border border-gray-300 bg-gray-50" />
           </div>
-          <div id="kpi-neck-diff" class="text-[11px] text-gray-400 mt-0.5">เป้าหมาย: ลำคอเรียวระหง</div>
-        </div>
-      </div>
-
-      <section class="bg-white p-4 rounded-3xl border border-gray-200 shadow-xs space-y-3">
-        <h3 class="text-sm font-bold text-gray-800">📝 บันทึกน้ำหนัก & สัดส่วนรายสัปดาห์</h3>
-        <form onsubmit="saveMeasurement(event)" class="space-y-2.5 text-xs">
-          <div class="grid grid-cols-2 gap-2">
-            <div>
-              <label class="block font-semibold text-gray-700 mb-1">สัปดาห์ที่</label>
-              <select id="inp-week" class="w-full h-11 px-3 rounded-xl border border-gray-300 bg-gray-50">
-                <option value="1">สัปดาห์ที่ 1</option>
-                <option value="2">สัปดาห์ที่ 2</option>
-                <option value="3">สัปดาห์ที่ 3</option>
-                <option value="4">สัปดาห์ที่ 4 (จบเดือน 1)</option>
-                <option value="5">สัปดาห์ที่ 5</option>
-                <option value="6">สัปดาห์ที่ 6</option>
-                <option value="7">สัปดาห์ที่ 7</option>
-                <option value="8">สัปดาห์ที่ 8 (จบเดือน 2)</option>
-                <option value="9">สัปดาห์ที่ 9</option>
-                <option value="10">สัปดาห์ที่ 10</option>
-                <option value="11">สัปดาห์ที่ 11</option>
-                <option value="12">สัปดาห์ที่ 12 (จบคอร์ส)</option>
-              </select>
-            </div>
-            <div>
-              <label class="block font-semibold text-gray-700 mb-1">น้ำหนัก (กก.)</label>
-              <input type="number" step="0.1" id="inp-weight" placeholder="เช่น 68.5" required
-                class="w-full h-11 px-3 rounded-xl border border-gray-300 bg-gray-50" />
-            </div>
+          <div class="col-span-2 sm:col-span-1">
+            <label class="block text-gray-600 font-medium mb-1">รอบลำคอ (ซม.)</label>
+            <input type="number" step="0.1" id="inp-neck" placeholder="ซม."
+              class="w-full h-10 px-2.5 rounded-xl border border-gray-300 bg-gray-50" />
           </div>
-
-          <div class="grid grid-cols-3 gap-2">
-            <div>
-              <label class="block font-semibold text-gray-700 mb-1">เอว (ซม.)</label>
-              <input type="number" step="0.1" id="inp-waist" placeholder="78"
-                class="w-full h-11 px-2.5 rounded-xl border border-gray-300 bg-gray-50" />
-            </div>
-            <div>
-              <label class="block font-semibold text-gray-700 mb-1">สะโพก (ซม.)</label>
-              <input type="number" step="0.1" id="inp-hip" placeholder="95"
-                class="w-full h-11 px-2.5 rounded-xl border border-gray-300 bg-gray-50" />
-            </div>
-            <div>
-              <label class="block font-semibold text-gray-700 mb-1">รอบคอ (ซม.)</label>
-              <input type="number" step="0.1" id="inp-neck" placeholder="36"
-                class="w-full h-11 px-2.5 rounded-xl border border-gray-300 bg-gray-50" />
-            </div>
-          </div>
-
           <button type="submit"
-            class="w-full h-12 rounded-2xl bg-rose-500 active:bg-rose-600 text-white font-bold text-sm shadow-xs transition">
-            💾 บันทึกข้อมูลสัดส่วน
+            class="col-span-2 sm:col-span-5 h-11 rounded-2xl bg-rose-500 active:bg-rose-600 text-white font-bold text-xs shadow-xs">
+            💾 บันทึกข้อมูลสัปดาห์นี้
           </button>
         </form>
 
-        <div class="pt-2 border-t border-gray-100 flex items-center justify-between gap-2 text-xs">
-          <button onclick="exportProgressData()" class="h-10 px-3 rounded-xl bg-gray-100 text-gray-700 font-semibold">
-            ⬇️ สำรองข้อมูล (JSON)
-          </button>
-          <label class="h-10 px-3 rounded-xl bg-gray-100 text-gray-700 font-semibold cursor-pointer flex items-center">
-            ⬆️ นำเข้าข้อมูล
-            <input type="file" accept=".json" onchange="importProgressData(event)" class="hidden" />
-          </label>
-        </div>
-      </section>
-
-      <section class="bg-white p-4 rounded-3xl border border-gray-200 shadow-xs space-y-3">
-        <h3 class="text-sm font-bold text-gray-800">📈 กราฟแนวโน้มน้ำหนักและสัดส่วน</h3>
-        <div class="w-full h-44 bg-gray-50 rounded-2xl p-2 border border-gray-100">
-          <canvas id="progress-chart" class="w-full h-full"></canvas>
-        </div>
-        <div class="overflow-x-auto max-h-44 overflow-y-auto border border-gray-100 rounded-2xl">
-          <table class="w-full text-left text-xs">
-            <thead class="bg-gray-50 text-gray-600 sticky top-0">
-              <tr>
-                <th class="py-2 px-2.5">สัปดาห์</th>
-                <th class="py-2 px-2.5">น้ำหนัก</th>
-                <th class="py-2 px-2.5">เอว</th>
-                <th class="py-2 px-2.5">สะโพก</th>
-                <th class="py-2 px-2.5">คอ</th>
-                <th class="py-2 px-2.5"></th>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="border-b border-gray-200 text-gray-500">
+                <th class="py-2 px-3">ช่วงเวลา</th>
+                <th class="py-2 px-3">น้ำหนัก</th>
+                <th class="py-2 px-3">เอว</th>
+                <th class="py-2 px-3">สะโพก</th>
+                <th class="py-2 px-3">ลำคอ</th>
+                <th class="py-2 px-3 text-right">จัดการ</th>
               </tr>
             </thead>
             <tbody id="measurement-table-body" class="divide-y divide-gray-100"></tbody>
@@ -470,19 +430,35 @@
         </div>
       </section>
 
-      <section class="bg-white p-4 rounded-3xl border border-gray-200 shadow-xs space-y-3">
-        <div class="flex items-center justify-between gap-2">
-          <h3 class="text-sm font-bold text-gray-800">🗓️ ตารางเช็คอิน 12 สัปดาห์ (84 วัน)</h3>
-          <span class="text-xs font-semibold px-2.5 py-1 rounded-full bg-teal-50 text-teal-700 border border-teal-200">
-            สัปดาห์ที่ <strong id="current-week-badge">1</strong> / 12
-          </span>
+      <!-- 84-Day Consistency Grid -->
+      <section class="bg-white rounded-3xl p-4 border border-gray-200 shadow-xs space-y-3">
+        <div class="flex items-center justify-between">
+          <h4 class="text-sm font-bold text-gray-800">🗓️ ตารางเช็คอินความสม่ำเสมอ 12 สัปดาห์ (84 วัน)</h4>
+          <span class="text-[11px] text-gray-500">แตะตัวเลขวันเพื่อเช็คอิน</span>
         </div>
-        <div id="challenge-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+        <div id="challenge-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
+      </section>
+
+      <!-- Backup & Restore JSON -->
+      <section class="bg-white rounded-3xl p-4 border border-gray-200 shadow-xs flex items-center justify-between gap-2 flex-wrap">
+        <div class="text-xs text-gray-600">
+          <div class="font-bold text-gray-800">💾 สำรอง & กู้คืนข้อมูลความคืบหน้า</div>
+          <div>บันทึกข้อมูลทั้งหมดเก็บไว้ในเครื่องอย่างปลอดภัย</div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="exportProgressData()" class="px-3.5 py-2 rounded-xl bg-teal-600 text-white text-xs font-bold shadow-2xs">
+            ⬇️ ส่งออก JSON
+          </button>
+          <label class="px-3.5 py-2 rounded-xl bg-gray-100 border border-gray-300 text-gray-700 text-xs font-bold cursor-pointer">
+            ⬆️ นำเข้า JSON
+            <input type="file" accept=".json" onchange="importProgressData(event)" class="hidden" />
+          </label>
+        </div>
       </section>
     </div>
 
     <!-- ========================================================= -->
-    <!-- TAB 3: DAILY NUTRITION & HYDRATION TRACKER (v13.1)        -->
+    <!-- TAB 3: DAILY NUTRITION & HYDRATION TRACKER (v13.2)        -->
     <!-- ========================================================= -->
     <div id="tab-nutrition" class="hidden space-y-4">
       <section class="bg-white rounded-2xl p-3.5 border border-teal-100 shadow-xs space-y-2">
@@ -685,15 +661,16 @@
   </div>
 
   <!-- ========================================================= -->
-  <!-- JAVASCRIPT LOGIC: v13.1 AUTO-REBOUND PILATES SLIDE BOARD  -->
+  <!-- JAVASCRIPT LOGIC: v13.2 AUTO-CROP & STORAGE MIGRATION     -->
   <!-- ========================================================= -->
   <script>
     // -----------------------------------------------------------
-    // 1. APP STATE & PERSISTENCE
+    // 1. APP STATE, PERSISTENCE & LEGACY MIGRATION (v13.2)
     // -----------------------------------------------------------
     const STORAGE_KEY = 'feminine_sculpt_v13_state';
 
     let appState = {
+      version: '13.2.0',
       hasOnboarded: false,
       selectedPhase: 1,
       selectedDay: 1,
@@ -728,19 +705,52 @@
 
     function saveState() {
       try {
+        appState.version = '13.2.0';
         localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {}
+    }
+
+    function migrateLegacyStorageIfNeeded() {
+      try {
+        if (localStorage.getItem(STORAGE_KEY)) return;
+        const legacyKeys = [
+          'feminine_sculpt_v12_state',
+          'feminine_sculpt_v11_state',
+          'feminine_sculpt_v10_state'
+        ];
+        for (const k of legacyKeys) {
+          const raw = localStorage.getItem(k);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === 'object') {
+              appState = {
+                ...appState,
+                ...parsed,
+                version: '13.2.0',
+                profile: parsed.profile ? { ...appState.profile, ...parsed.profile } : appState.profile
+              };
+              saveState();
+              break;
+            }
+          }
+        }
       } catch (e) {}
     }
 
     function loadState() {
       try {
+        migrateLegacyStorageIfNeeded();
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
           appState = {
             ...appState,
             ...parsed,
-            profile: parsed.profile ? { ...appState.profile, ...parsed.profile } : appState.profile
+            version: '13.2.0',
+            profile: parsed.profile ? { ...appState.profile, ...parsed.profile } : appState.profile,
+            completedExercises: parsed.completedExercises || {},
+            challengeDays: parsed.challengeDays || {},
+            dailyMeals: parsed.dailyMeals || {}
           };
         }
       } catch (e) {}
@@ -761,7 +771,7 @@
         if (appleIcon) appleIcon.href = iconUrl;
 
         const manifestObj = {
-          name: '3-Month Feminine Sculpting & Fat Loss Plan v13.1',
+          name: '3-Month Feminine Sculpting & Fat Loss Plan v13.2',
           short_name: 'Feminine Sculpt',
           start_url: '.',
           display: 'standalone',
@@ -800,7 +810,7 @@
     }
 
     // -----------------------------------------------------------
-    // 2. WORKOUT PLAN DATA (7 DAYS + 4 PILATES SLIDE BOARD POSES)
+    // 2. WORKOUT PLAN DATA (MATCHED TO ORIGINAL POSTERS + 4 SLIDE BOARD POSES)
     // -----------------------------------------------------------
     const WORKOUT_PLAN = [
       {
@@ -813,7 +823,7 @@
           {
             id: 'd1_ex1',
             name: 'สะพานสะโพก (Glute Bridges)',
-            repsText: '3 เซต × 45 วินาที (พัก 30 วิ)',
+            repsText: '3 เซต × 15–20 ครั้ง (หรือ 45 วิ)',
             sets: 3,
             secondsPerSet: 45,
             pose: 'glute_bridge',
@@ -822,30 +832,30 @@
           },
           {
             id: 'd1_ex2',
-            name: 'เตะขาไปด้านหลัง (Donkey Kicks)',
-            repsText: '3 เซต × 45 วินาที (พัก 30 วิ)',
+            name: 'ดองกี้คิก (Donkey Kicks)',
+            repsText: '3 เซต × 15 ครั้ง/ข้าง (หรือ 45 วิ)',
             sets: 3,
             secondsPerSet: 45,
             pose: 'donkey_kicks',
-            rhythmCue: 'ท่าฝึก: คลานสี่ขา ปล่อยไหล่สบาย เตะส้นเท้าขึ้น',
-            instructions: 'คุกเข่าคลานสี่ขา ปล่อยหัวไหล่และลำคอผ่อนคลาย เตะส้นเท้าขึ้นด้านบนทีละข้างโดยไม่แอ่นหลังล่าง'
+            rhythmCue: 'ท่าฝึก: คุกเข่าสี่ขา เตะขาขึ้นตั้งฉาก 90 องศา',
+            instructions: 'คุกเข่าสี่ขา ปล่อยหัวไหล่และลำคอผ่อนคลาย เตะขาขึ้นด้านบนตั้งฉาก 90 องศาโดยไม่แอ่นหลังล่าง'
           },
           {
             id: 'd1_ex3',
-            name: 'เปิดสะโพกด้านข้าง (Clamshells)',
-            repsText: '3 เซต × 40 วินาที (พัก 30 วิ)',
+            name: 'เคิร์ตซี่ลันจ์ (Curtsy Lunges)',
+            repsText: '3 เซต × 12 ครั้ง/ข้าง (หรือ 45 วิ)',
             sets: 3,
-            secondsPerSet: 40,
-            pose: 'clamshells',
-            rhythmCue: 'ท่าฝึก: นอนตะแคง เปิดเข่าบน เติมส่วนเว้าสะโพก',
-            instructions: 'นอนตะแคง งอเข่า 45 องศา เท้าชิดกัน ค่อยๆ เปิดเข่าด้านบนขึ้นช้าๆ เพื่อกระชับสะโพกด้านข้างให้ผายสวย'
+            secondsPerSet: 45,
+            pose: 'curtsy_lunges',
+            rhythmCue: 'ท่าฝึก: ก้าวขาไขว้หลัง ย่อตัว ลำตัวตั้งตรง',
+            instructions: 'ยืนตัวตรง ก้าวขาข้างหนึ่งไขว้ไปด้านหลังเฉียงๆ แล้วย่อตัวลง รักษาลำตัวตั้งตรง เน้นปั้นสะโพกด้านข้างและก้น'
           }
         ],
         slideBoardExercises: [
           {
             id: 'd1_sb1',
             name: 'คุกเข่าสไลด์หนีบต้นขาใน & อุ้งเชิงกราน (Kneeling Inner-Thigh Glide)',
-            repsText: '3 เซต × 45 วินาที (พัก 30 วิ)',
+            repsText: '3 เซต × 12–15 ครั้ง (หรือ 45 วิ)',
             sets: 3,
             secondsPerSet: 45,
             pose: 'sb_inner_thigh',
@@ -857,46 +867,46 @@
       {
         day: 2,
         shortName: 'วันที่ 2',
-        title: 'คาร์ดิโอเบิร์นไขมัน & เอวคอด',
-        desc: 'กระตุ้นการเผาผลาญไขมันหน้าท้องแบบแรงกระแทกต่ำ รักษาข้อเข่าและไม่เกร็งบ่า',
+        title: 'คาร์ดิโอ & ลดรอบเอว',
+        desc: 'กระชับหน้าท้องชั้นลึกและเผาผลาญไขมันรอบเอวโดยไม่เพิ่มความหนาช่วงบน',
         badgeColor: 'bg-purple-100 text-purple-800',
         exercises: [
           {
             id: 'd2_ex1',
-            name: 'ก้าวแตะสลับข้างไร้แรงกระแทก (Low-Impact Step Jacks)',
-            repsText: '3 เซต × 50 วินาที (พัก 30 วิ)',
+            name: 'แขม่วท้อง (Stomach Vacuums)',
+            repsText: '3 เซต × ค้าง 30 วินาที (พัก 20 วิ)',
             sets: 3,
-            secondsPerSet: 50,
-            pose: 'step_jacks',
-            rhythmCue: 'ท่าฝึก: ก้าวเท้าออกด้านข้าง วาดแขนระดับอกเบาๆ',
-            instructions: 'ก้าวเท้าขวาและซ้ายออกด้านข้างสลับกันในจังหวะกระฉับกระเฉง วาดแขนระดับอกโดยไม่ยักไหล่ขึ้น'
+            secondsPerSet: 30,
+            pose: 'stomach_vacuums',
+            rhythmCue: 'ท่าฝึก: หายใจออก คุกเข่า แขม่วสะดือเข้าหาหลัง',
+            instructions: 'คุกเข่าสี่ขา หายใจออกให้สุดแล้วแขม่วสะดือลึกเข้าหาแผ่นหลัง ค้างไว้ 30 วินาทีเพื่อลดรอบเอวให้คอดกิ่ว'
           },
           {
             id: 'd2_ex2',
-            name: 'บิดเอวแตะเข่า (Standing Oblique Crunches)',
-            repsText: '3 เซต × 45 วินาที (พัก 30 วิ)',
+            name: 'เดินเร็วบนทางชัน (Incline Brisk Walking)',
+            repsText: '1 เซต × 35–45 นาที (จับเวลา 60 วิ/รอบ)',
             sets: 3,
-            secondsPerSet: 45,
-            pose: 'standing_oblique',
-            rhythmCue: 'ท่าฝึก: ยกเข่าเฉียงเข้าหาศอก บีบเอวด้านข้าง',
-            instructions: 'ยืนตรง มือแตะหลังใบหูเบาๆ ยกเข่าขึ้นด้านข้างพร้อมเอียงลำตัวเล็กน้อยเพื่อสร้างส่วนเว้าของเอว'
+            secondsPerSet: 60,
+            pose: 'incline_walk',
+            rhythmCue: 'ท่าฝึก: เดินบนลู่วิ่งความชัน ก้าวยาวสม่ำเสมอ',
+            instructions: 'เดินเร็วบนทางชัน ก้าวยาวสม่ำเสมอ เกร็งก้นและหน้าท้องเบาๆ ปล่อยไหล่สบายเพื่อเบิร์นไขมันหน้าท้อง'
           },
           {
             id: 'd2_ex3',
-            name: 'ย่ำเท้าเร็วสลับแขน (Brisk March & Core Twist)',
-            repsText: '3 เซต × 50 วินาที (พัก 30 วิ)',
+            name: 'ไบซิเคิลครันช์ (Bicycle Crunches)',
+            repsText: '3 เซต × 20 ครั้ง (หรือ 45 วิ)',
             sets: 3,
-            secondsPerSet: 50,
-            pose: 'brisk_march',
-            rhythmCue: 'ท่าฝึก: ยกเข่าสูงระดับสะโพก แขม่วหน้าท้องตลอดเวลา',
-            instructions: 'ย่ำเท้าอยู่กับที่ยกเข่าสูงระดับสะโพก แขม่วหน้าท้องส่วนล่างเข้าหาแกนกลางลำตัวตลอดช่วงฝึก'
+            secondsPerSet: 45,
+            pose: 'bicycle_crunches',
+            rhythmCue: 'ท่าฝึก: บิดศอกแตะเข่าสลับข้าง ควบคุมจังหวะ',
+            instructions: 'นอนหงาย มือประคองหลังใบหูเบาๆ บิดศอกแตะเข่าฝั่งตรงข้ามสลับข้างช้าๆ สร้างร่องเอวเลข 11'
           }
         ],
         slideBoardExercises: [
           {
             id: 'd2_sb1',
             name: 'ยืนสไลด์สกีเบิร์นไขมันหน้าท้อง (Standing Ski-Glide Cardio Flow)',
-            repsText: '3 เซต × 45 วินาที (พัก 30 วิ)',
+            repsText: '3 เซต × 30–45 วินาที (พัก 30 วิ)',
             sets: 3,
             secondsPerSet: 45,
             pose: 'sb_ski_glide',
@@ -908,39 +918,49 @@
       {
         day: 3,
         shortName: 'วันที่ 3',
-        title: 'หน้าท้องแบนราบ & ร่องเอวเลข 11',
-        desc: 'กระชับกล้ามเนื้อหน้าท้องชั้นลึก (Transverse Abdominis) ให้หน้าท้องยุบแบนโดยไม่เกร็งคอ',
+        title: 'ลดขนาดคอ & ปรับสรีระ (ลดกล้ามเนื้อ Trapezius)',
+        desc: 'ยืดคลายกล้ามเนื้อบ่าและลำคอให้เรียวระหง พร้อมปรับบุคลิกภาพและปั้นสะโพกด้านนอก',
         badgeColor: 'bg-teal-100 text-teal-800',
         exercises: [
           {
             id: 'd3_ex1',
-            name: 'เหยียดแขนขาสลับนอนหงาย (Dead Bug Core)',
-            repsText: '3 เซต × 45 วินาที (พัก 30 วิ)',
-            sets: 3,
-            secondsPerSet: 45,
-            pose: 'dead_bug',
-            rhythmCue: 'ท่าฝึก: กดหลังล่างติดพื้น เหยียดแขนขาตรงข้ามช้าๆ',
-            instructions: 'นอนหงายยกเข่าตั้งฉาก 90 องศา กดหลังล่างติดพื้นตลอดเวลา ค่อยๆ เหยียดแขนขวาและขาซ้ายออกแล้วดึงกลับ'
+            name: 'ยืดกล้ามเนื้อบ่า (Upper Trapezius Stretch)',
+            repsText: '2 เซต × ค้างข้างละ 30 วินาที',
+            sets: 2,
+            secondsPerSet: 30,
+            pose: 'neck_stretch',
+            rhythmCue: 'ท่าฝึก: เอียงคอเบาๆ แขนอีกข้างเหยียดลง',
+            instructions: 'นั่งหลังตรง เอียงคอไปด้านข้างเบาๆ แขนอีกข้างเหยียดกดลงต่ำเพื่อยืดกล้ามเนื้อบ่าและคอที่หนาให้เรียวเล็ก'
           },
           {
             id: 'd3_ex2',
-            name: 'เอื้อมมือแตะส้นเท้า (Heel Taps)',
-            repsText: '3 เซต × 40 วินาที (พัก 30 วิ)',
+            name: 'กดคางปรับบุคลิก (Chin Tucks / Posture Drill)',
+            repsText: '3 เซต × 10 ครั้ง (หรือ 35 วิ)',
             sets: 3,
-            secondsPerSet: 40,
-            pose: 'heel_taps',
-            rhythmCue: 'ท่าฝึก: วางศีรษะสบาย เอนตัวแตะส้นเท้าซ้าย-ขวา',
-            instructions: 'นอนหงายชันเข่า ยกศีรษะและบ่าขึ้นจากพื้นเล็กน้อยโดยไม่เกร็งคอ เอนตัวด้านข้างแตะส้นเท้าสลับซ้ายขวา'
+            secondsPerSet: 35,
+            pose: 'chin_tucks',
+            rhythmCue: 'ท่าฝึก: ดันหัวไปข้างหลังเบาๆ เก็บคาง ยืดกระดูกคอ',
+            instructions: 'มองตรงไปด้านหน้า ดันศีรษะถอยไปข้างหลังเบาๆ เก็บคางเข้าหาลำคอเพื่อจัดแนวกระดูกคอให้ตั้งตรงสง่างาม'
           },
           {
             id: 'd3_ex3',
-            name: 'สควอตซูโม่กระชับต้นขาใน (Sumo Squat Pulse)',
-            repsText: '3 เซต × 40 วินาที (พัก 30 วิ)',
+            name: 'ท่าแมว-วัว (Cat-Cow Stretch)',
+            repsText: '2 เซต × 10–12 ครั้ง (หรือ 40 วิ)',
+            sets: 2,
+            secondsPerSet: 40,
+            pose: 'cat_cow',
+            rhythmCue: 'ท่าฝึก: คุกเข่าสี่ขา โก่งและแอ่นหลังช้าๆ',
+            instructions: 'คุกเข่าสี่ขา โก่งหลังขึ้นพร้อมหายใจออก และหย่อนหน้าท้องแอ่นหลังเบาๆ พร้อมหายใจเข้า คลายกระดูกสันหลัง'
+          },
+          {
+            id: 'd3_ex4',
+            name: 'ท่าหอยเชลล์ (Clamshells)',
+            repsText: '3 เซต × 15–19 ครั้ง/ข้าง (หรือ 40 วิ)',
             sets: 3,
             secondsPerSet: 40,
-            pose: 'sumo_squat',
-            rhythmCue: 'ท่าฝึก: กางขากว้าง ปลายเท้าเฉียงออก หย่อนสะโพกลง',
-            instructions: 'ยืนกางขากว้างกว่าช่วงไหล่ ปลายเท้าชี้ออก 45 องศา หย่อนสะโพกลงตรงๆ เพื่อกระชับต้นขาด้านในและก้น'
+            pose: 'clamshells',
+            rhythmCue: 'ท่าฝึก: นอนตะแคง เปิดเข่า สร้างก้นและสะโพกด้านนอก',
+            instructions: 'นอนตะแคง งอเข่า 45 องศา เปิดเข่าด้านบนขึ้นช้าๆ โดยให้ฝ่าเท้าชิดกัน เติมเต็มส่วนเว้าสะโพกด้านนอก'
           }
         ],
         slideBoardExercises: []
@@ -948,39 +968,29 @@
       {
         day: 4,
         shortName: 'วันที่ 4',
-        title: 'ยืดคลายบ่าคอ & โยคะระบายบวมน้ำ',
-        desc: 'วันฟื้นฟูร่างกาย เน้นยืดคลายกล้ามเนื้อบ่าและลำคอ (Trapezius) ให้เรียวระหง',
+        title: 'พักแบบเคลื่อนไหว & เดินผ่อนคลาย',
+        desc: 'กระตุ้นการไหลเวียนโลหิต ลดอาการบวมน้ำ และยืดเหยียดคลายกล้ามเนื้อทั่วร่างกาย',
         badgeColor: 'bg-amber-100 text-amber-800',
         exercises: [
           {
             id: 'd4_ex1',
-            name: 'ยืดกล้ามเนื้อบ่าและลำคอ (Upper Trap & Neck Release)',
-            repsText: '2 เซต × 45 วินาที (พัก 15 วิ)',
-            sets: 2,
-            secondsPerSet: 45,
-            pose: 'neck_stretch',
-            rhythmCue: 'ท่าฝึก: เอียงศีรษะช้าๆ กดไหล่ฝั่งตรงข้ามลงต่ำ',
-            instructions: 'นั่งหลังตรง ปล่อยไหล่ทั้งสองข้างลงต่ำ ค่อยๆ เอียงศีรษะไปด้านข้างค้างไว้ หายใจเข้าออกลึกๆ เพื่อคลายกล้ามเนื้อคอ'
+            name: 'เดินเร็วกลางแจ้ง (Brisk Outdoor Walking)',
+            repsText: '1 เซต × 45–60 นาที (จับเวลา 60 วิ/รอบ)',
+            sets: 3,
+            secondsPerSet: 60,
+            pose: 'brisk_walk',
+            rhythmCue: 'ท่าฝึก: เดินด้วยจังหวะคงที่ในโซนเผาผลาญไขมัน',
+            instructions: 'เดินเร็วด้วยจังหวะสม่ำเสมอ แกว่งแขนระดับเอวอย่างเป็นธรรมชาติ ช่วยลดไขมันหน้าท้องโดยไม่ทำให้ล้า'
           },
           {
             id: 'd4_ex2',
-            name: 'ท่าแมว-วัวคลายแนวสันหลัง (Cat-Cow Spine Flow)',
-            repsText: '2 เซต × 45 วินาที (พัก 15 วิ)',
+            name: 'ยืดเหยียดเบาๆ ทั่วตัว (Child’s Pose & Mobility)',
+            repsText: '2 เซต × 60 วินาที (รวม 15 นาที)',
             sets: 2,
-            secondsPerSet: 45,
-            pose: 'cat_cow',
-            rhythmCue: 'ท่าฝึก: โก่งหลังหายใจออก หย่อนท้องเงยหน้าหายใจเข้า',
-            instructions: 'คลานสี่ขา เคลื่อนไหวกระดูกสันหลังช้าๆ ตามจังหวะลมหายใจ ช่วยลดความตึงเครียดบริเวณบ่าและเอว'
-          },
-          {
-            id: 'd4_ex3',
-            name: 'ผีเสื้อเปิดสะโพก (Butterfly Hip Stretch)',
-            repsText: '2 เซต × 50 วินาที (พัก 15 วิ)',
-            sets: 2,
-            secondsPerSet: 50,
-            pose: 'butterfly_stretch',
-            rhythmCue: 'ท่าฝึก: ประกบฝ่าเท้า ยืดหลังตรง ผ่อนคลายต้นขาใน',
-            instructions: 'นั่งประกบฝ่าเท้าเข้าหากัน ดึงส้นเท้าเข้าใกล้ลำตัว ยืดหลังตรง ปล่อยเข่าทั้งสองข้างตกลงตามธรรมชาติ'
+            secondsPerSet: 60,
+            pose: 'childs_pose',
+            rhythmCue: 'ท่าฝึก: ท่าเด็ก (Child’s Pose) ยืดเปิดอกผ่อนคลาย',
+            instructions: 'นั่งทับส้นเท้า ก้มตัวเหยียดแขนไปด้านหน้าจนหน้าผากแตะพื้น ผ่อนคลายบ่า คอ และแผ่นหลังทั้งหมด'
           }
         ],
         slideBoardExercises: []
@@ -988,50 +998,50 @@
       {
         day: 5,
         shortName: 'วันที่ 5',
-        title: 'ปั้นสะโพกผาย & ก้นกลมกลึง',
-        desc: 'เน้นกล้ามเนื้อก้นด้านข้าง (Gluteus Medius) เพื่อสร้างส่วนเว้าสะโพกรับกับเอวคอด',
+        title: 'ปั้นสะโพก & ก้น (สไตล์นาฬิกาทราย)',
+        desc: 'โฟกัสปั้นก้นให้เด้งกลมและขยายส่วนโค้งสะโพกด้านข้างรับกับเอวคอด',
         badgeColor: 'bg-pink-100 text-pink-800',
         exercises: [
           {
             id: 'd5_ex1',
-            name: 'นอนตะแคงยกขาด้านข้าง (Side-Lying Leg Lifts)',
-            repsText: '3 เซต × 45 วินาที (พัก 30 วิ)',
+            name: 'ฮิปทรัสต์ (Hip Thrusts)',
+            repsText: '3 เซต × 15 ครั้ง (หรือ 45 วิ)',
             sets: 3,
             secondsPerSet: 45,
-            pose: 'side_leg_lift',
-            rhythmCue: 'ท่าฝึก: นอนตะแคงลำตัวตรง ยกขาบนขึ้น 45 องศา',
-            instructions: 'นอนตะแคง เหยียดขาตรง ยกขาด้านบนขึ้นช้าๆ โดยให้ปลายเท้าขนานพื้น เน้นเกร็งสะโพกด้านข้าง'
+            pose: 'hip_thrusts',
+            rhythmCue: 'ท่าฝึก: พิงหลังบนเบาะ ยกสะโพก เกร็งก้นเต็มที่',
+            instructions: 'พิงแผ่นหลังส่วนบนกับเบาะหรือโซฟา (ใส่ยางยืดที่ต้นขาถ้ามี) ดันส้นเท้ายกสะโพกขึ้นจนขนานพื้น เกร็งก้น 1 วินาที'
           },
           {
             id: 'd5_ex2',
-            name: 'สะพานสะโพกขาเดียว (Single-Leg Glute Bridge)',
-            repsText: '3 เซต × 40 วินาที (พัก 30 วิ)',
-            sets: 3,
-            secondsPerSet: 40,
-            pose: 'single_glute_bridge',
-            rhythmCue: 'ท่าฝึก: พาดข้อเท้าบนเข่าอีกข้าง แล้วยกสะโพกขึ้น',
-            instructions: 'นอนหงาย พาดข้อเท้าขวาบนเข่าซ้าย (เลข 4) ดันส้นเท้าซ้ายยกสะโพกขึ้น เกร็งก้นเน้นๆ'
-          },
-          {
-            id: 'd5_ex3',
-            name: 'ดับเพลิงเปิดสะโพก (Fire Hydrants)',
-            repsText: '3 เซต × 40 วินาที (พัก 30 วิ)',
+            name: 'ดับเพลิงยกขา (Fire Hydrants)',
+            repsText: '3 เซต × 15 ครั้ง/ข้าง (หรือ 40 วิ)',
             sets: 3,
             secondsPerSet: 40,
             pose: 'fire_hydrant',
-            rhythmCue: 'ท่าฝึก: คลานสี่ขา กางเข่าออกด้านข้างระดับสะโพก',
-            instructions: 'คลานสี่ขา ปล่อยไหล่สบาย กางเข่าข้างหนึ่งออกด้านข้างโดยรักษามุมเข่า 90 องศา ค้างไว้ 1 วินาที'
+            rhythmCue: 'ท่าฝึก: คุกเข่าสี่ขา ยกเข่าเปิดออกด้านข้าง',
+            instructions: 'คุกเข่าสี่ขา ปล่อยไหล่สบาย ยกเข่าเปิดออกด้านข้างระดับสะโพก ค้างไว้ 1 วินาทีแล้วลดลงช้าๆ'
+          },
+          {
+            id: 'd5_ex3',
+            name: 'ซูโม่สควอต (Sumo Squats)',
+            repsText: '3 เซต × 15 ครั้ง (หรือ 45 วิ)',
+            sets: 3,
+            secondsPerSet: 45,
+            pose: 'sumo_squat',
+            rhythmCue: 'ท่าฝึก: ยืนขากว้าง ย่อตัว เน้นก้นและต้นขาด้านใน',
+            instructions: 'ยืนกางขากว้าง ปลายเท้าชี้ออก 45 องศา ย่อสะโพกลงตรงๆ ให้ต้นขาขนานพื้น เน้นกระชับต้นขาด้านในและก้น'
           }
         ],
         slideBoardExercises: [
           {
             id: 'd5_sb1',
-            name: 'สควอตสไลด์ปั้นสะโพก & ก้น (Squat-Hold Side Slide)',
-            repsText: '3 เซต × 35 วินาที (พัก 30 วิ)',
+            name: 'ท่าย่อสควอตสไลด์ข้าง (Squat-Hold Side Slide)',
+            repsText: '3 เซต × 12 ครั้ง/ข้าง (หรือ 35 วิ)',
             sets: 3,
             secondsPerSet: 35,
             pose: 'sb_squat_slide',
-            rhythmCue: 'บอร์ดสไลด์พิลาทิส: ค้างสะโพกต่ำ สไลด์ขาออกด้านข้าง',
+            rhythmCue: 'บอร์ดสไลด์พิลาทิส: ย่อตัวสควอต สไลด์ขาออกด้านข้าง',
             instructions: 'หย่อนสะโพกกึ่งสควอต ทิ้งน้ำหนักลงส้นเท้าและก้น ค้างระดับสะโพกให้นิ่งแล้วสไลด์ขาออกด้านข้างทีละข้าง'
           }
         ]
@@ -1039,50 +1049,50 @@
       {
         day: 6,
         shortName: 'วันที่ 6',
-        title: 'คาร์ดิโอรีดไขมัน & กระชับแกนกลาง',
-        desc: 'ผสมผสานการเบิร์นไขมันทั่วร่างและการกระชับหน้าท้องส่วนล่างให้เรียบเนียน',
+        title: 'เบิร์นหน้าท้อง & กระชับแกนกลาง',
+        desc: 'รีดไขมันหน้าท้องส่วนล่างและสร้างร่องเอวเลข 11 โดยไม่เกร็งบ่าและลำคอ',
         badgeColor: 'bg-indigo-100 text-indigo-800',
         exercises: [
           {
             id: 'd6_ex1',
-            name: 'ก้าวถอยหลังย่อเข่า (Reverse Lunges)',
-            repsText: '3 เซต × 45 วินาที (พัก 30 วิ)',
+            name: 'แพลงก์ศอก (Forearm Plank)',
+            repsText: '3 เซต × 30–45 วินาที (พัก 30 วิ)',
             sets: 3,
-            secondsPerSet: 45,
-            pose: 'reverse_lunge',
-            rhythmCue: 'ท่าฝึก: ก้าวขาไปด้านหลัง ย่อเข่าลง 90 องศา',
-            instructions: 'ยืนตัวตรง ก้าวขาไปด้านหลังแล้วย่อเข่าลง 90 องศา ดันส้นเท้าหน้ากลับขึ้นยืน เน้นก้นและต้นขาหลัง'
+            secondsPerSet: 40,
+            pose: 'forearm_plank',
+            rhythmCue: 'ท่าฝึก: ตัวตรง เกร็งหน้าท้อง ผ่อนคลายหัวไหล่',
+            instructions: 'ตั้งศอกลงบนพื้น เหยียดขาตรงเป็นเส้นตรง เกร็งหน้าท้องส่วนลึกและก้นไว้ กดหัวไหล่ลงห่างใบหู'
           },
           {
             id: 'd6_ex2',
-            name: 'ยกขาสลับนอนหงาย (Flutter Kicks)',
-            repsText: '3 เซต × 40 วินาที (พัก 30 วิ)',
-            sets: 3,
-            secondsPerSet: 40,
-            pose: 'flutter_kicks',
-            rhythmCue: 'ท่าฝึก: สอดมือใต้สะโพก เตะขาสลับขึ้นลงเบาๆ',
-            instructions: 'นอนหงาย สอดมือรองใต้สะโพกเพื่อพยุงหลังล่าง เตะขาสลับขึ้นลงเป็นจังหวะเล็กๆ กระชับท้องน้อย'
-          },
-          {
-            id: 'd6_ex3',
-            name: 'ท่าสุนัขล่าเนื้อทรงตัว (Bird-Dog Core Balance)',
-            repsText: '3 เซต × 45 วินาที (พัก 30 วิ)',
+            name: 'ท่าเบิร์ด-ด็อก (Bird-Dog)',
+            repsText: '3 เซต × 12 ครั้งต่อข้าง (หรือ 45 วิ)',
             sets: 3,
             secondsPerSet: 45,
             pose: 'bird_dog',
-            rhythmCue: 'ท่าฝึก: เหยียดแขนซ้ายและขาขวาตรงขนานพื้น',
-            instructions: 'คลานสี่ขา เหยียดแขนและขาฝั่งตรงข้ามออกไปให้ขนานพื้น เกร็งหน้าท้องและก้นค้างไว้ 2 วินาที'
+            rhythmCue: 'ท่าฝึก: คุกเข่า ยืดแขนและขาฝั่งตรงข้ามสลับกัน',
+            instructions: 'คุกเข่าสี่ขา ยืดแขนขวาและขาซ้ายออกไปให้ขนานพื้น ทรงตัวนิ่ง 2 วินาทีแล้วสลับข้าง เสริมแกนกลางลำตัว'
+          },
+          {
+            id: 'd6_ex3',
+            name: 'คาร์ดิโอแรงกระแทกต่ำ / กระโดดตบ (Low-Impact Cardio)',
+            repsText: '3 เซต × 50 วินาที (วงจรแอโรบิก 15–20 นาที)',
+            sets: 3,
+            secondsPerSet: 50,
+            pose: 'step_jacks',
+            rhythmCue: 'ท่าฝึก: ก้าวแตะหรือกระโดดตบเบาๆ เผาผลาญไขมัน',
+            instructions: 'เคลื่อนไหวต่อเนื่องในจังหวะแอโรบิก วาดแขนขึ้นเหนือศีรษะอย่างนุ่มนวลเพื่อเผาผลาญไขมันทั่วร่างกาย'
           }
         ],
         slideBoardExercises: [
           {
             id: 'd6_sb1',
-            name: 'คุกเข่าตั้งศอกสไลด์หน้าท้องเลข 11 (Kneeling Forearm Ab-Slide)',
-            repsText: '3 เซต × 40 วินาที (พัก 30 วิ)',
+            name: 'ท่าคุกเข่าตั้งศอกสไลด์หน้าท้อง (Kneeling Forearm Ab-Slide)',
+            repsText: '3 เซต × 10–12 ครั้ง (หรือ 40 วิ)',
             sets: 3,
             secondsPerSet: 40,
             pose: 'sb_forearm_ab',
-            rhythmCue: 'บอร์ดสไลด์พิลาทิส: ไถศอกไปด้านหน้า-ดึงกลับด้วยหน้าท้อง',
+            rhythmCue: 'บอร์ดสไลด์พิลาทิส: ตั้งศอกบนบอร์ด สไลด์ตัวไปข้างหน้า',
             instructions: 'คุกเข่าบนเบาะซิลิโคน ตั้งศอกบนแป้นสไลด์ กดหัวไหล่ลงห่างใบหู สไลด์แขนไปด้านหน้าแล้วดึงกลับด้วยกล้ามเนื้อหน้าท้อง'
           }
         ]
@@ -1090,34 +1100,178 @@
       {
         day: 7,
         shortName: 'วันที่ 7',
-        title: 'พักผ่อน & ยืดเหยียดฟื้นฟูกล้ามเนื้อ',
-        desc: 'ให้ร่างกายซ่อมแซมและลดระดับฮอร์โมนความเครียด (Cortisol) เพื่อเร่งการเผาผลาญสัปดาห์ถัดไป',
+        title: 'พักผ่อน, ยืดกล้ามเนื้อคอ & ฟื้นฟู',
+        desc: 'ฟื้นฟูกล้ามเนื้อและคลายความตึงเครียดบริเวณลำคอ บ่า และแผ่นหลัง',
         badgeColor: 'bg-emerald-100 text-emerald-800',
         exercises: [
           {
             id: 'd7_ex1',
-            name: 'ท่าเด็กหมอบคลายแผ่นหลัง (Child’s Pose)',
-            repsText: '2 เซต × 60 วินาที (พัก 15 วิ)',
-            sets: 2,
-            secondsPerSet: 60,
-            pose: 'childs_pose',
-            rhythmCue: 'ท่าฝึก: หย่อนสะโพกทับส้นเท้า ยืดแขนไปด้านหน้าสบายๆ',
-            instructions: 'คุกเข่า หย่อนสะโพกลงบนส้นเท้า เหยียดแขนไปด้านหน้าวางหน้าผากลงบนเสื่อ ผ่อนคลายบ่าและหลังทั้งหมด'
-          },
-          {
-            id: 'd7_ex2',
-            name: 'นอนหงายบิดเอวคลายหลัง (Supine Spinal Twist)',
+            name: 'ผ่อนคลายคอ & บ่า (Trapezius & Neck Release)',
             repsText: '2 เซต × 45 วินาที (พัก 15 วิ)',
             sets: 2,
             secondsPerSet: 45,
-            pose: 'spinal_twist',
-            rhythmCue: 'ท่าฝึก: พับเข่าไปด้านข้าง กางแขนผ่อนคลายไหล่',
-            instructions: 'นอนหงาย กางแขนระดับไหล่ พับเข่าทั้งสองข้างไปด้านข้างช้าๆ ช่วยนวดอวัยวะภายในและคลายเอว'
+            pose: 'neck_release_d7',
+            rhythmCue: 'ท่าฝึก: นั่งเอียงคอเบาๆ และหมุนไหล่คลายกล้ามเนื้อ',
+            instructions: 'นั่งหลังตรง เอียงคอสลับซ้ายขวาช้าๆ แล้วหมุนหัวไหล่ไปด้านหลังเบาๆ เพื่อคลายความตึงของกล้ามเนื้อบ่า'
+          },
+          {
+            id: 'd7_ex2',
+            name: 'พับตัวท่านั่ง & ท่าเด็ก (Seated Forward Fold & Child’s Pose)',
+            repsText: '2 เซต × 60 วินาที (พัก 15 วิ)',
+            sets: 2,
+            secondsPerSet: 60,
+            pose: 'forward_fold_child',
+            rhythmCue: 'ท่าฝึก: ท่ายืดผ่อนคลายเพื่อฟื้นฟูกล้ามเนื้อ',
+            instructions: 'นั่งเหยียดขาพับตัวแตะปลายเท้าค้างไว้ 30 วินาที ต่อด้วยท่าเด็กหมอบอีก 30 วินาทีเพื่อฟื้นฟูกล้ามเนื้อ'
           }
         ],
         slideBoardExercises: []
       }
     ];
+
+    // -----------------------------------------------------------
+    // 3. DAILY MEAL DATABASE (16 LOW-SODIUM SCULPTING MEALS)
+    // -----------------------------------------------------------
+    const MEAL_SLOT_KEYS = ['meal_breakfast', 'meal_lunch', 'meal_snack', 'meal_dinner'];
+
+    const MEAL_DATABASE = {
+      meal_breakfast: [
+        {
+          id: 'bf_1',
+          time: 'มื้อเช้า (08:00)',
+          icon: '🥣',
+          kcal: 360,
+          title: 'ข้าวโอ๊ตต้มนมอัลมอนด์ + ไข่ต้ม 2 ฟอง + เบอร์รี่',
+          desc: 'โปรตีนสูง คาร์บเชิงซ้อน อิ่มนาน ไม่กระตุ้นอินซูลินและลดบวมน้ำยามเช้า'
+        },
+        {
+          id: 'bf_2',
+          time: 'มื้อเช้า (08:00)',
+          icon: '🍳',
+          kcal: 350,
+          title: 'ขนมปังโฮลวีต 2 แผ่น + อะโวคาโดบด + ไข่คนไม่ใส่น้ำมัน',
+          desc: 'ไขมันดีช่วยปรับสมดุลฮอร์โมนและบำรุงผิวพรรณให้เนียนนุ่ม'
+        },
+        {
+          id: 'bf_3',
+          time: 'มื้อเช้า (08:00)',
+          icon: '🥛',
+          kcal: 340,
+          title: 'กรีกโยเกิร์ตไขมันต่ำ + กราโนล่าธัญพืช + เมล็ดเจีย',
+          desc: 'โพรไบโอติกส์ช่วยระบบขับถ่าย ลดพุงป่องและหน้าท้องล่างบวม'
+        },
+        {
+          id: 'bf_4',
+          time: 'มื้อเช้า (08:00)',
+          icon: '🍲',
+          kcal: 370,
+          title: 'โจ๊กข้าวกล้องอกไก่ฉีก + ไข่ลวก + ขิงซอยต้นหอม',
+          desc: 'ย่อยง่าย อบอุ่นท้อง โซเดียมต่ำ คุมแคลอรีได้แม่นยำ'
+        }
+      ],
+      meal_lunch: [
+        {
+          id: 'ln_1',
+          time: 'มื้อกลางวัน (12:30)',
+          icon: '🍱',
+          kcal: 450,
+          title: 'ข้าวไรซ์เบอร์รี่ 1 ทัพพี + อกไก่ย่างสมุนไพร + ผักลวก',
+          desc: 'โปรตีนลีนสร้างความกระชับให้สะโพกและก้นโดยไม่เพิ่มไขมันสะสม'
+        },
+        {
+          id: 'ln_2',
+          time: 'มื้อกลางวัน (12:30)',
+          icon: '🐟',
+          kcal: 460,
+          title: 'แซลมอนย่างเกลือชมพูบางๆ + ข้าวกล้อง + บรอกโคลีนึ่ง',
+          desc: 'โอเมก้า-3 ลดการอักเสบและช่วยเผาผลาญไขมันหน้าท้องส่วนล่าง'
+        },
+        {
+          id: 'ln_3',
+          time: 'มื้อกลางวัน (12:30)',
+          icon: '🥗',
+          kcal: 430,
+          title: 'ยำวุ้นเส้นอกไก่สับเห็ดหูหนูขาว (ปรุงโซเดียมต่ำ)',
+          desc: 'รสจัดจ้านสดชื่น แคลอรีต่ำ ใยอาหารสูง ไม่ทำให้ตัวบวมน้ำ'
+        },
+        {
+          id: 'ln_4',
+          time: 'มื้อกลางวัน (12:30)',
+          icon: '🍛',
+          kcal: 440,
+          title: 'กะเพราอกไก่คั่วน้ำ + ไข่ดาวน้ำ + ข้าวกล้อง 1 ทัพพี',
+          desc: 'ผัดด้วยน้ำเปล่าไร้น้ำมัน อร่อยอยู่ท้องและลดไขมันส่วนเกิน'
+        }
+      ],
+      meal_snack: [
+        {
+          id: 'sn_1',
+          time: 'มื้อว่างบ่าย (15:30)',
+          icon: '🍏',
+          kcal: 160,
+          title: 'แอปเปิลเขียว 1 ลูก + อัลมอนด์อบธรรมชาติ 10 เม็ด',
+          desc: 'ตัดความอยากของหวานช่วงบ่ายและช่วยควบคุมระดับน้ำตาลในเลือด'
+        },
+        {
+          id: 'sn_2',
+          time: 'มื้อว่างบ่าย (15:30)',
+          icon: '🫘',
+          kcal: 170,
+          title: 'ถั่วแระญี่ปุ่นต้ม 1 ถ้วยเล็ก + ชาเขียวไม่หวาน',
+          desc: 'โปรตีนจากพืชและสารต้านอนุมูลอิสระช่วยเร่งระบบเผาผลาญ'
+        },
+        {
+          id: 'sn_3',
+          time: 'มื้อว่างบ่าย (15:30)',
+          icon: '🥛',
+          kcal: 150,
+          title: 'นมถั่วเหลืองไม่หวาน 1 กล่อง + กล้วยหอมครึ่งลูก',
+          desc: 'เติมพลังก่อนออกกำลังกายช่วงเย็นโดยไม่หนักท้อง'
+        },
+        {
+          id: 'sn_4',
+          time: 'มื้อว่างบ่าย (15:30)',
+          icon: '🥝',
+          kcal: 140,
+          title: 'กีวี 2 ลูก (หรือฝรั่งสด 1 ลูกเล็ก)',
+          desc: 'วิตามินซีและโพแทสเซียมสูง ช่วยขับโซเดียมส่วนเกินออกจากร่างกาย'
+        }
+      ],
+      meal_dinner: [
+        {
+          id: 'dn_1',
+          time: 'มื้อเย็น (18:30)',
+          icon: '🍲',
+          kcal: 380,
+          title: 'ต้มจืดเต้าหู้ขาวหมูสับไม่ติดมัน + ผักกาดขาวสาหร่าย',
+          desc: 'มื้อเย็นเบาๆ ซดน้ำอุ่นสบายท้อง ตื่นมาหน้าท้องแบนราบ'
+        },
+        {
+          id: 'dn_2',
+          time: 'มื้อเย็น (18:30)',
+          icon: '🐟',
+          kcal: 390,
+          title: 'ปลากะพงนึ่งมะนาว + ผักต้มจิ้มแจ่วโซเดียมต่ำ',
+          desc: 'โปรตีนย่อยง่าย ไขมันต่ำมาก เหมาะสำหรับมื้อเย็นช่วงลดเอว'
+        },
+        {
+          id: 'dn_3',
+          time: 'มื้อเย็น (18:30)',
+          icon: '🥗',
+          kcal: 360,
+          title: 'สลัดอกไก่ฉีกไข่ต้ม + น้ำสลัดงาญี่ปุ่น 1 ช้อนโต๊ะ',
+          desc: 'ไฟเบอร์เต็มจาน ช่วยให้ระบบย่อยอาหารทำงานได้ดีตลอดคืน'
+        },
+        {
+          id: 'dn_4',
+          time: 'มื้อเย็น (18:30)',
+          icon: '🍄',
+          kcal: 370,
+          title: 'สุกี้น้ำอกไก่รวมมิตรผัก (เน้นผักและวุ้นเส้นเล็กน้อย)',
+          desc: 'อิ่มอุ่นสบายท้อง คุมแคลอรีและโซเดียมได้อย่างลงตัว'
+        }
+      ]
+    };
 
     function getExercisesForDay(dayNum) {
       const dayObj = WORKOUT_PLAN.find(d => d.day === dayNum);
@@ -1146,187 +1300,50 @@
     }
 
     // -----------------------------------------------------------
-    // 3. DAILY MEAL DATABASE (16 LOW-SODIUM MTF SCULPTING MEALS)
-    // -----------------------------------------------------------
-    const MEAL_SLOT_KEYS = ['meal_breakfast', 'meal_lunch', 'meal_snack', 'meal_dinner'];
-
-    const MEAL_DATABASE = {
-      meal_breakfast: [
-        {
-          id: 'bf_1',
-          time: 'มื้อเช้า (07:30 - 09:00)',
-          icon: '🍳',
-          kcal: 360,
-          title: 'ไข่ต้ม 2 ฟอง + ขนมปังโฮลวีตปิ้ง 1 แผ่น + อะโวคาโดครึ่งลูก',
-          desc: 'โปรตีนคุณภาพสูงและไขมันดี ช่วยให้อิ่มนาน ลดการกินจุกจิกระหว่างวัน'
-        },
-        {
-          id: 'bf_2',
-          time: 'มื้อเช้า (07:30 - 09:00)',
-          icon: '🥣',
-          kcal: 350,
-          title: 'ข้าวโอ๊ตต้มนมอัลมอนด์ไม่หวาน + เมล็ดเจีย + กล้วยหอมครึ่งลูก',
-          desc: 'ใยอาหารละลายน้ำสูง ช่วยปรับสมดุลลำไส้และลดพุงป่องช่วงเช้า'
-        },
-        {
-          id: 'bf_3',
-          time: 'มื้อเช้า (07:30 - 09:00)',
-          icon: '🥪',
-          kcal: 370,
-          title: 'แซนด์วิชโฮลวีตอกไก่ฉีก & ผักสลัด + ชาเขียวมัทฉะไม่หวาน',
-          desc: 'เร่งการเผาผลาญไขมันช่วงเช้าโดยไม่กระตุ้นอินซูลินเกินจำเป็น'
-        },
-        {
-          id: 'bf_4',
-          time: 'มื้อเช้า (07:30 - 09:00)',
-          icon: '🥚',
-          kcal: 340,
-          title: 'ไข่คน (ไข่ขาว 3 + ไข่แดง 1) + มะเขือเทศราชินี + มันหวานญี่ปุ่น 100 กรัม',
-          desc: 'โพแทสเซียมสูงจากมันหวานช่วยขับโซเดียมส่วนเกิน ลดอาการบวมน้ำ'
-        }
-      ],
-      meal_lunch: [
-        {
-          id: 'ln_1',
-          time: 'มื้อกลางวัน (12:00 - 13:30)',
-          icon: '🥗',
-          kcal: 460,
-          title: 'ข้าวไรซ์เบอร์รี่ 1 ทัพพี + อกไก่ย่างสมุนไพร + ผักลวกน้ำพริกหนุ่ม',
-          desc: 'คาร์โบไฮเดรตเชิงซ้อนคู่กับโปรตีนลีน คุมแคลอรีและไม่ทำให้ง่วงช่วงบ่าย'
-        },
-        {
-          id: 'ln_2',
-          time: 'มื้อกลางวัน (12:00 - 13:30)',
-          icon: '🐟',
-          kcal: 470,
-          title: 'ปลากะพงนึ่งมะนาว (โซเดียมต่ำ) + ข้าวกล้อง 1 ทัพพี + บรอกโคลีลวก',
-          desc: 'ย่อยง่าย ไขมันต่ำมาก ช่วยลดรอบเอวได้อย่างรวดเร็ว'
-        },
-        {
-          id: 'ln_3',
-          time: 'มื้อกลางวัน (12:00 - 13:30)',
-          icon: '🍲',
-          kcal: 450,
-          title: 'สุกี้น้ำอกไก่ & เต้าหู้ไข่ ใส่ผักกาดขาวและวุ้นเส้น (แยกน้ำจิ้มครึ่งเดียว)',
-          desc: 'อิ่มท้องด้วยปริมาณผักและน้ำซุปอุ่นๆ ลดโซเดียมจากการจิ้มน้ำจิ้มน้อยลง'
-        },
-        {
-          id: 'ln_4',
-          time: 'มื้อกลางวัน (12:00 - 13:30)',
-          icon: '🥙',
-          kcal: 465,
-          title: 'ลาบอกไก่คั่วสมุนไพร + ข้าวเหนียวดำครึ่งห่อ + แตงกวาและผักสด',
-          desc: 'สมุนไพรไทยช่วยกระตุ้นระบบเผาผลาญและลดแก๊สในกระเพาะอาหาร'
-        }
-      ],
-      meal_snack: [
-        {
-          id: 'sn_1',
-          time: 'มื้อว่างบ่าย (15:30 - 16:30)',
-          icon: '🥛',
-          kcal: 160,
-          title: 'กรีกโยเกิร์ตธรรมชาติ 1 ถ้วย + อัลมอนด์อบ 8 เม็ด',
-          desc: 'โปรไบโอติกส์ช่วยลดพุงป่องและป้องกันอาการหิวจัดในมื้อเย็น'
-        },
-        {
-          id: 'sn_2',
-          time: 'มื้อว่างบ่าย (15:30 - 16:30)',
-          icon: '🍏',
-          kcal: 150,
-          title: 'แอปเปิลเขียว 1 ลูก + น้ำเต้าหู้ไม่ใส่น้ำตาล 1 แก้ว',
-          desc: 'ไฟโตเอสโตรเจนอ่อนๆ จากถั่วเหลืองและไฟเบอร์จากแอปเปิลช่วยคุมความอยากของหวาน'
-        },
-        {
-          id: 'sn_3',
-          time: 'มื้อว่างบ่าย (15:30 - 16:30)',
-          icon: '🫛',
-          kcal: 165,
-          title: 'ถั่วแระญี่ปุ่นต้ม 1 ถ้วยเล็ก (ไม่โรยเกลือ) + ชาอู่หลงร้อน',
-          desc: 'โปรตีนพืชสูง ไขมันต่ำ และช่วยดักจับไขมันระหว่างวัน'
-        },
-        {
-          id: 'sn_4',
-          time: 'มื้อว่างบ่าย (15:30 - 16:30)',
-          icon: '🍓',
-          kcal: 155,
-          title: 'แก้วมังกรขาวครึ่งลูก + โปรตีนเชคสูตรหวานน้อย 1 สกู๊ป',
-          desc: 'เติมโปรตีนให้กล้ามเนื้อสะโพกและก้นฟื้นตัวโดยไม่เพิ่มน้ำตาล'
-        }
-      ],
-      meal_dinner: [
-        {
-          id: 'dn_1',
-          time: 'มื้อเย็น (18:00 - 19:30)',
-          icon: '🍲',
-          kcal: 380,
-          title: 'ต้มจืดเต้าหู้ขาวหมูสับไม่ติดมัน & สาหร่าย + ผักกาดขาว',
-          desc: 'มื้อเย็นเบาๆ โซเดียมต่ำ ตื่นเช้ามาหน้าท้องแบนราบไม่บวมน้ำ'
-        },
-        {
-          id: 'dn_2',
-          time: 'มื้อเย็น (18:00 - 19:30)',
-          icon: '🥗',
-          kcal: 390,
-          title: 'สลัดทูน่าในน้ำแร่ + ไข่ต้ม 1 ฟอง + น้ำสลัดงาญี่ปุ่น 1 ช้อนโต๊ะ',
-          desc: 'งดแป้งมื้อเย็นเพื่อให้ร่างกายดึงไขมันสะสมหน้าท้องมาใช้ขณะหลับ'
-        },
-        {
-          id: 'dn_3',
-          time: 'มื้อเย็น (18:00 - 19:30)',
-          icon: '🍣',
-          kcal: 410,
-          title: 'แซลมอนย่างเกลือชมพู 1 ชิ้น + หน่อไม้ฝรั่งย่างและสลัดผัก',
-          desc: 'โอเมก้า 3 ช่วยลดการอักเสบของกล้ามเนื้อและบำรุงผิวพรรณให้เนียนใส'
-        },
-        {
-          id: 'dn_4',
-          time: 'มื้อเย็น (18:00 - 19:30)',
-          icon: '🍄',
-          kcal: 360,
-          title: 'ยำเห็ดรวมกุ้งสด (ปรุงน้ำปลาโซเดียมต่ำ) + ไข่ต้มยางมะตูม 1 ฟอง',
-          desc: 'แคลอรีต่ำ ใยอาหารสูง อิ่มสบายท้องก่อนเข้านอน'
-        }
-      ]
-    };
-
-    // -----------------------------------------------------------
-    // 4. INFOGRAPHIC AUTO-CROP & VECTOR POSE RENDERING ENGINE
+    // 4. INFOGRAPHIC AUTO-CROP (VERTICAL ROW-BY-ROW EXACT MAPPING)
     // -----------------------------------------------------------
     const croppedPoseCache = {};
 
     const POSE_CROP_MAP = {
-      glute_bridge: { srcBase: 'images/day1', rect: [0.04, 0.16, 0.44, 0.36] },
-      donkey_kicks: { srcBase: 'images/day1', rect: [0.52, 0.16, 0.44, 0.36] },
-      clamshells: { srcBase: 'images/day1', rect: [0.26, 0.56, 0.48, 0.36] },
+      // Day 1 (3 Vertical Rows)
+      glute_bridge: { srcBase: 'images/day1', rect: [0.02, 0.17, 0.96, 0.25] },
+      donkey_kicks: { srcBase: 'images/day1', rect: [0.02, 0.43, 0.96, 0.25] },
+      curtsy_lunges: { srcBase: 'images/day1', rect: [0.02, 0.69, 0.96, 0.28] },
 
-      step_jacks: { srcBase: 'images/day2', rect: [0.04, 0.16, 0.44, 0.36] },
-      standing_oblique: { srcBase: 'images/day2', rect: [0.52, 0.16, 0.44, 0.36] },
-      brisk_march: { srcBase: 'images/day2', rect: [0.26, 0.56, 0.48, 0.36] },
+      // Day 2 (3 Vertical Rows)
+      stomach_vacuums: { srcBase: 'images/day2', rect: [0.02, 0.17, 0.96, 0.25] },
+      incline_walk: { srcBase: 'images/day2', rect: [0.02, 0.43, 0.96, 0.27] },
+      bicycle_crunches: { srcBase: 'images/day2', rect: [0.02, 0.71, 0.96, 0.26] },
 
-      dead_bug: { srcBase: 'images/day3', rect: [0.04, 0.16, 0.44, 0.36] },
-      heel_taps: { srcBase: 'images/day3', rect: [0.52, 0.16, 0.44, 0.36] },
-      sumo_squat: { srcBase: 'images/day3', rect: [0.26, 0.56, 0.48, 0.36] },
+      // Day 3 (4 Vertical Rows)
+      neck_stretch: { srcBase: 'images/day3', rect: [0.02, 0.16, 0.96, 0.20] },
+      chin_tucks: { srcBase: 'images/day3', rect: [0.02, 0.37, 0.96, 0.20] },
+      cat_cow: { srcBase: 'images/day3', rect: [0.02, 0.58, 0.96, 0.20] },
+      clamshells: { srcBase: 'images/day3', rect: [0.02, 0.79, 0.96, 0.19] },
 
-      neck_stretch: { srcBase: 'images/day4', rect: [0.04, 0.16, 0.44, 0.36] },
-      cat_cow: { srcBase: 'images/day4', rect: [0.52, 0.16, 0.44, 0.36] },
-      butterfly_stretch: { srcBase: 'images/day4', rect: [0.26, 0.56, 0.48, 0.36] },
+      // Day 4 (2 Vertical Rows)
+      brisk_walk: { srcBase: 'images/day4', rect: [0.02, 0.22, 0.96, 0.36] },
+      childs_pose: { srcBase: 'images/day4', rect: [0.02, 0.60, 0.96, 0.36] },
 
-      side_leg_lift: { srcBase: 'images/day5', rect: [0.04, 0.16, 0.44, 0.36] },
-      single_glute_bridge: { srcBase: 'images/day5', rect: [0.52, 0.16, 0.44, 0.36] },
-      fire_hydrant: { srcBase: 'images/day5', rect: [0.26, 0.56, 0.48, 0.36] },
+      // Day 5 (3 Vertical Rows)
+      hip_thrusts: { srcBase: 'images/day5', rect: [0.02, 0.21, 0.96, 0.24] },
+      fire_hydrant: { srcBase: 'images/day5', rect: [0.02, 0.46, 0.96, 0.24] },
+      sumo_squat: { srcBase: 'images/day5', rect: [0.02, 0.71, 0.96, 0.26] },
 
-      reverse_lunge: { srcBase: 'images/day6', rect: [0.04, 0.16, 0.44, 0.36] },
-      flutter_kicks: { srcBase: 'images/day6', rect: [0.52, 0.16, 0.44, 0.36] },
-      bird_dog: { srcBase: 'images/day6', rect: [0.26, 0.56, 0.48, 0.36] },
+      // Day 6 (3 Vertical Rows)
+      forearm_plank: { srcBase: 'images/day6', rect: [0.02, 0.21, 0.96, 0.24] },
+      bird_dog: { srcBase: 'images/day6', rect: [0.02, 0.46, 0.96, 0.24] },
+      step_jacks: { srcBase: 'images/day6', rect: [0.02, 0.71, 0.96, 0.26] },
 
-      childs_pose: { srcBase: 'images/day7', rect: [0.04, 0.22, 0.44, 0.52] },
-      spinal_twist: { srcBase: 'images/day7', rect: [0.52, 0.22, 0.44, 0.52] },
+      // Day 7 (2 Vertical Rows)
+      neck_release_d7: { srcBase: 'images/day7', rect: [0.02, 0.21, 0.96, 0.38] },
+      forward_fold_child: { srcBase: 'images/day7', rect: [0.02, 0.60, 0.96, 0.37] },
 
-      // 4 Poses from images/slideboard_guide.(jpg|png|jpeg)
-      sb_inner_thigh: { srcBase: 'images/slideboard_guide', rect: [0.02, 0.19, 0.47, 0.38] },
-      sb_ski_glide: { srcBase: 'images/slideboard_guide', rect: [0.51, 0.19, 0.47, 0.38] },
-      sb_squat_slide: { srcBase: 'images/slideboard_guide', rect: [0.02, 0.57, 0.47, 0.38] },
-      sb_forearm_ab: { srcBase: 'images/slideboard_guide', rect: [0.51, 0.57, 0.47, 0.38] }
+      // Pilates Slide Board Guide (4 Vertical Rows in images/slideboard_guide.jpg)
+      sb_inner_thigh: { srcBase: 'images/slideboard_guide', rect: [0.02, 0.17, 0.96, 0.19] },
+      sb_ski_glide: { srcBase: 'images/slideboard_guide', rect: [0.02, 0.36, 0.96, 0.20] },
+      sb_squat_slide: { srcBase: 'images/slideboard_guide', rect: [0.02, 0.56, 0.96, 0.20] },
+      sb_forearm_ab: { srcBase: 'images/slideboard_guide', rect: [0.02, 0.76, 0.96, 0.19] }
     };
 
     function loadImageWithFallbackExt(basePath) {
@@ -1393,24 +1410,24 @@
       const map = {
         glute_bridge: 'ก้น & สะโพก',
         donkey_kicks: 'ก้นส่วนบน',
-        clamshells: 'สะโพกด้านข้าง',
-        step_jacks: 'คาร์ดิโอไร้กระแทก',
-        standing_oblique: 'เอวคอดด้านข้าง',
-        brisk_march: 'เผาผลาญหน้าท้อง',
-        dead_bug: 'หน้าท้องชั้นลึก',
-        heel_taps: 'ร่องเอวเลข 11',
+        curtsy_lunges: 'สะโพก & ก้นโค้งเว้า',
+        clamshells: 'สะโพกด้านนอก',
+        stomach_vacuums: 'เอวคอดชั้นลึก',
+        incline_walk: 'คาร์ดิโอเบิร์นไขมัน',
+        bicycle_crunches: 'ร่องเอวเลข 11',
+        step_jacks: 'คาร์ดิโอแรงกระแทกต่ำ',
         sumo_squat: 'ต้นขาด้านใน & ก้น',
-        neck_stretch: 'คลายบ่า & ลำคอเรียว',
+        neck_stretch: 'ลดขนาดลำคอ & บ่า',
+        chin_tucks: 'ปรับบุคลิกลำคอระหง',
         cat_cow: 'คลายแนวสันหลัง',
-        butterfly_stretch: 'เปิดสะโพก & ต้นขาใน',
-        side_leg_lift: 'สะโพกผายด้านข้าง',
-        single_glute_bridge: 'ยกกระชับก้น',
-        fire_hydrant: 'ก้น & สะโพกด้านข้าง',
-        reverse_lunge: 'ก้น & ต้นขาหลัง',
-        flutter_kicks: 'หน้าท้องส่วนล่าง',
+        brisk_walk: 'เดินเผาผลาญไขมัน',
+        hip_thrusts: 'ปั้นก้นกลมกลึง',
+        fire_hydrant: 'สะโพกด้านข้าง',
+        forearm_plank: 'แกนกลาง & หน้าท้อง',
         bird_dog: 'แกนกลาง & ทรงตัว',
         childs_pose: 'ผ่อนคลายบ่า & หลัง',
-        spinal_twist: 'คลายเอว & ระบบย่อย',
+        neck_release_d7: 'ผ่อนคลายคอ & บ่า',
+        forward_fold_child: 'ยืดเหยียดฟื้นฟูทั่วตัว',
         sb_inner_thigh: 'ต้นขาใน & อุ้งเชิงกราน',
         sb_ski_glide: 'เบิร์นหน้าท้อง & สะโพก',
         sb_squat_slide: 'ปั้นก้นกลม & สะโพก',
@@ -1434,24 +1451,24 @@
       const poses = {
         glute_bridge: `<circle cx="70" cy="116" r="11" fill="#F43F5E"/><path d="M82 120 L145 92 L195 124 M145 92 L175 124" stroke="#1E293B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
         donkey_kicks: `<circle cx="205" cy="76" r="11" fill="#F43F5E"/><path d="M192 86 L130 92 L130 126 M192 86 L192 126 M130 92 L95 62" stroke="#1E293B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
+        curtsy_lunges: `<circle cx="150" cy="40" r="11" fill="#F43F5E"/><path d="M150 54 L150 92 M150 92 L132 114 L138 130 M150 92 L176 112 L162 126" stroke="#1E293B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
         clamshells: `<circle cx="75" cy="108" r="11" fill="#F43F5E"/><path d="M88 112 L150 112 L195 92 L215 122 M150 112 L195 122 L215 122" stroke="#1E293B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
-        step_jacks: `<circle cx="150" cy="40" r="11" fill="#F43F5E"/><path d="M150 54 L150 92 M115 72 L150 64 L185 72 M150 92 L118 128 M150 92 L175 128" stroke="#1E293B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
-        standing_oblique: `<circle cx="145" cy="40" r="11" fill="#F43F5E"/><path d="M148 54 L152 92 M122 58 L148 64 L176 58 M152 92 L120 84 L126 112 M152 92 L160 128" stroke="#1E293B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
-        brisk_march: `<circle cx="150" cy="40" r="11" fill="#F43F5E"/><path d="M150 54 L150 92 M126 78 L150 64 L174 74 M150 92 L178 86 L178 116 M150 92 L144 128" stroke="#1E293B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
-        dead_bug: `<circle cx="75" cy="118" r="11" fill="#F43F5E"/><path d="M88 122 L165 122 M105 122 L105 78 M165 122 L165 86 L205 86 M165 122 L225 114" stroke="#1E293B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
-        heel_taps: `<circle cx="84" cy="106" r="11" fill="#F43F5E"/><path d="M96 114 L158 122 L195 92 L215 124 M110 116 L195 124" stroke="#1E293B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
+        stomach_vacuums: `<circle cx="205" cy="76" r="11" fill="#F43F5E"/><path d="M192 86 Q160 72 130 88 L130 126 M192 86 L192 126" stroke="#1E293B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
+        incline_walk: `<circle cx="150" cy="38" r="11" fill="#F43F5E"/><path d="M150 52 L146 88 M146 88 L122 124 M146 88 L174 120 M105 128 L195 116" stroke="#1E293B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
+        bicycle_crunches: `<circle cx="75" cy="106" r="11" fill="#F43F5E"/><path d="M88 114 L155 122 L185 94 M155 122 L222 112" stroke="#1E293B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
+        step_jacks: `<circle cx="150" cy="40" r="11" fill="#F43F5E"/><path d="M150 54 L150 92 M122 36 L150 64 L178 36 M150 92 L124 128 M150 92 L176 128" stroke="#1E293B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
         sumo_squat: `<circle cx="150" cy="46" r="11" fill="#F43F5E"/><path d="M150 60 L150 96 M132 76 L150 70 L168 76 M150 96 L112 104 L106 128 M150 96 L188 104 L194 128" stroke="#1E293B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
         neck_stretch: `<circle cx="138" cy="52" r="11" fill="#F43F5E"/><path d="M148 64 L148 106 M124 88 L148 74 L176 92 M122 124 L174 124" stroke="#1E293B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
+        chin_tucks: `<circle cx="150" cy="52" r="11" fill="#F43F5E"/><path d="M150 66 L150 118 M128 86 L150 78 L172 86" stroke="#1E293B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
         cat_cow: `<circle cx="205" cy="78" r="11" fill="#F43F5E"/><path d="M192 84 Q158 62 125 88 L125 126 M192 84 L192 126" stroke="#1E293B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
-        butterfly_stretch: `<circle cx="150" cy="54" r="11" fill="#F43F5E"/><path d="M150 68 L150 112 M150 112 L112 124 L150 126 L188 124 Z" stroke="#1E293B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
-        side_leg_lift: `<circle cx="75" cy="112" r="11" fill="#F43F5E"/><path d="M88 118 L155 118 L225 122 M155 118 L215 76" stroke="#1E293B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
-        single_glute_bridge: `<circle cx="70" cy="116" r="11" fill="#F43F5E"/><path d="M82 120 L145 92 L185 124 M145 92 L195 62" stroke="#1E293B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
+        brisk_walk: `<circle cx="150" cy="38" r="11" fill="#F43F5E"/><path d="M150 52 L150 90 M150 90 L126 128 M150 90 L176 128 M128 76 L150 64 L172 78" stroke="#1E293B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
+        hip_thrusts: `<circle cx="88" cy="84" r="11" fill="#F43F5E"/><path d="M100 92 L155 92 L188 124 M155 92 L205 124" stroke="#1E293B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
         fire_hydrant: `<circle cx="205" cy="76" r="11" fill="#F43F5E"/><path d="M192 86 L130 92 L130 126 M192 86 L192 126 M130 92 L102 98 L102 120" stroke="#1E293B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
-        reverse_lunge: `<circle cx="150" cy="44" r="11" fill="#F43F5E"/><path d="M150 58 L150 94 M150 94 L182 96 L182 128 M150 94 L118 118 L96 118" stroke="#1E293B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
-        flutter_kicks: `<circle cx="72" cy="116" r="11" fill="#F43F5E"/><path d="M85 122 L155 122 L225 98 M155 122 L225 116" stroke="#1E293B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
+        forearm_plank: `<circle cx="215" cy="96" r="11" fill="#F43F5E"/><path d="M75 122 L195 104 L208 124" stroke="#1E293B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
         bird_dog: `<circle cx="195" cy="76" r="11" fill="#F43F5E"/><path d="M182 86 L125 88 L125 126 M182 86 L236 82 M125 88 L72 84" stroke="#1E293B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
         childs_pose: `<circle cx="196" cy="114" r="11" fill="#F43F5E"/><path d="M105 124 L132 104 L184 114 L235 124" stroke="#1E293B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
-        spinal_twist: `<circle cx="80" cy="116" r="11" fill="#F43F5E"/><path d="M92 120 L155 120 L185 96 L205 120" stroke="#1E293B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
+        neck_release_d7: `<circle cx="142" cy="52" r="11" fill="#F43F5E"/><path d="M150 66 L150 114 M126 88 L150 78 L174 88" stroke="#1E293B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
+        forward_fold_child: `<circle cx="148" cy="108" r="11" fill="#F43F5E"/><path d="M85 124 L125 108 L155 124 L215 124" stroke="#1E293B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
         sb_inner_thigh: `<circle cx="150" cy="48" r="11" fill="#F43F5E"/><path d="M150 62 L150 92 L88 118 M150 92 L212 118" stroke="#1E293B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
         sb_ski_glide: `<circle cx="150" cy="36" r="11" fill="#F43F5E"/><path d="M150 50 L150 84 L92 118 M150 84 L208 118" stroke="#1E293B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
         sb_squat_slide: `<circle cx="140" cy="46" r="11" fill="#F43F5E"/><path d="M140 60 L132 90 L88 118 M132 90 L212 118" stroke="#1E293B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
@@ -2447,7 +2464,7 @@
     }
 
     // -----------------------------------------------------------
-    // 10. DAILY NUTRITION, MEAL RANDOMIZER & LOCK ENGINE (v13.1)
+    // 10. DAILY NUTRITION, MEAL RANDOMIZER & LOCK ENGINE (v13.2)
     // -----------------------------------------------------------
     let countdownIntervalId = null;
 
@@ -2645,7 +2662,7 @@
     }
 
     // -----------------------------------------------------------
-    // 10.5 UNIFIED DAILY PROGRESS BARS ACROSS ALL TABS (v13.1)
+    // 10.5 UNIFIED DAILY PROGRESS BARS ACROSS ALL TABS (v13.2)
     // -----------------------------------------------------------
     function updateAllTopProgressBars() {
       const today = getTodayKey();

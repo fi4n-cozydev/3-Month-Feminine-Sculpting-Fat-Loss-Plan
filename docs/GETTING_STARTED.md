@@ -1,4 +1,4 @@
-# Getting Started & Deployment Guide (v13.1) 🌸
+# Getting Started & Deployment Guide (v13.2) 🌸
 
 ## 1. Local Preview
 
@@ -6,11 +6,11 @@
 2. Double-click `index.html` to open it in **Google Chrome**, **Apple Safari**, **Microsoft Edge**, or **Huawei Browser**.
 3. On first launch, complete the **โปรไฟล์ & สัดส่วนเริ่มต้น** modal so the app can calculate your daily calorie budget and hydration target.
 
-## 2. Folder `images/` Setup (8 Infographic Files)
+## 2. Folder `images/` Setup (8 Vertical Infographic Files)
 
-Place these **8 files** in the `images/` folder (supports `.jpg`, `.png`, or `.jpeg`):
-* `images/day1.jpg` through `images/day7.jpg` — Original 7-day workout infographic cards.
-* `images/slideboard_guide.jpg` — 4-pose **บอร์ดสไลด์พิลาทิส (Auto-Rebound Pilates Slide Board)** infographic card (automatically cropped into 4 poses for Days 1, 2, 5, and 6).
+Place these **8 vertical poster files** inside the `images/` folder (supports `.jpg`, `.png`, or `.jpeg`):
+* `images/day1.jpg` through `images/day7.jpg` — 7-day vertical workout infographic posters.
+* `images/slideboard_guide.jpg` — 4-pose vertical **บอร์ดสไลด์พิลาทิส (Auto-Rebound Pilates Slide Board)** poster (automatically sliced row-by-row for Days 1, 2, 5, and 6).
 
 *(Note: Even if `images/` is empty, the app automatically renders inline SVG vector illustrations for all 24 exercises.)*
 
