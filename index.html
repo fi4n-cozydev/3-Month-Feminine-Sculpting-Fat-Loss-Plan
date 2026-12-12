@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>3-Month Feminine Sculpting & Fat Loss Plan v13.3.1</title>
+  <title>3-Month Feminine Sculpting & Fat Loss Plan v13.4.0</title>
 
   <!-- Cross-Platform PWA Meta Tags -->
   <meta name="application-name" content="3-Month Feminine Sculpting & Fat Loss Plan" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Feminine Sculpt" />
-  <meta name="description" content="โปรแกรมปั้นหุ่นผู้หญิง ลดไขมันหน้าท้อง และลดขนาดกล้ามเนื้อคอ 3 เดือน พร้อมบอร์ดสไลด์พิลาทิส เสียงพากย์โค้ชหญิง ไทย-อังกฤษ และระบบจับเวลาอัจฉริยะ" />
+  <meta name="description" content="โปรแกรมปั้นหุ่นผู้หญิง ลดไขมันหน้าท้อง และลดขนาดกล้ามเนื้อคอ 3 เดือน พร้อมบอร์ดสไลด์พิลาทิส เสียงพากย์โค้ชหญิง ไทย-อังกฤษ และระบบจับเวลาอัจฉริยะ 2 โหมด" />
 
   <!-- Dynamic Favicon & Apple Touch Icons -->
   <link id="dynamic-favicon" rel="icon" type="image/png" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23f43f5e'/><path d='M32 25 C45 45, 45 55, 32 75 M68 25 C55 45, 55 55, 68 75' stroke='white' stroke-width='8' stroke-linecap='round' fill='none'/></svg>" />
@@ -87,7 +87,7 @@
             <h1 class="text-sm sm:text-base font-bold text-gray-800 leading-tight truncate">
               3-Month Feminine Sculpting & Fat Loss Plan
             </h1>
-            <span class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-gradient-to-r from-rose-500 to-purple-600 text-white shrink-0 shadow-2xs">v13.3.1</span>
+            <span class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-gradient-to-r from-rose-500 to-purple-600 text-white shrink-0 shadow-2xs">v13.4.0</span>
           </div>
           <p id="header-user-profile" class="text-[11px] text-gray-500 truncate">
             ปั้นหุ่นผู้หญิง ลดหน้าท้อง & ลดลำคอ • อายุ 30 ปี | 159 ซม. | 70 กก.
@@ -151,7 +151,7 @@
     </section>
 
     <!-- ========================================================= -->
-    <!-- TAB 1: WORKOUT TIMER & 7-DAY SCHEDULE (v13.3 STUDIO)      -->
+    <!-- TAB 1: WORKOUT TIMER & 7-DAY SCHEDULE (v13.4 STUDIO)      -->
     <!-- ========================================================= -->
     <div id="tab-workout" class="space-y-4">
 
@@ -255,6 +255,21 @@
               <span id="timer-hud-duration" class="px-2.5 py-0.5 rounded-lg text-[11px] font-bold bg-sky-500/25 text-sky-200 border border-sky-400/30">
                 ⏱️ 45 วินาที/เซต
               </span>
+              <span id="timer-hud-real-goal" class="hidden px-2.5 py-0.5 rounded-lg text-[11px] font-bold bg-emerald-500/25 text-emerald-200 border border-emerald-400/30">
+                🏁 เป้าหมายจริง: 35–45 นาที
+              </span>
+            </div>
+
+            <!-- Smart Dual-Mode Timer Switcher (Shown for Long Cardio / Mobility Exercises) -->
+            <div id="timer-dual-mode-bar" class="hidden pt-1 flex items-center gap-1.5 flex-wrap">
+              <button type="button" id="btn-mode-pacing" onclick="setExerciseTimerMode('pacing')"
+                class="px-2.5 py-1 rounded-xl text-[11px] font-bold bg-rose-500 text-white border border-rose-400 shadow-2xs transition">
+                ⚡ โหมดเช็กจังหวะ (3 รอบ × 1 นาที)
+              </button>
+              <button type="button" id="btn-mode-full" onclick="setExerciseTimerMode('full')"
+                class="px-2.5 py-1 rounded-xl text-[11px] font-bold bg-white/10 text-emerald-200 border border-emerald-400/40 hover:bg-white/20 transition">
+                ⏱️ โหมดจับเวลาจริงเต็มจำนวน (40 นาที)
+              </button>
             </div>
 
             <p id="timer-ex-subtitle" class="text-xs text-gray-300 leading-relaxed">
@@ -403,7 +418,7 @@
         <div class="bg-white rounded-3xl p-4 border border-amber-100 shadow-xs">
           <div class="text-xs text-gray-500 font-medium">รอบลำคอ (ซม.)</div>
           <div id="kpi-neck" class="text-2xl sm:text-3xl font-bold text-amber-600 mt-1">--</div>
-          <div class="text-xs text-gray-500 mt-1">เป้าหมาย: ลำคอเรียวระหง</div>
+          <div id="kpi-neck-cue" class="text-xs text-gray-500 mt-1">เป้าหมาย: ลำคอเรียวระหง</div>
         </div>
       </section>
 
@@ -723,16 +738,16 @@
   </div>
 
   <!-- ========================================================= -->
-  <!-- JAVASCRIPT LOGIC: v13.3 ILLUSTRATION CROP & BILINGUAL TTS -->
+  <!-- JAVASCRIPT LOGIC: v13.4 ILLUSTRATION CROP & BILINGUAL TTS -->
   <!-- ========================================================= -->
   <script>
     // -----------------------------------------------------------
-    // 1. APP STATE, PERSISTENCE & LEGACY MIGRATION (v13.3)
+    // 1. APP STATE, PERSISTENCE & LEGACY MIGRATION (v13.4)
     // -----------------------------------------------------------
     const STORAGE_KEY = 'feminine_sculpt_v13_state';
 
     let appState = {
-      version: '13.3.1',
+      version: '13.4.0',
       hasOnboarded: false,
       selectedPhase: 1,
       selectedDay: 1,
@@ -740,18 +755,19 @@
       voiceCoachEnabled: true,
       voiceCoachLang: 'th',
       restSeconds: 30,
+      exerciseTimerModes: {},
       profile: {
         name: 'โปรไฟล์ของฉัน',
         age: 30,
         height: 159,
-        startWeight: 70,
-        goalWeight: 60,
+        startWeight: 70.0,
+        goalWeight: 60.0,
         startWaist: null,
         startHip: null,
         startNeck: null
       },
       measurements: [
-        { week: 0, date: 'เริ่มต้นคอร์ส', weight: 70, waist: null, hip: null, neck: null }
+        { week: 0, date: 'เริ่มต้นคอร์ส', weight: 70.0, waist: null, hip: null, neck: null }
       ],
       completedExercises: {},
       challengeDays: {},
@@ -768,7 +784,7 @@
 
     function saveState() {
       try {
-        appState.version = '13.3.1';
+        appState.version = '13.4.0';
         localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
       } catch (e) {}
     }
@@ -789,9 +805,16 @@
               appState = {
                 ...appState,
                 ...parsed,
-                version: '13.3.1',
+                version: '13.4.0',
                 voiceCoachLang: parsed.voiceCoachLang || 'th',
-                profile: parsed.profile ? { ...appState.profile, ...parsed.profile } : appState.profile
+                exerciseTimerModes: parsed.exerciseTimerModes || {},
+                profile: parsed.profile ? { ...appState.profile, ...parsed.profile } : appState.profile,
+                measurements: Array.isArray(parsed.measurements) && parsed.measurements.length > 0
+                  ? parsed.measurements
+                  : appState.measurements,
+                completedExercises: parsed.completedExercises || {},
+                challengeDays: parsed.challengeDays || {},
+                dailyMeals: parsed.dailyMeals || {}
               };
               saveState();
               break;
@@ -810,9 +833,13 @@
           appState = {
             ...appState,
             ...parsed,
-            version: '13.3.1',
+            version: '13.4.0',
             voiceCoachLang: parsed.voiceCoachLang || 'th',
+            exerciseTimerModes: parsed.exerciseTimerModes || {},
             profile: parsed.profile ? { ...appState.profile, ...parsed.profile } : appState.profile,
+            measurements: Array.isArray(parsed.measurements) && parsed.measurements.length > 0
+              ? parsed.measurements
+              : appState.measurements,
             completedExercises: parsed.completedExercises || {},
             challengeDays: parsed.challengeDays || {},
             dailyMeals: parsed.dailyMeals || {}
@@ -836,7 +863,7 @@
         if (appleIcon) appleIcon.href = iconUrl;
 
         const manifestObj = {
-          name: '3-Month Feminine Sculpting & Fat Loss Plan v13.3.1',
+          name: '3-Month Feminine Sculpting & Fat Loss Plan v13.4.0',
           short_name: 'Feminine Sculpt',
           start_url: '.',
           display: 'standalone',
@@ -905,9 +932,10 @@
             repsText: '3 เซต × 15 ครั้ง/ข้าง (45 วินาที/เซต)',
             sets: 3,
             secondsPerSet: 45,
+            isAlternatingSide: true,
             pose: 'donkey_kicks',
             rhythmCue: 'ท่าฝึก: คุกเข่าสี่ขา เตะขาขึ้นตั้งฉาก 90 องศา',
-            instructions: 'คุกเข่าสี่ขา ปล่อยหัวไหล่และลำคอผ่อนคลาย เตะขาขึ้นด้านบนตั้งฉาก 90 องศาโดยไม่แอ่นหลังล่าง'
+            instructions: 'คุกเข่าสี่ขา ปล่อยหัวไหล่และลำคอผ่อนคลาย เตะขาขึ้นด้านบนตั้งฉาก 90 องศาโดยไม่แอ่นหลังล่าง (โค้ชเตือนสลับข้างตอนครึ่งเวลา)'
           },
           {
             id: 'd1_ex3',
@@ -917,9 +945,10 @@
             repsText: '3 เซต × 12 ครั้ง/ข้าง (45 วินาที/เซต)',
             sets: 3,
             secondsPerSet: 45,
+            isAlternatingSide: true,
             pose: 'curtsy_lunges',
             rhythmCue: 'ท่าฝึก: ก้าวขาไขว้หลัง ย่อตัว ลำตัวตั้งตรง',
-            instructions: 'ยืนตัวตรง ก้าวขาข้างหนึ่งไขว้ไปด้านหลังเฉียงๆ แล้วย่อตัวลง รักษาลำตัวตั้งตรง เน้นปั้นสะโพกด้านข้างและก้น'
+            instructions: 'ยืนตัวตรง ก้าวขาข้างหนึ่งไขว้ไปด้านหลังเฉียงๆ แล้วย่อตัวลง รักษาลำตัวตั้งตรง เน้นปั้นสะโพกด้านข้างและก้น (โค้ชเตือนสลับข้างตอนครึ่งเวลา)'
           }
         ],
         slideBoardExercises: [
@@ -960,13 +989,17 @@
             id: 'd2_ex2',
             name: 'เดินเร็วบนทางชัน (Incline Brisk Walking)',
             enName: 'Incline Brisk Walking',
-            targetReps: 'รวม 35–45 นาที',
+            targetReps: 'เดินต่อเนื่อง 35–45 นาที',
             repsText: '3 รอบ × 60 วินาที (เดินต่อเนื่อง 35–45 นาที)',
+            realGoalLabel: 'เป้าหมายจริง: เดินต่อเนื่อง 35–45 นาที',
+            fullDurationSets: 1,
+            fullDurationSeconds: 2400,
+            fullDurationLabel: '40 นาที (2,400 วิ)',
             sets: 3,
             secondsPerSet: 60,
             pose: 'incline_walk',
             rhythmCue: 'ท่าฝึก: เดินบนลู่วิ่งความชัน ก้าวยาวสม่ำเสมอ',
-            instructions: 'เดินเร็วบนทางชัน ก้าวยาวสม่ำเสมอ เกร็งก้นและหน้าท้องเบาๆ ปล่อยไหล่สบายเพื่อเบิร์นไขมันหน้าท้อง'
+            instructions: 'เดินเร็วบนทางชัน ก้าวยาวสม่ำเสมอ เกร็งก้นและหน้าท้องเบาๆ ปล่อยไหล่สบายเพื่อเบิร์นไขมันหน้าท้อง (เลือกจับจังหวะ 3 นาที หรือจับเวลาจริง 40 นาทีได้)'
           },
           {
             id: 'd2_ex3',
@@ -1008,12 +1041,13 @@
             name: 'ยืดกล้ามเนื้อบ่า (Upper Trapezius Stretch)',
             enName: 'Upper Trapezius Stretch',
             targetReps: 'ค้างข้างละ 30 วินาที',
-            repsText: '2 เซต × ค้างข้างละ 30 วินาที',
+            repsText: '2 เซต × ค้างข้างละ 30 วินาที (60 วินาที/เซต)',
             sets: 2,
-            secondsPerSet: 30,
+            secondsPerSet: 60,
+            isAlternatingSide: true,
             pose: 'neck_stretch',
             rhythmCue: 'ท่าฝึก: เอียงคอเบาๆ แขนอีกข้างเหยียดลง',
-            instructions: 'นั่งหลังตรง เอียงคอไปด้านข้างเบาๆ แขนอีกข้างเหยียดกดลงต่ำเพื่อยืดกล้ามเนื้อบ่าและคอที่หนาให้เรียวเล็ก'
+            instructions: 'นั่งหลังตรง เอียงคอไปด้านข้างเบาๆ แขนอีกข้างเหยียดกดลงต่ำข้างละ 30 วินาที เพื่อยืดกล้ามเนื้อบ่าและคอให้เรียวเล็ก'
           },
           {
             id: 'd3_ex2',
@@ -1047,9 +1081,10 @@
             repsText: '3 เซต × 15–19 ครั้ง/ข้าง (40 วินาที/เซต)',
             sets: 3,
             secondsPerSet: 40,
+            isAlternatingSide: true,
             pose: 'clamshells',
             rhythmCue: 'ท่าฝึก: นอนตะแคง เปิดเข่า สร้างก้นและสะโพกด้านนอก',
-            instructions: 'นอนตะแคง งอเข่า 45 องศา เปิดเข่าด้านบนขึ้นช้าๆ โดยให้ฝ่าเท้าชิดกัน เติมเต็มส่วนเว้าสะโพกด้านนอก'
+            instructions: 'นอนตะแคง งอเข่า 45 องศา เปิดเข่าด้านบนขึ้นช้าๆ โดยให้ฝ่าเท้าชิดกัน เติมเต็มส่วนเว้าสะโพกด้านนอก (โค้ชเตือนสลับข้างตอนครึ่งเวลา)'
           }
         ],
         slideBoardExercises: []
@@ -1065,25 +1100,33 @@
             id: 'd4_ex1',
             name: 'เดินเร็วกลางแจ้ง (Brisk Outdoor Walking)',
             enName: 'Brisk Outdoor Walking',
-            targetReps: 'รวม 45–60 นาที',
+            targetReps: 'เดินต่อเนื่อง 45–60 นาที',
             repsText: '3 รอบ × 60 วินาที (เดินต่อเนื่อง 45–60 นาที)',
+            realGoalLabel: 'เป้าหมายจริง: เดินต่อเนื่อง 45–60 นาที',
+            fullDurationSets: 1,
+            fullDurationSeconds: 3000,
+            fullDurationLabel: '50 นาที (3,000 วิ)',
             sets: 3,
             secondsPerSet: 60,
             pose: 'brisk_walk',
             rhythmCue: 'ท่าฝึก: เดินด้วยจังหวะคงที่ในโซนเผาผลาญไขมัน',
-            instructions: 'เดินเร็วด้วยจังหวะสม่ำเสมอ แกว่งแขนระดับเอวอย่างเป็นธรรมชาติ ช่วยลดไขมันหน้าท้องโดยไม่ทำให้ล้า'
+            instructions: 'เดินเร็วด้วยจังหวะสม่ำเสมอ แกว่งแขนระดับเอวอย่างเป็นธรรมชาติ ช่วยลดไขมันหน้าท้องโดยไม่ทำให้ล้า (เลือกจับเวลาจริง 50 นาทีได้)'
           },
           {
             id: 'd4_ex2',
             name: 'ยืดเหยียดเบาๆ ทั่วตัว (Child’s Pose & Mobility)',
             enName: 'Gentle Full-Body Mobility and Childs Pose',
-            targetReps: 'ยืดค้าง 60 วินาที/เซต',
+            targetReps: 'ยืดเหยียดรวม 15 นาที',
             repsText: '2 เซต × 60 วินาที (ยืดเหยียดรวม 15 นาที)',
+            realGoalLabel: 'เป้าหมายจริง: ยืดเหยียดรวม 15 นาที',
+            fullDurationSets: 1,
+            fullDurationSeconds: 900,
+            fullDurationLabel: '15 นาที (900 วิ)',
             sets: 2,
             secondsPerSet: 60,
             pose: 'childs_pose',
             rhythmCue: 'ท่าฝึก: ท่าเด็ก (Child’s Pose) ยืดเปิดอกผ่อนคลาย',
-            instructions: 'นั่งทับส้นเท้า ก้มตัวเหยียดแขนไปด้านหน้าจนหน้าผากแตะพื้น ผ่อนคลายบ่า คอ และแผ่นหลังทั้งหมด'
+            instructions: 'นั่งทับส้นเท้า ก้มตัวเหยียดแขนไปด้านหน้าจนหน้าผากแตะพื้น ผ่อนคลายบ่า คอ และแผ่นหลังทั้งหมด (เลือกจับเวลาจริง 15 นาทีได้)'
           }
         ],
         slideBoardExercises: []
@@ -1115,9 +1158,10 @@
             repsText: '3 เซต × 15 ครั้ง/ข้าง (40 วินาที/เซต)',
             sets: 3,
             secondsPerSet: 40,
+            isAlternatingSide: true,
             pose: 'fire_hydrant',
             rhythmCue: 'ท่าฝึก: คุกเข่าสี่ขา ยกเข่าเปิดออกด้านข้าง',
-            instructions: 'คุกเข่าสี่ขา ปล่อยไหล่สบาย ยกเข่าเปิดออกด้านข้างระดับสะโพก ค้างไว้ 1 วินาทีแล้วลดลงช้าๆ'
+            instructions: 'คุกเข่าสี่ขา ปล่อยไหล่สบาย ยกเข่าเปิดออกด้านข้างระดับสะโพก ค้างไว้ 1 วินาทีแล้วลดลงช้าๆ (โค้ชเตือนสลับข้างตอนครึ่งเวลา)'
           },
           {
             id: 'd5_ex3',
@@ -1141,9 +1185,10 @@
             repsText: '3 เซต × 12 ครั้ง/ข้าง (35 วินาที/เซต)',
             sets: 3,
             secondsPerSet: 35,
+            isAlternatingSide: true,
             pose: 'sb_squat_slide',
             rhythmCue: 'บอร์ดสไลด์พิลาทิส: ย่อตัวสควอต สไลด์ขาออกด้านข้าง',
-            instructions: 'หย่อนสะโพกกึ่งสควอต ทิ้งน้ำหนักลงส้นเท้าและก้น ค้างระดับสะโพกให้นิ่งแล้วสไลด์ขาออกด้านข้างทีละข้าง'
+            instructions: 'หย่อนสะโพกกึ่งสควอต ทิ้งน้ำหนักลงส้นเท้าและก้น ค้างระดับสะโพกให้นิ่งแล้วสไลด์ขาออกด้านข้างทีละข้าง (โค้ชเตือนสลับข้างตอนครึ่งเวลา)'
           }
         ]
       },
@@ -1174,6 +1219,7 @@
             repsText: '3 เซต × 12 ครั้งต่อข้าง (45 วินาที/เซต)',
             sets: 3,
             secondsPerSet: 45,
+            isAlternatingSide: true,
             pose: 'bird_dog',
             rhythmCue: 'ท่าฝึก: คุกเข่า ยืดแขนและขาฝั่งตรงข้ามสลับกัน',
             instructions: 'คุกเข่าสี่ขา ยืดแขนขวาและขาซ้ายออกไปให้ขนานพื้น ทรงตัวนิ่ง 2 วินาทีแล้วสลับข้าง เสริมแกนกลางลำตัว'
@@ -1182,13 +1228,17 @@
             id: 'd6_ex3',
             name: 'คาร์ดิโอแรงกระแทกต่ำ / กระโดดตบ (Low-Impact Cardio)',
             enName: 'Low-Impact Cardio Jumping Jacks',
-            targetReps: 'ต่อเนื่อง 50 วิ/เซต',
+            targetReps: 'วงจรแอโรบิก 15–20 นาที',
             repsText: '3 เซต × 50 วินาที (วงจรแอโรบิก 15–20 นาที)',
+            realGoalLabel: 'เป้าหมายจริง: วงจรแอโรบิก 15–20 นาที',
+            fullDurationSets: 1,
+            fullDurationSeconds: 1080,
+            fullDurationLabel: '18 นาที (1,080 วิ)',
             sets: 3,
             secondsPerSet: 50,
             pose: 'step_jacks',
             rhythmCue: 'ท่าฝึก: ก้าวแตะหรือกระโดดตบเบาๆ เผาผลาญไขมัน',
-            instructions: 'เคลื่อนไหวต่อเนื่องในจังหวะแอโรบิก วาดแขนขึ้นเหนือศีรษะอย่างนุ่มนวลเพื่อเผาผลาญไขมันทั่วร่างกาย'
+            instructions: 'เคลื่อนไหวต่อเนื่องในจังหวะแอโรบิก วาดแขนขึ้นเหนือศีรษะอย่างนุ่มนวลเพื่อเผาผลาญไขมันทั่วร่างกาย (เลือกจับเวลาจริง 18 นาทีได้)'
           }
         ],
         slideBoardExercises: [
@@ -1229,13 +1279,15 @@
             id: 'd7_ex2',
             name: 'พับตัวท่านั่ง & ท่าเด็ก (Seated Forward Fold & Child’s Pose)',
             enName: 'Seated Forward Fold and Childs Pose',
-            targetReps: 'ยืดค้างท่าละ 30 วินาที',
-            repsText: '2 เซต × 60 วินาที',
+            targetReps: 'พับตัว 30 วิ + ท่าเด็ก 30 วิ',
+            repsText: '2 เซต × 60 วินาที (ท่าละ 30 วิ)',
             sets: 2,
             secondsPerSet: 60,
+            halfwayCueTh: 'ครบ 30 วินาทีแล้วค่ะ เปลี่ยนจากพับตัวท่านั่งเป็นท่าเด็กหมอบผ่อนคลายได้เลยค่ะ!',
+            halfwayCueEn: 'Thirty seconds complete! Smoothly transition from seated forward fold into Childs Pose now.',
             pose: 'forward_fold_child',
             rhythmCue: 'ท่าฝึก: ท่ายืดผ่อนคลายเพื่อฟื้นฟูกล้ามเนื้อ',
-            instructions: 'นั่งเหยียดขาพับตัวแตะปลายเท้าค้างไว้ 30 วินาที ต่อด้วยท่าเด็กหมอบอีก 30 วินาทีเพื่อฟื้นฟูกล้ามเนื้อ'
+            instructions: 'นั่งเหยียดขาพับตัวแตะปลายเท้าค้างไว้ 30 วินาที ต่อด้วยท่าเด็กหมอบอีก 30 วินาทีเพื่อฟื้นฟูกล้ามเนื้อ (โค้ชเตือนเปลี่ยนท่าตอน 30 วิ)'
           }
         ],
         slideBoardExercises: []
@@ -1480,7 +1532,6 @@
         const { img, fullSrc } = loaded;
         const [rx, ry, rw, rh] = cfg.rect;
 
-        // Register CSS Background-Crop fallback (works even on strict file:// protocols)
         cssFallbackPoseMap[poseKey] = {
           src: fullSrc,
           rx,
@@ -1502,9 +1553,7 @@
           const ctx = canvas.getContext('2d');
           ctx.drawImage(img, sx, sy, sw, sh, 0, 0, sw, sh);
           croppedPoseCache[poseKey] = canvas.toDataURL('image/png');
-        } catch (e) {
-          // Canvas tainted on local file:// -> will seamlessly use cssFallbackPoseMap
-        }
+        } catch (e) {}
       });
 
       if (anyUpdated) {
@@ -1700,6 +1749,8 @@
           'เยี่ยมมากค่ะ อีกนิดเดียว คุมจังหวะหายใจให้สม่ำเสมอนะคะ!',
           'ดีมากเลยค่ะ หุ่นสวยเอวคอดกำลังมาแล้ว สู้ต่ออีกนิดนะคะ!'
         ],
+        switchSide: 'ผ่านครึ่งทางแล้วค่ะ เปลี่ยนสลับทำอีกข้างหนึ่งได้เลยนะคะ!',
+        milestoneMins: (mins) => `เดินต่อเนื่องมาครบ ${mins} นาทีแล้วค่ะ เยี่ยมมาก สู้ต่อไปนะคะ!`,
         countdown5: '5 วินาทีสุดท้ายแล้วค่ะ ฮึบอีกนิดเดียว!',
         rest: (setNum, restSec) =>
           `เก่งมากค่ะ ครบเซตที่ ${setNum} แล้ว พักหายใจสบายๆ ${restSec} วินาทีนะคะ`,
@@ -1720,6 +1771,8 @@
           'Great job! Stay strong and breathe smoothly through the movement!',
           'Looking great! Feel the sculpt, just a few more seconds to go!'
         ],
+        switchSide: 'Halfway there! Switch sides now and keep your form graceful!',
+        milestoneMins: (mins) => `You have completed ${mins} minutes! Keep up that wonderful pace!`,
         countdown5: 'Five seconds left! Finish strong!',
         rest: (setNum, restSec) =>
           `Awesome work! Set ${setNum} complete. Take a gentle ${restSec} second rest and catch your breath.`,
@@ -2080,11 +2133,12 @@
     }
 
     // -----------------------------------------------------------
-    // 7. REAL-TIME WORKOUT TIMER ENGINE (SYNCED HUD & DEMO MODE)
+    // 7. REAL-TIME WORKOUT TIMER ENGINE (DUAL-MODE + SIDE CUES)
     // -----------------------------------------------------------
     let timerState = {
       dayNum: 1,
       exercise: null,
+      timerMode: 'pacing',
       currentSet: 1,
       totalSets: 3,
       remainingSeconds: 45,
@@ -2094,6 +2148,39 @@
       isRunning: false,
       intervalId: null
     };
+
+    function getEffectiveExerciseConfig(ex) {
+      if (!ex) return { sets: 3, secondsPerSet: 45, mode: 'pacing' };
+      const hasDualMode = typeof ex.fullDurationSeconds === 'number' && ex.fullDurationSeconds > 0;
+      const savedMode = (appState.exerciseTimerModes && appState.exerciseTimerModes[ex.id]) || 'pacing';
+      const activeMode = hasDualMode && savedMode === 'full' ? 'full' : 'pacing';
+      if (activeMode === 'full') {
+        return {
+          sets: ex.fullDurationSets || 1,
+          secondsPerSet: ex.fullDurationSeconds,
+          mode: 'full'
+        };
+      }
+      return {
+        sets: ex.sets,
+        secondsPerSet: ex.secondsPerSet,
+        mode: 'pacing'
+      };
+    }
+
+    function setExerciseTimerMode(mode) {
+      if (!timerState.exercise || !timerState.exercise.fullDurationSeconds) return;
+      appState.exerciseTimerModes = appState.exerciseTimerModes || {};
+      appState.exerciseTimerModes[timerState.exercise.id] = mode;
+      saveState();
+      selectExerciseForTimer(timerState.dayNum, timerState.exercise.id, false);
+      showToast(
+        mode === 'full'
+          ? `สลับเป็นโหมดจับเวลาจริง (${timerState.exercise.fullDurationLabel}) แล้ว`
+          : `สลับเป็นโหมดเช็กจังหวะ (${timerState.exercise.sets} รอบ × ${timerState.exercise.secondsPerSet} วิ) แล้ว`,
+        '⏱️'
+      );
+    }
 
     function formatMMSS(sec) {
       const s = Math.max(0, Math.floor(sec));
@@ -2105,14 +2192,15 @@
     function onToggleFastDemo() {
       if (!timerState.exercise) return;
       const isFastDemo = document.getElementById('chk-fast-demo').checked;
+      const cfg = getEffectiveExerciseConfig(timerState.exercise);
       const newDuration = isFastDemo
         ? (timerState.isResting ? 3 : 5)
-        : (timerState.isResting ? (parseInt(document.getElementById('sel-rest-seconds')?.value, 10) || 30) : timerState.exercise.secondsPerSet);
+        : (timerState.isResting ? (parseInt(document.getElementById('sel-rest-seconds')?.value, 10) || 30) : cfg.secondsPerSet);
 
       if (!timerState.isRunning) {
         timerState.remainingSeconds = newDuration;
         timerState.totalSecondsForPhase = newDuration;
-        document.getElementById('timer-target-display').textContent = isFastDemo ? '5 วิ (เทส)' : formatMMSS(timerState.exercise.secondsPerSet);
+        document.getElementById('timer-target-display').textContent = isFastDemo ? '5 วิ (เทส)' : formatMMSS(cfg.secondsPerSet);
         updateTimerUI();
       }
       showToast(isFastDemo ? 'เปิดโหมดทดสอบ 5 วินาทีต่อเซตแล้ว' : 'กลับสู่เวลาฝึกจริงตามตารางแล้ว', '⚡');
@@ -2124,14 +2212,16 @@
       const ex = dayExercises.find(e => e.id === exerciseId);
       if (!ex) return;
 
+      const cfg = getEffectiveExerciseConfig(ex);
       const isFastDemo = document.getElementById('chk-fast-demo').checked;
-      const duration = isFastDemo ? 5 : ex.secondsPerSet;
+      const duration = isFastDemo ? 5 : cfg.secondsPerSet;
 
       timerState = {
         dayNum,
         exercise: ex,
+        timerMode: cfg.mode,
         currentSet: 1,
-        totalSets: ex.sets,
+        totalSets: cfg.sets,
         remainingSeconds: duration,
         totalSecondsForPhase: duration,
         halfwaySpoken: false,
@@ -2145,18 +2235,44 @@
         stage.innerHTML = renderExercisePoseHTML(ex.pose);
       }
 
-      const durationLabel = ex.secondsPerSet >= 60
-        ? `${Math.round(ex.secondsPerSet / 60)} นาที/รอบ`
-        : `${ex.secondsPerSet} วินาที/เซต`;
+      const durationLabel = cfg.secondsPerSet >= 60
+        ? `${Math.round(cfg.secondsPerSet / 60)} นาที/รอบ`
+        : `${cfg.secondsPerSet} วินาที/เซต`;
 
       document.getElementById('timer-rhythm-cue').textContent = ex.rhythmCue || 'ท่าฝึกตามภาพสาธิต';
       document.getElementById('timer-muscle-badge').textContent = getMuscleFocusLabel(ex.pose);
       document.getElementById('timer-ex-title').textContent = ex.name;
-      document.getElementById('timer-hud-sets').textContent = `🔁 ${ex.sets} เซต`;
+      document.getElementById('timer-hud-sets').textContent = `🔁 ${cfg.sets} ${cfg.mode === 'full' ? 'รอบเต็ม' : 'เซต'}`;
       document.getElementById('timer-hud-reps').textContent = `🎯 ${ex.targetReps || ex.repsText}`;
       document.getElementById('timer-hud-duration').textContent = `⏱️ ${durationLabel}`;
+
+      const realGoalEl = document.getElementById('timer-hud-real-goal');
+      const dualBarEl = document.getElementById('timer-dual-mode-bar');
+      if (ex.fullDurationSeconds && realGoalEl && dualBarEl) {
+        realGoalEl.textContent = `🏁 ${ex.realGoalLabel}`;
+        realGoalEl.classList.remove('hidden');
+        dualBarEl.classList.remove('hidden');
+
+        const btnPacing = document.getElementById('btn-mode-pacing');
+        const btnFull = document.getElementById('btn-mode-full');
+        if (btnPacing && btnFull) {
+          btnPacing.textContent = `⚡ เช็กจังหวะ (${ex.sets} รอบ × ${Math.round(ex.secondsPerSet / 60) || ex.secondsPerSet} ${ex.secondsPerSet >= 60 ? 'นาที' : 'วิ'})`;
+          btnFull.textContent = `⏱️ จับเวลาจริงเต็มจำนวน (${ex.fullDurationLabel})`;
+          if (cfg.mode === 'full') {
+            btnPacing.className = 'px-2.5 py-1 rounded-xl text-[11px] font-bold bg-white/10 text-gray-200 border border-white/20 hover:bg-white/20 transition';
+            btnFull.className = 'px-2.5 py-1 rounded-xl text-[11px] font-bold bg-emerald-500 text-white border border-emerald-400 shadow-2xs transition';
+          } else {
+            btnPacing.className = 'px-2.5 py-1 rounded-xl text-[11px] font-bold bg-rose-500 text-white border border-rose-400 shadow-2xs transition';
+            btnFull.className = 'px-2.5 py-1 rounded-xl text-[11px] font-bold bg-white/10 text-emerald-200 border border-emerald-400/40 hover:bg-white/20 transition';
+          }
+        }
+      } else {
+        if (realGoalEl) realGoalEl.classList.add('hidden');
+        if (dualBarEl) dualBarEl.classList.add('hidden');
+      }
+
       document.getElementById('timer-ex-subtitle').textContent = ex.instructions;
-      document.getElementById('timer-target-display').textContent = isFastDemo ? '5 วิ (เทส)' : formatMMSS(ex.secondsPerSet);
+      document.getElementById('timer-target-display').textContent = isFastDemo ? '5 วิ (เทส)' : formatMMSS(cfg.secondsPerSet);
       updateTimerUI();
 
       if (autoStart) {
@@ -2207,18 +2323,31 @@
           timerState.remainingSeconds -= 1;
           const tickEverySec = document.getElementById('chk-tick-every-sec').checked;
           const halfPoint = Math.floor(timerState.totalSecondsForPhase / 2);
+          const isLongFullTimer = timerState.totalSecondsForPhase >= 300;
+          const elapsedSec = timerState.totalSecondsForPhase - timerState.remainingSeconds;
 
           if (!timerState.isResting && !timerState.halfwaySpoken && timerState.totalSecondsForPhase >= 16 && timerState.remainingSeconds === halfPoint) {
             timerState.halfwaySpoken = true;
-            const cheers = COACH_SCRIPTS[voiceCoachLang].halfway;
-            const pick = cheers[Math.floor(Math.random() * cheers.length)];
-            speakCoach(pick);
+            if (timerState.exercise.halfwayCueTh && voiceCoachLang === 'th') {
+              speakCoach(timerState.exercise.halfwayCueTh);
+            } else if (timerState.exercise.halfwayCueEn && voiceCoachLang === 'en') {
+              speakCoach(timerState.exercise.halfwayCueEn);
+            } else if (timerState.exercise.isAlternatingSide) {
+              speakCoach(COACH_SCRIPTS[voiceCoachLang].switchSide);
+            } else {
+              const cheers = COACH_SCRIPTS[voiceCoachLang].halfway;
+              const pick = cheers[Math.floor(Math.random() * cheers.length)];
+              speakCoach(pick);
+            }
+          } else if (!timerState.isResting && isLongFullTimer && elapsedSec > 0 && elapsedSec % 300 === 0) {
+            const minsDone = Math.round(elapsedSec / 60);
+            speakCoach(COACH_SCRIPTS[voiceCoachLang].milestoneMins(minsDone));
           } else if (timerState.remainingSeconds <= 5) {
             playClockTickSound(true);
             if (timerState.remainingSeconds === 5) {
               speakCoach(COACH_SCRIPTS[voiceCoachLang].countdown5);
             }
-          } else if (tickEverySec) {
+          } else if (tickEverySec && !isLongFullTimer) {
             playClockTickSound(false);
           }
           updateTimerUI();
@@ -2243,9 +2372,11 @@
     function resetCurrentTimer() {
       pauseTimer();
       if (!timerState.exercise) return;
+      const cfg = getEffectiveExerciseConfig(timerState.exercise);
       const isFastDemo = document.getElementById('chk-fast-demo').checked;
-      const duration = isFastDemo ? 5 : timerState.exercise.secondsPerSet;
+      const duration = isFastDemo ? 5 : cfg.secondsPerSet;
       timerState.currentSet = 1;
+      timerState.totalSets = cfg.sets;
       timerState.isResting = false;
       timerState.halfwaySpoken = false;
       timerState.remainingSeconds = duration;
@@ -2298,13 +2429,15 @@
           timerState.currentSet = 1;
           timerState.isResting = false;
           timerState.halfwaySpoken = false;
-          timerState.remainingSeconds = isFastDemo ? 5 : timerState.exercise.secondsPerSet;
+          const cfg = getEffectiveExerciseConfig(timerState.exercise);
+          timerState.remainingSeconds = isFastDemo ? 5 : cfg.secondsPerSet;
         }
       } else {
         timerState.isResting = false;
         timerState.halfwaySpoken = false;
         timerState.currentSet += 1;
-        const workSec = isFastDemo ? 5 : timerState.exercise.secondsPerSet;
+        const cfg = getEffectiveExerciseConfig(timerState.exercise);
+        const workSec = isFastDemo ? 5 : cfg.secondsPerSet;
         timerState.remainingSeconds = workSec;
         timerState.totalSecondsForPhase = workSec;
         showToast(`เริ่มเซตที่ ${timerState.currentSet} / ${timerState.totalSets} ลุยเลย!`, '💪');
@@ -2783,7 +2916,7 @@
     }
 
     // -----------------------------------------------------------
-    // 10. DAILY NUTRITION, MEAL RANDOMIZER & LOCK ENGINE (v13.3)
+    // 10. DAILY NUTRITION, MEAL RANDOMIZER & LOCK ENGINE (v13.4)
     // -----------------------------------------------------------
     let countdownIntervalId = null;
 
@@ -2985,7 +3118,7 @@
     }
 
     // -----------------------------------------------------------
-    // 10.5 UNIFIED DAILY PROGRESS BARS ACROSS ALL TABS (v13.3)
+    // 10.5 UNIFIED DAILY PROGRESS BARS ACROSS ALL TABS (v13.4)
     // -----------------------------------------------------------
     function updateAllTopProgressBars() {
       const today = getTodayKey();

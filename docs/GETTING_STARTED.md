@@ -1,4 +1,4 @@
-# Getting Started & Deployment Guide (v13.3.1) 🌸
+# Getting Started & Deployment Guide (v13.4.0) 🌸
 
 ## 1. Local Preview
 
@@ -12,16 +12,14 @@ Place these **8 vertical poster files** inside the `images/` folder (supports `.
 * `images/day1.jpg` through `images/day7.jpg` — 7-day vertical workout infographic posters (the app automatically crops out the text and displays only the character pose illustrations via Canvas or CSS Background fallback).
 * `images/slideboard_guide.jpg` — 4-pose vertical **บอร์ดสไลด์พิลาทิส (Auto-Rebound Pilates Slide Board)** poster (automatically cropped to character illustrations for Days 1, 2, 5, and 6).
 
-*(Note: Even if `images/` is empty, the app automatically renders inline SVG vector illustrations for all 24 exercises.)*
+## 3. Smart Dual-Mode Timer & Bilingual Female Coach (`🇹🇭 TH` / `🇬🇧 EN`)
 
-## 3. Bilingual Female Voice Coach (`🇹🇭 TH` / `🇬🇧 EN`)
-
-* Tap **`🇹🇭 TH`** / **`🇬🇧 EN`** in the top header or inside the Training Studio box to switch between **Thai Female Coach** and **English Female Coach** at any time.
-* Tap **`🔔 เทสเสียง`** to warm up your browser's speech engine and hear a live encouragement greeting.
+* **Dual-Mode Timer:** When training on **Day 2 (Incline Walk)**, **Day 4 (Outdoor Walk / Mobility)**, or **Day 6 (Low-Impact Cardio)**, use the mode pills inside the Training Studio to switch between **3-Round Pacing Check-In** and **Full Real-Time Countdown (`15–50 mins`)**.
+* **Alternating-Side Alerts:** On unilateral exercises (such as Donkey Kicks, Curtsy Lunges, Clamshells, Fire Hydrants, and Bird-Dog), the Female Coach automatically announces when to switch sides at the halfway mark.
+* **Language Toggle:** Tap **`🇹🇭 TH`** / **`🇬🇧 EN`** in the header or Training Studio to switch between Thai and English Female Coach voices anytime.
 
 ## 4. Deploying to GitHub Pages
 
-1. Commit and push `index.html`, `README.md`, `CHANGELOG.md`, `docs/`, and `images/` to your GitHub repository.
+1. Commit and push `index.html`, `README.md`, `CHANGELOG.md`, `docs/`, and `images/` to your GitHub repository (you may safely delete the legacy `docs/MERACH_SKI_TRAINER_GUIDE.md` file).
 2. Open your repository on GitHub and go to **Settings → Pages**.
 3. Under **Build and deployment → Branch**, select **`main`** and folder **`/ (root)`**, then click **Save**.
-4. Open the generated GitHub Pages URL on your phone and tap **📲 ติดตั้ง** to add the app to your Home Screen.
