@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>3-Month Feminine Sculpting & Fat Loss Plan v13.2</title>
+  <title>3-Month Feminine Sculpting & Fat Loss Plan v13.3</title>
 
   <!-- Cross-Platform PWA Meta Tags -->
   <meta name="application-name" content="3-Month Feminine Sculpting & Fat Loss Plan" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Feminine Sculpt" />
-  <meta name="description" content="โปรแกรมปั้นหุ่นผู้หญิง ลดไขมันหน้าท้อง และลดขนาดกล้ามเนื้อคอ 3 เดือน พร้อมบอร์ดสไลด์พิลาทิส เสียงพากย์โค้ชไทย และระบบจับเวลาอัจฉริยะ" />
+  <meta name="description" content="โปรแกรมปั้นหุ่นผู้หญิง ลดไขมันหน้าท้อง และลดขนาดกล้ามเนื้อคอ 3 เดือน พร้อมบอร์ดสไลด์พิลาทิส เสียงพากย์โค้ชหญิง ไทย-อังกฤษ และระบบจับเวลาอัจฉริยะ" />
 
   <!-- Dynamic Favicon & Apple Touch Icons -->
   <link id="dynamic-favicon" rel="icon" type="image/png" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23f43f5e'/><path d='M32 25 C45 45, 45 55, 32 75 M68 25 C55 45, 55 55, 68 75' stroke='white' stroke-width='8' stroke-linecap='round' fill='none'/></svg>" />
@@ -87,7 +87,7 @@
             <h1 class="text-sm sm:text-base font-bold text-gray-800 leading-tight truncate">
               3-Month Feminine Sculpting & Fat Loss Plan
             </h1>
-            <span class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-gradient-to-r from-rose-500 to-purple-600 text-white shrink-0 shadow-2xs">v13.2</span>
+            <span class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-gradient-to-r from-rose-500 to-purple-600 text-white shrink-0 shadow-2xs">v13.3</span>
           </div>
           <p id="header-user-profile" class="text-[11px] text-gray-500 truncate">
             ปั้นหุ่นผู้หญิง ลดหน้าท้อง & ลดลำคอ • อายุ 30 ปี | 159 ซม. | 70 กก.
@@ -100,9 +100,13 @@
           class="h-10 px-2.5 rounded-xl text-xs font-semibold bg-rose-50 text-rose-700 active:scale-95 border border-rose-200 transition flex items-center gap-1">
           <span>👤</span> <span class="hidden sm:inline">ข้อมูลส่วนตัว</span>
         </button>
-        <button id="btn-toggle-voice" onclick="toggleVoiceCoach()" title="เปิด/ปิดเสียงพากย์โค้ช"
+        <button id="btn-toggle-voice-lang" onclick="toggleVoiceCoachLanguage()" title="สลับภาษาโค้ชหญิง ไทย / อังกฤษ"
+          class="h-10 px-2 rounded-xl text-[11px] font-bold bg-indigo-50 text-indigo-700 active:scale-95 border border-indigo-200 transition flex items-center gap-1">
+          <span id="voice-lang-flag">🇹🇭</span> <span id="voice-lang-text">TH</span>
+        </button>
+        <button id="btn-toggle-voice" onclick="toggleVoiceCoach()" title="เปิด/ปิดเสียงพากย์โค้ชหญิง"
           class="h-10 px-2.5 rounded-xl text-xs font-semibold bg-purple-50 text-purple-700 active:scale-95 border border-purple-200 transition flex items-center gap-1">
-          <span id="voice-icon">🗣️</span> <span id="voice-label" class="hidden sm:inline">โค้ชพากย์</span>
+          <span id="voice-icon">🗣️</span> <span id="voice-label" class="hidden sm:inline">โค้ชหญิง</span>
         </button>
         <button id="btn-toggle-sound" onclick="toggleSound()" title="เปิด/ปิดเสียงนาฬิกา"
           class="h-10 px-2.5 rounded-xl text-xs font-semibold bg-teal-50 text-teal-700 active:scale-95 border border-teal-200 transition flex items-center gap-1">
@@ -147,7 +151,7 @@
     </section>
 
     <!-- ========================================================= -->
-    <!-- TAB 1: WORKOUT TIMER & 7-DAY SCHEDULE (v13.2 STUDIO)      -->
+    <!-- TAB 1: WORKOUT TIMER & 7-DAY SCHEDULE (v13.3 STUDIO)      -->
     <!-- ========================================================= -->
     <div id="tab-workout" class="space-y-4">
 
@@ -179,7 +183,7 @@
               🔔 เทสเสียง
             </button>
             <label class="flex items-center gap-1 bg-amber-500/20 text-amber-200 border border-amber-400/30 px-2 py-1 rounded-lg text-[11px] cursor-pointer">
-              <input type="checkbox" id="chk-fast-demo" class="accent-amber-400 rounded" />
+              <input type="checkbox" id="chk-fast-demo" onchange="onToggleFastDemo()" class="accent-amber-400 rounded" />
               <span>เทส 5วิ</span>
             </label>
           </div>
@@ -201,15 +205,19 @@
           </div>
 
           <div class="px-3 py-2 bg-slate-100 border-t border-gray-200 flex items-center justify-between gap-2 flex-wrap text-[11px] text-gray-700">
-            <div class="flex items-center gap-3">
+            <div class="flex items-center gap-2.5 flex-wrap">
               <label class="flex items-center gap-1 cursor-pointer font-medium">
                 <input type="checkbox" id="chk-tick-every-sec" checked class="accent-rose-500" />
-                <span>เสียงติ๊กทุกวิ</span>
+                <span>เสียงติ๊ก</span>
               </label>
               <label class="flex items-center gap-1 cursor-pointer font-medium">
                 <input type="checkbox" id="chk-voice-coach" checked onchange="syncVoiceCheckbox()" class="accent-purple-600" />
-                <span>เสียงโค้ชไทย</span>
+                <span>โค้ชหญิง</span>
               </label>
+              <button type="button" onclick="toggleVoiceCoachLanguage()" id="btn-studio-lang-switch"
+                class="px-2 py-0.5 rounded-md bg-purple-100 text-purple-800 border border-purple-300 font-bold text-[10px] active:scale-95 transition">
+                🇹🇭 โค้ชไทย (สลับ EN)
+              </button>
             </div>
             <div class="flex items-center gap-1.5">
               <span class="text-gray-500 font-medium">เวลาพัก:</span>
@@ -224,9 +232,9 @@
           </div>
         </div>
 
-        <!-- Exercise Title & Compact Side-by-Side Clock + Controls -->
+        <!-- Exercise Title, Prescription HUD & Compact Side-by-Side Clock + Controls -->
         <div class="bg-white/5 rounded-2xl p-3 border border-white/10 space-y-3">
-          <div>
+          <div class="space-y-1.5">
             <div class="flex items-center justify-between gap-2">
               <h2 id="timer-ex-title" class="text-base sm:text-lg font-bold text-white leading-snug">
                 สะพานสะโพก (Glute Bridges)
@@ -235,7 +243,21 @@
                 เซต <span id="timer-set-display">1/3</span>
               </span>
             </div>
-            <p id="timer-ex-subtitle" class="text-xs text-gray-300 mt-1 leading-relaxed">
+
+            <!-- Training HUD Prescription Pills (Sets, Reps, Duration) -->
+            <div class="flex items-center gap-1.5 flex-wrap">
+              <span id="timer-hud-sets" class="px-2.5 py-0.5 rounded-lg text-[11px] font-bold bg-rose-500/25 text-rose-200 border border-rose-400/30">
+                🔁 3 เซต
+              </span>
+              <span id="timer-hud-reps" class="px-2.5 py-0.5 rounded-lg text-[11px] font-bold bg-amber-500/25 text-amber-200 border border-amber-400/30">
+                🎯 15–20 ครั้ง/เซต
+              </span>
+              <span id="timer-hud-duration" class="px-2.5 py-0.5 rounded-lg text-[11px] font-bold bg-sky-500/25 text-sky-200 border border-sky-400/30">
+                ⏱️ 45 วินาที/เซต
+              </span>
+            </div>
+
+            <p id="timer-ex-subtitle" class="text-xs text-gray-300 leading-relaxed">
               นอนหงาย ชันเข่าขึ้น วางเท้าราบกับพื้น ยกสะโพกขึ้นจนลำตัวเป็นเส้นตรง เกร็งก้นค้างไว้ 1 วินาทีแล้วค่อยๆ ลดลง
             </p>
           </div>
@@ -316,366 +338,407 @@
     </div>
 
     <!-- ========================================================= -->
-    <!-- TAB 2: PERSONALIZED DASHBOARD, 84-DAY GRID & MEASUREMENTS -->
+    <!-- TAB 2: PERSONALIZED PROGRESS DASHBOARD & 84-DAY TRACKER   -->
     <!-- ========================================================= -->
-    <div id="tab-dashboard" class="hidden space-y-4">
-      <section class="bg-white rounded-2xl p-3.5 border border-purple-100 shadow-xs space-y-2">
+    <div id="tab-dashboard" class="hidden space-y-5">
+
+      <!-- 3-Month Challenge Top Progress Bar Banner -->
+      <section class="bg-white rounded-2xl p-3.5 border border-rose-100 shadow-xs space-y-2">
         <div class="flex items-center justify-between gap-2">
           <span class="text-xs font-bold text-gray-800 flex items-center gap-1.5">
             <span>🏆</span> ความคืบหน้าภารกิจ 3 เดือน (84 วัน)
           </span>
-          <span id="dashboard-top-progress-text" class="text-xs font-bold text-purple-600">0% (0/84 วัน)</span>
+          <span id="dashboard-top-progress-text" class="text-xs font-bold text-rose-600">0% (0/84 วัน)</span>
         </div>
         <div class="w-full h-3 bg-gray-100 rounded-full overflow-hidden p-0.5">
-          <div id="dashboard-top-progress-bar" class="h-full rounded-full bg-gradient-to-r from-purple-500 to-rose-500 transition-all duration-500" style="width: 0%"></div>
+          <div id="dashboard-top-progress-bar" class="h-full rounded-full bg-gradient-to-r from-rose-500 via-pink-500 to-purple-600 transition-all duration-500" style="width: 0%"></div>
         </div>
         <p id="dashboard-top-progress-cue" class="text-[11px] text-gray-500">เริ่มต้นเช็คอินวันแรกของคุณ! ความสม่ำเสมอคือกุญแจสำคัญ</p>
       </section>
 
-      <section class="bg-gradient-to-r from-rose-50 via-pink-50 to-purple-50 rounded-3xl p-4 border border-rose-200 shadow-xs flex items-center justify-between gap-3 flex-wrap">
-        <div class="space-y-1">
-          <h3 id="dash-profile-name" class="text-sm sm:text-base font-bold text-gray-800">Dashboard เฉพาะบุคคล: โปรไฟล์ของฉัน</h3>
-          <p id="dash-profile-stats" class="text-xs text-gray-600">อายุ 30 ปี • ส่วนสูง 159 ซม. • เริ่มต้น 70 กก. • BMI: 27.7</p>
-          <p id="dash-calorie-recommendation" class="text-[11px] font-bold text-rose-700">🎯 แคลอรีแนะนำ: ~1,450 kcal/วัน | ดื่มน้ำเป้าหมาย: 2.5 ลิตร/วัน (10 แก้ว)</p>
+      <!-- Personalized Profile Summary Banner -->
+      <section class="bg-gradient-to-r from-rose-50 via-pink-50 to-purple-50 rounded-3xl p-4 sm:p-5 border border-rose-200 shadow-xs flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div>
+          <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-rose-500 text-white">
+            🌸 โปรไฟล์ส่วนตัว & เป้าหมายรายวัน
+          </span>
+          <h3 id="dash-profile-name" class="text-base sm:text-lg font-bold text-gray-800 mt-1.5">
+            Dashboard เฉพาะบุคคล: โปรไฟล์ของฉัน
+          </h3>
+          <p id="dash-profile-stats" class="text-xs text-gray-600 mt-0.5">
+            อายุ 30 ปี • ส่วนสูง 159 ซม. • เริ่มต้น 70.0 กก. • BMI: 27.7
+          </p>
+          <p id="dash-calorie-recommendation" class="text-xs font-bold text-teal-700 mt-1">
+            🎯 แคลอรีแนะนำ: ~1,500 kcal/วัน | ดื่มน้ำเป้าหมาย: 2.5 ลิตร/วัน (10 แก้ว)
+          </p>
         </div>
-        <button onclick="openOnboardingModal(true)" class="px-3.5 py-2 rounded-xl bg-white border border-rose-200 text-rose-700 text-xs font-bold shadow-2xs active:scale-95">
-          ✏️ แก้ไขข้อมูลเริ่มต้น
+        <button onclick="openOnboardingModal(true)"
+          class="px-4 py-2.5 rounded-2xl bg-white hover:bg-rose-50 text-rose-700 border border-rose-300 font-bold text-xs shadow-2xs shrink-0 transition">
+          ✏️ แก้ไขข้อมูลส่วนตัว / สัดส่วนเริ่มต้น
         </button>
       </section>
 
-      <!-- 4 KPI Cards -->
-      <section class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
-        <div class="bg-white rounded-2xl p-3.5 border border-gray-200 shadow-xs">
-          <div class="text-[11px] font-semibold text-gray-500">ความสำเร็จ 84 วัน</div>
-          <div id="kpi-challenge-pct" class="text-2xl font-bold text-rose-600 mt-1">0%</div>
-          <div id="kpi-days-done" class="text-[11px] text-gray-500 mt-0.5">ฝึกสำเร็จ 0 / 84 วัน</div>
+      <!-- Top KPI Cards -->
+      <section class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+        <div class="bg-white rounded-3xl p-4 border border-rose-100 shadow-xs">
+          <div class="text-xs text-gray-500 font-medium">ความสำเร็จรวม 3 เดือน</div>
+          <div id="kpi-challenge-pct" class="text-2xl sm:text-3xl font-bold text-rose-600 mt-1">0%</div>
+          <div id="kpi-days-done" class="text-xs text-gray-500 mt-1">ฝึกสำเร็จ 0 / 84 วัน</div>
         </div>
-        <div class="bg-white rounded-2xl p-3.5 border border-gray-200 shadow-xs">
-          <div class="text-[11px] font-semibold text-gray-500">น้ำหนักปัจจุบัน (กก.)</div>
-          <div id="kpi-current-weight" class="text-2xl font-bold text-teal-600 mt-1">70.0</div>
-          <div id="kpi-weight-diff" class="text-[11px] text-gray-500 mt-0.5">เริ่มต้น 70 กก.</div>
+
+        <div class="bg-white rounded-3xl p-4 border border-teal-100 shadow-xs">
+          <div class="text-xs text-gray-500 font-medium">น้ำหนักล่าสุด (กก.)</div>
+          <div id="kpi-current-weight" class="text-2xl sm:text-3xl font-bold text-teal-600 mt-1">70.0</div>
+          <div id="kpi-weight-diff" class="text-xs text-gray-500 mt-1">เริ่มต้น 70.0 กก.</div>
         </div>
-        <div class="bg-white rounded-2xl p-3.5 border border-gray-200 shadow-xs">
-          <div class="text-[11px] font-semibold text-gray-500">รอบเอว / สะโพก (ซม.)</div>
-          <div class="text-2xl font-bold text-purple-600 mt-1"><span id="kpi-waist">--</span> / <span id="kpi-hip">--</span></div>
-          <div id="kpi-whr-ratio" class="text-[11px] text-gray-500 mt-0.5">สัดส่วนเอว/สะโพก: --</div>
+
+        <div class="bg-white rounded-3xl p-4 border border-purple-100 shadow-xs">
+          <div class="text-xs text-gray-500 font-medium">รอบเอว / สะโพก (ซม.)</div>
+          <div class="text-2xl sm:text-3xl font-bold text-purple-600 mt-1">
+            <span id="kpi-waist">--</span><span class="text-base text-gray-400">/</span><span id="kpi-hip">--</span>
+          </div>
+          <div id="kpi-whr-ratio" class="text-xs text-gray-500 mt-1">สัดส่วนเอว/สะโพก: --</div>
         </div>
-        <div class="bg-white rounded-2xl p-3.5 border border-gray-200 shadow-xs">
-          <div class="text-[11px] font-semibold text-gray-500">รอบลำคอ (ซม.)</div>
-          <div id="kpi-neck" class="text-2xl font-bold text-amber-600 mt-1">--</div>
-          <div class="text-[11px] text-gray-500 mt-0.5">โฟกัสลดกล้ามเนื้อบ่าคอ</div>
+
+        <div class="bg-white rounded-3xl p-4 border border-amber-100 shadow-xs">
+          <div class="text-xs text-gray-500 font-medium">รอบลำคอ (ซม.)</div>
+          <div id="kpi-neck" class="text-2xl sm:text-3xl font-bold text-amber-600 mt-1">--</div>
+          <div class="text-xs text-gray-500 mt-1">เป้าหมาย: ลำคอเรียวระหง</div>
         </div>
       </section>
 
-      <!-- Weight Trend Chart -->
-      <section class="bg-white rounded-3xl p-4 border border-gray-200 shadow-xs space-y-2">
-        <div class="flex items-center justify-between">
-          <h4 class="text-sm font-bold text-gray-800">📈 กราฟแนวโน้มน้ำหนักตัว (12 สัปดาห์)</h4>
-          <span class="text-[11px] text-gray-400">อัปเดตอัตโนมัติ</span>
+      <!-- Log Weekly Measurements & Trend Chart -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+        <div class="lg:col-span-5 bg-white rounded-3xl p-5 border border-gray-200 shadow-xs space-y-3">
+          <h3 class="text-base font-bold text-gray-800">📏 บันทึกน้ำหนัก & สัดส่วนประจำสัปดาห์</h3>
+          <form onsubmit="saveMeasurement(event)" class="space-y-3">
+            <div class="grid grid-cols-2 gap-2.5">
+              <div>
+                <label class="block text-xs font-semibold text-gray-600 mb-1">สัปดาห์ที่ (1-12)</label>
+                <input type="number" id="inp-week" min="1" max="12" value="1" required
+                  class="w-full px-3 py-2 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-rose-500" />
+              </div>
+              <div>
+                <label class="block text-xs font-semibold text-gray-600 mb-1">น้ำหนัก (กก.)</label>
+                <input type="number" step="0.1" id="inp-weight" placeholder="เช่น 69.2" required
+                  class="w-full px-3 py-2 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-rose-500" />
+              </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2">
+              <div>
+                <label class="block text-[11px] font-semibold text-gray-600 mb-1">เอว (ซม.)</label>
+                <input type="number" step="0.1" id="inp-waist" placeholder="เช่น 78"
+                  class="w-full px-2.5 py-2 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-rose-500" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-gray-600 mb-1">สะโพก (ซม.)</label>
+                <input type="number" step="0.1" id="inp-hip" placeholder="เช่น 96"
+                  class="w-full px-2.5 py-2 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-rose-500" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-semibold text-gray-600 mb-1">ลำคอ (ซม.)</label>
+                <input type="number" step="0.1" id="inp-neck" placeholder="เช่น 34"
+                  class="w-full px-2.5 py-2 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-rose-500" />
+              </div>
+            </div>
+
+            <button type="submit"
+              class="w-full py-2.5 rounded-xl bg-rose-500 hover:bg-rose-600 text-white font-bold text-sm shadow-xs transition">
+              💾 บันทึกข้อมูลสัดส่วน
+            </button>
+          </form>
+
+          <div class="pt-2 border-t border-gray-100 flex items-center justify-between gap-2">
+            <button onclick="exportProgressData()"
+              class="flex-1 py-2 px-3 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold text-xs transition">
+              ⬇️ สำรองข้อมูล (JSON)
+            </button>
+            <label class="flex-1 py-2 px-3 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-700 font-semibold text-xs text-center cursor-pointer transition">
+              ⬆️ นำเข้าข้อมูล
+              <input type="file" accept=".json" onchange="importProgressData(event)" class="hidden" />
+            </label>
+          </div>
         </div>
-        <div class="w-full h-44">
-          <canvas id="progress-chart" class="w-full h-full"></canvas>
+
+        <div class="lg:col-span-7 bg-white rounded-3xl p-5 border border-gray-200 shadow-xs flex flex-col justify-between space-y-3">
+          <div class="flex items-center justify-between">
+            <h3 class="text-base font-bold text-gray-800">📈 กราฟแนวโน้มน้ำหนักตลอด 12 สัปดาห์</h3>
+            <span class="text-xs text-gray-400">อัปเดตอัตโนมัติ</span>
+          </div>
+          <div class="w-full h-44 bg-slate-50 rounded-2xl p-2 border border-gray-100 relative">
+            <canvas id="progress-chart" class="w-full h-full"></canvas>
+          </div>
+          <div class="overflow-x-auto max-h-36 overflow-y-auto border border-gray-100 rounded-xl">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-gray-50 text-gray-500 sticky top-0">
+                <tr>
+                  <th class="py-2 px-3">สัปดาห์</th>
+                  <th class="py-2 px-3">น้ำหนัก</th>
+                  <th class="py-2 px-3">เอว</th>
+                  <th class="py-2 px-3">สะโพก</th>
+                  <th class="py-2 px-3">ลำคอ</th>
+                  <th class="py-2 px-3"></th>
+                </tr>
+              </thead>
+              <tbody id="measurement-table-body" class="divide-y divide-gray-100"></tbody>
+            </table>
+          </div>
         </div>
       </section>
 
-      <!-- Weekly Measurement Log Form & Table -->
-      <section class="bg-white rounded-3xl p-4 border border-gray-200 shadow-xs space-y-3">
-        <h4 class="text-sm font-bold text-gray-800">📏 บันทึกน้ำหนัก & สัดส่วนรายสัปดาห์</h4>
-        <form onsubmit="saveMeasurement(event)" class="grid grid-cols-2 sm:grid-cols-5 gap-2 text-xs">
+      <!-- 12-Week (84-Day) Interactive Check-in Grid -->
+      <section class="bg-white rounded-3xl p-5 border border-gray-200 shadow-xs space-y-3">
+        <div class="flex items-center justify-between flex-wrap gap-2">
           <div>
-            <label class="block text-gray-600 font-medium mb-1">สัปดาห์ที่ (1–12)</label>
-            <input type="number" id="inp-week" min="1" max="12" value="1" required
-              class="w-full h-10 px-2.5 rounded-xl border border-gray-300 bg-gray-50" />
+            <h3 class="text-base font-bold text-gray-800">🗓️ ตารางเช็คอินความสำเร็จ 12 สัปดาห์ (84 วัน)</h3>
+            <p class="text-xs text-gray-500">แตะที่ตัวเลขวันที่ 1–7 ของแต่ละสัปดาห์เพื่อบันทึกวันที่ฝึกสำเร็จ</p>
           </div>
-          <div>
-            <label class="block text-gray-600 font-medium mb-1">น้ำหนัก (กก.) *</label>
-            <input type="number" step="0.1" id="inp-weight" placeholder="เช่น 69.2" required
-              class="w-full h-10 px-2.5 rounded-xl border border-gray-300 bg-gray-50" />
+          <div class="flex items-center gap-3 text-xs">
+            <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-xs bg-rose-500 inline-block"></span> ฝึกสำเร็จ</span>
+            <span class="flex items-center gap-1"><span class="w-3 h-3 rounded-xs bg-gray-100 border border-gray-300 inline-block"></span> ยังไม่ฝึก</span>
           </div>
-          <div>
-            <label class="block text-gray-600 font-medium mb-1">รอบเอว (ซม.)</label>
-            <input type="number" step="0.1" id="inp-waist" placeholder="ซม."
-              class="w-full h-10 px-2.5 rounded-xl border border-gray-300 bg-gray-50" />
-          </div>
-          <div>
-            <label class="block text-gray-600 font-medium mb-1">รอบสะโพก (ซม.)</label>
-            <input type="number" step="0.1" id="inp-hip" placeholder="ซม."
-              class="w-full h-10 px-2.5 rounded-xl border border-gray-300 bg-gray-50" />
-          </div>
-          <div class="col-span-2 sm:col-span-1">
-            <label class="block text-gray-600 font-medium mb-1">รอบลำคอ (ซม.)</label>
-            <input type="number" step="0.1" id="inp-neck" placeholder="ซม."
-              class="w-full h-10 px-2.5 rounded-xl border border-gray-300 bg-gray-50" />
-          </div>
-          <button type="submit"
-            class="col-span-2 sm:col-span-5 h-11 rounded-2xl bg-rose-500 active:bg-rose-600 text-white font-bold text-xs shadow-xs">
-            💾 บันทึกข้อมูลสัปดาห์นี้
-          </button>
-        </form>
-
-        <div class="overflow-x-auto">
-          <table class="w-full text-left border-collapse text-xs">
-            <thead>
-              <tr class="border-b border-gray-200 text-gray-500">
-                <th class="py-2 px-3">ช่วงเวลา</th>
-                <th class="py-2 px-3">น้ำหนัก</th>
-                <th class="py-2 px-3">เอว</th>
-                <th class="py-2 px-3">สะโพก</th>
-                <th class="py-2 px-3">ลำคอ</th>
-                <th class="py-2 px-3 text-right">จัดการ</th>
-              </tr>
-            </thead>
-            <tbody id="measurement-table-body" class="divide-y divide-gray-100"></tbody>
-          </table>
         </div>
-      </section>
-
-      <!-- 84-Day Consistency Grid -->
-      <section class="bg-white rounded-3xl p-4 border border-gray-200 shadow-xs space-y-3">
-        <div class="flex items-center justify-between">
-          <h4 class="text-sm font-bold text-gray-800">🗓️ ตารางเช็คอินความสม่ำเสมอ 12 สัปดาห์ (84 วัน)</h4>
-          <span class="text-[11px] text-gray-500">แตะตัวเลขวันเพื่อเช็คอิน</span>
-        </div>
-        <div id="challenge-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5"></div>
-      </section>
-
-      <!-- Backup & Restore JSON -->
-      <section class="bg-white rounded-3xl p-4 border border-gray-200 shadow-xs flex items-center justify-between gap-2 flex-wrap">
-        <div class="text-xs text-gray-600">
-          <div class="font-bold text-gray-800">💾 สำรอง & กู้คืนข้อมูลความคืบหน้า</div>
-          <div>บันทึกข้อมูลทั้งหมดเก็บไว้ในเครื่องอย่างปลอดภัย</div>
-        </div>
-        <div class="flex items-center gap-2">
-          <button onclick="exportProgressData()" class="px-3.5 py-2 rounded-xl bg-teal-600 text-white text-xs font-bold shadow-2xs">
-            ⬇️ ส่งออก JSON
-          </button>
-          <label class="px-3.5 py-2 rounded-xl bg-gray-100 border border-gray-300 text-gray-700 text-xs font-bold cursor-pointer">
-            ⬆️ นำเข้า JSON
-            <input type="file" accept=".json" onchange="importProgressData(event)" class="hidden" />
-          </label>
-        </div>
+        <div id="challenge-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
       </section>
     </div>
 
     <!-- ========================================================= -->
-    <!-- TAB 3: DAILY NUTRITION & HYDRATION TRACKER (v13.2)        -->
+    <!-- TAB 3: NUTRITION PLAN & DAILY HYDRATION CHECKLIST         -->
     <!-- ========================================================= -->
-    <div id="tab-nutrition" class="hidden space-y-4">
+    <div id="tab-nutrition" class="hidden space-y-5">
+
+      <!-- Daily Nutrition Progress Bar Banner -->
       <section class="bg-white rounded-2xl p-3.5 border border-teal-100 shadow-xs space-y-2">
         <div class="flex items-center justify-between gap-2">
           <span class="text-xs font-bold text-gray-800 flex items-center gap-1.5">
-            <span>🥗</span> ความสำเร็จโภชนาการ & น้ำดื่มวันนี้
+            <span>🥗</span> วินัยโภชนาการ & การดื่มน้ำวันนี้
           </span>
-          <span id="nutrition-top-progress-text" class="text-xs font-bold text-teal-600">0%</span>
+          <span id="nutrition-top-progress-text" class="text-xs font-bold text-teal-600">0% (ทาน 0/4 มื้อ)</span>
         </div>
         <div class="w-full h-3 bg-gray-100 rounded-full overflow-hidden p-0.5">
-          <div id="nutrition-top-progress-bar" class="h-full rounded-full bg-gradient-to-r from-teal-500 to-emerald-500 transition-all duration-500" style="width: 0%"></div>
+          <div id="nutrition-top-progress-bar" class="h-full rounded-full bg-gradient-to-r from-teal-500 to-cyan-500 transition-all duration-500" style="width: 0%"></div>
         </div>
-        <p id="nutrition-top-progress-cue" class="text-[11px] text-gray-500">ทานครบ 4 มื้อ + ดื่มน้ำครบเป้าหมาย เพื่อลดบวมน้ำและเผาผลาญไขมัน</p>
+        <p id="nutrition-top-progress-cue" class="text-[11px] text-gray-500">ทานครบ 4 มื้อ + ดื่มน้ำครบเป้าหมาย เพื่อลดบวมน้ำและเร่งการเผาผลาญไขมัน</p>
       </section>
 
-      <section class="bg-white rounded-3xl p-4 border border-gray-200 shadow-xs space-y-3">
-        <div class="flex items-start justify-between gap-2 flex-wrap">
+      <!-- Nutrition Plan & Randomizer + Lock Engine -->
+      <section class="bg-white rounded-3xl p-5 border border-rose-100 shadow-xs space-y-4">
+        <div class="flex items-start justify-between flex-wrap gap-2">
           <div>
-            <h3 id="nutrition-plan-heading" class="text-sm sm:text-base font-bold text-gray-800">🥗 แผนโภชนาการประจำวัน (~1,400–1,500 กิโลแคลอรี)</h3>
-            <p class="text-xs text-gray-500 mt-0.5">เน้นโปรตีนไขมันต่ำ ใยอาหารสูง และลดโซเดียมลดบวมน้ำ</p>
+            <h3 id="nutrition-plan-heading" class="text-base sm:text-lg font-bold text-gray-800">
+              🥗 แผนโภชนาการประจำวันเฉพาะคุณ (~1,500 กิโลแคลอรี)
+            </h3>
+            <p class="text-xs text-gray-500 mt-0.5">
+              เน้นโปรตีนสะอาด ลดโซเดียมและน้ำตาลเพื่อลดหน้าท้องและอาการบวมน้ำ
+            </p>
           </div>
-          <span id="meal-total-kcal-badge" class="px-2.5 py-1 rounded-full text-xs font-bold bg-rose-50 text-rose-700 border border-rose-200 shrink-0">
-            รวม ~1,400 kcal
+          <span id="meal-total-kcal-badge" class="text-xs font-bold px-3 py-1 rounded-full bg-rose-100 text-rose-700">
+            รวมชุดนี้ ~1,480 kcal
           </span>
         </div>
 
-        <div id="meal-lock-control-box" class="p-3 rounded-2xl bg-amber-50/80 border border-amber-200 space-y-2.5"></div>
-        <div id="meal-checklist-container" class="space-y-2.5"></div>
+        <!-- Lock Status & Randomizer Controls -->
+        <div id="meal-lock-control-box" class="p-3 rounded-2xl bg-amber-50/90 border border-amber-200 space-y-2.5"></div>
+
+        <!-- 4 Meal Checklist Cards -->
+        <div id="meal-checklist-container" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
       </section>
 
-      <section class="bg-gradient-to-r from-teal-50 to-cyan-50 rounded-3xl p-4 border border-teal-200 shadow-xs space-y-3">
-        <div>
-          <h4 id="water-target-heading" class="text-sm sm:text-base font-bold text-teal-900">💧 เป้าหมายการดื่มน้ำวันนี้: 2.5–3.0 ลิตร (10 แก้ว)</h4>
-          <div class="mt-1 text-xs font-bold text-teal-800">
-            ดื่มไปแล้ว: <span id="water-glasses" class="text-lg text-teal-600">0</span> / <span id="water-target-glasses">10</span> แก้ว (<span id="water-liters">0.0</span> ลิตร)
+      <!-- Daily Water Hydration Tracker -->
+      <section class="bg-gradient-to-r from-teal-50 to-cyan-50 rounded-3xl p-5 border border-teal-200 shadow-xs space-y-3">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <div>
+            <h3 id="water-target-heading" class="text-base font-bold text-teal-900">
+              💧 เป้าหมายการดื่มน้ำวันนี้: 2.5 ลิตร (10 แก้ว)
+            </h3>
+            <p class="text-xs text-teal-700 mt-0.5">
+              ช่วยขับโซเดียมส่วนเกิน ลดอาการบวมน้ำบริเวณหน้าท้องและลำคอ
+            </p>
           </div>
+          <span id="water-liters" class="text-sm font-bold px-3 py-1 rounded-full bg-white text-teal-700 border border-teal-200">
+            0.00 ลิตร
+          </span>
         </div>
-        <div class="flex items-center gap-2">
-          <button onclick="updateWater(-1)" class="w-12 h-12 rounded-2xl bg-white border border-teal-300 text-teal-700 font-bold text-lg shadow-xs">-</button>
-          <button onclick="updateWater(1)" class="flex-1 h-12 rounded-2xl bg-teal-600 active:bg-teal-700 text-white font-bold text-sm shadow-xs">+ ดื่มน้ำ 1 แก้ว (250 มล.)</button>
-        </div>
-      </section>
 
-      <section class="bg-amber-50 border border-amber-300 rounded-3xl p-4 flex items-start gap-3">
-        <span class="text-xl">⚠️</span>
-        <div class="text-xs text-amber-900 space-y-1">
-          <div class="font-bold">คำแนะนำสำคัญสำหรับการลดขนาดลำคอและบ่าให้เรียวเล็ก:</div>
-          <p>งดการเล่นเวทช่วงบนและไหล่แบบหนัก (เช่น ท่ายกดัมเบลเหนือศีรษะ ท่ายักไหล่ หรือวิดพื้นหนักๆ) เพื่อให้กล้ามเนื้อบ่าและคอ (Trapezius) ค่อยๆ คลายตัวและเล็กลงอย่างเป็นธรรมชาติ</p>
+        <div class="flex items-center justify-between bg-white rounded-2xl p-3 border border-teal-100">
+          <div class="text-xs font-bold text-gray-700">
+            ดื่มไปแล้ว <span id="water-glasses" class="text-lg text-teal-600 mx-1">0</span> / <span id="water-target-glasses">10</span> แก้ว (แก้วละ 250 มล.)
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="updateWater(-1)"
+              class="w-10 h-10 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold text-base transition">
+              -
+            </button>
+            <button onclick="updateWater(1)"
+              class="h-10 px-4 rounded-xl bg-teal-600 hover:bg-teal-700 text-white font-bold text-xs shadow-xs transition">
+              + ดื่ม 1 แก้ว
+            </button>
+          </div>
         </div>
       </section>
     </div>
+
   </main>
 
-  <!-- Smartphone-First Fixed Bottom Navigation Bar -->
-  <nav class="fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-rose-100 shadow-lg">
-    <div class="max-w-4xl mx-auto px-2 py-1.5 grid grid-cols-3 gap-1">
+  <!-- Fixed Bottom Mobile Navigation Bar -->
+  <nav class="fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-gray-200 px-3 py-1.5 shadow-lg">
+    <div class="max-w-4xl mx-auto grid grid-cols-3 gap-2">
       <button onclick="switchMainTab('workout')" id="nav-workout"
         class="main-tab-btn h-12 rounded-2xl flex flex-col items-center justify-center gap-0.5 bg-rose-500 text-white font-bold text-[11px] shadow-xs transition">
-        <span class="text-base leading-none">🧘‍♀️</span>
-        <span>ตารางฝึก 7 วัน</span>
+        <span class="text-base leading-none">⏱️</span>
+        <span>ฝึก & จับเวลา</span>
       </button>
       <button onclick="switchMainTab('dashboard')" id="nav-dashboard"
         class="main-tab-btn h-12 rounded-2xl flex flex-col items-center justify-center gap-0.5 text-gray-600 hover:bg-gray-100 font-semibold text-[11px] transition">
         <span class="text-base leading-none">📊</span>
-        <span>Dashboard ผลลัพธ์</span>
+        <span>Dashboard</span>
       </button>
       <button onclick="switchMainTab('nutrition')" id="nav-nutrition"
         class="main-tab-btn h-12 rounded-2xl flex flex-col items-center justify-center gap-0.5 text-gray-600 hover:bg-gray-100 font-semibold text-[11px] transition">
         <span class="text-base leading-none">🥗</span>
-        <span>อาหาร & น้ำดื่ม</span>
+        <span>โภชนาการ</span>
       </button>
     </div>
   </nav>
 
-  <!-- First-Time User Onboarding & Personalization Modal -->
-  <div id="onboarding-modal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-    <div class="bg-white rounded-3xl max-w-md w-full p-5 shadow-2xl border border-rose-100 space-y-4 my-auto">
-      <div class="flex items-center justify-between gap-2">
-        <div class="flex items-center gap-2.5">
-          <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-rose-500 to-purple-600 flex items-center justify-center text-white text-lg shadow">
-            🌸
-          </div>
-          <div>
-            <h3 class="text-base font-bold text-gray-800">ตั้งค่าโปรไฟล์ & สัดส่วนเริ่มต้น</h3>
-            <p class="text-[11px] text-gray-500">เพื่อคำนวณเป้าหมายแคลอรีและสร้าง Dashboard เฉพาะคุณ</p>
-          </div>
+  <!-- ========================================================= -->
+  <!-- MODAL 1: PERSONALIZED ONBOARDING PROFILE                  -->
+  <!-- ========================================================= -->
+  <div id="onboarding-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-md w-full p-5 sm:p-6 shadow-2xl border border-rose-100 space-y-4 my-auto">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700">
+            🌸 ตั้งค่าข้อมูลส่วนตัวเฉพาะคุณ
+          </span>
+          <h3 class="text-lg font-bold text-gray-800 mt-1">โปรไฟล์ & สัดส่วนเริ่มต้น</h3>
+          <p class="text-xs text-gray-500">ใช้คำนวณแคลอรีเป้าหมายและปริมาณการดื่มน้ำที่เหมาะกับร่างกายคุณ</p>
         </div>
-        <button id="btn-close-onboarding" onclick="closeOnboardingModal()" class="w-9 h-9 rounded-full bg-gray-100 text-gray-600 font-bold">✕</button>
+        <button id="btn-close-onboarding" onclick="closeOnboardingModal()"
+          class="w-8 h-8 rounded-full bg-gray-100 text-gray-500 font-bold text-sm">
+          ✕
+        </button>
       </div>
 
-      <form onsubmit="submitOnboardingProfile(event)" class="space-y-3 text-xs">
+      <form onsubmit="submitOnboardingProfile(event)" class="space-y-3">
         <div>
-          <label class="block font-semibold text-gray-700 mb-1">ชื่อเล่น / ชื่อโปรไฟล์</label>
-          <input type="text" id="ob-name" placeholder="เช่น น้องมิ้นท์"
-            class="w-full h-11 px-3 rounded-xl border border-gray-300 bg-gray-50" />
+          <label class="block text-xs font-bold text-gray-700 mb-1">ชื่อเรียกของคุณ</label>
+          <input type="text" id="ob-name" placeholder="เช่น น้องมายด์ / โปรไฟล์ของฉัน"
+            class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-rose-500" />
         </div>
 
-        <div class="grid grid-cols-3 gap-2">
+        <div class="grid grid-cols-3 gap-2.5">
           <div>
-            <label class="block font-semibold text-gray-700 mb-1">อายุ (ปี) *</label>
+            <label class="block text-xs font-bold text-gray-700 mb-1">อายุ (ปี)</label>
             <input type="number" id="ob-age" min="15" max="80" value="30" required
-              class="w-full h-11 px-2.5 rounded-xl border border-gray-300 bg-gray-50" />
+              class="w-full px-3 py-2 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-rose-500" />
           </div>
           <div>
-            <label class="block font-semibold text-gray-700 mb-1">ส่วนสูง (ซม.) *</label>
-            <input type="number" step="0.1" id="ob-height" min="120" max="220" value="159" required
-              class="w-full h-11 px-2.5 rounded-xl border border-gray-300 bg-gray-50" />
+            <label class="block text-xs font-bold text-gray-700 mb-1">ส่วนสูง (ซม.)</label>
+            <input type="number" id="ob-height" min="120" max="220" value="159" required
+              class="w-full px-3 py-2 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-rose-500" />
           </div>
           <div>
-            <label class="block font-semibold text-gray-700 mb-1">น้ำหนัก (กก.) *</label>
+            <label class="block text-xs font-bold text-gray-700 mb-1">น้ำหนัก (กก.)</label>
             <input type="number" step="0.1" id="ob-weight" min="30" max="200" value="70" required
-              class="w-full h-11 px-2.5 rounded-xl border border-gray-300 bg-gray-50" />
+              class="w-full px-3 py-2 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-rose-500" />
           </div>
         </div>
 
-        <div class="p-3 rounded-2xl bg-rose-50/70 border border-rose-100 space-y-2">
-          <div class="font-bold text-rose-800">📏 สัดส่วนเริ่มต้น & เป้าหมาย (ซม. / กก.)</div>
-          <div class="grid grid-cols-2 gap-2">
-            <div>
-              <label class="block font-medium text-gray-700 mb-1">รอบเอวเริ่มต้น (ซม.)</label>
-              <input type="number" step="0.1" id="ob-waist" placeholder="เช่น 82"
-                class="w-full h-10 px-2.5 rounded-xl border border-gray-300 bg-white" />
-            </div>
-            <div>
-              <label class="block font-medium text-gray-700 mb-1">รอบสะโพกเริ่มต้น (ซม.)</label>
-              <input type="number" step="0.1" id="ob-hip" placeholder="เช่น 94"
-                class="w-full h-10 px-2.5 rounded-xl border border-gray-300 bg-white" />
-            </div>
-            <div>
-              <label class="block font-medium text-gray-700 mb-1">รอบลำคอเริ่มต้น (ซม.)</label>
-              <input type="number" step="0.1" id="ob-neck" placeholder="เช่น 38"
-                class="w-full h-10 px-2.5 rounded-xl border border-gray-300 bg-white" />
-            </div>
-            <div>
-              <label class="block font-medium text-gray-700 mb-1">น้ำหนักเป้าหมาย (กก.)</label>
-              <input type="number" step="0.1" id="ob-goal-weight" placeholder="เช่น 60"
-                class="w-full h-10 px-2.5 rounded-xl border border-gray-300 bg-white" />
-            </div>
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-xs font-bold text-gray-700 mb-1">น้ำหนักเป้าหมาย (กก.)</label>
+            <input type="number" step="0.1" id="ob-goal-weight" placeholder="เช่น 60"
+              class="w-full px-3 py-2 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-rose-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-gray-700 mb-1">รอบเอวเริ่มต้น (ซม.)</label>
+            <input type="number" step="0.1" id="ob-waist" placeholder="เช่น 78"
+              class="w-full px-3 py-2 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-rose-500" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label class="block text-xs font-bold text-gray-700 mb-1">รอบสะโพกเริ่มต้น (ซม.)</label>
+            <input type="number" step="0.1" id="ob-hip" placeholder="เช่น 96"
+              class="w-full px-3 py-2 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-rose-500" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-gray-700 mb-1">รอบลำคอเริ่มต้น (ซม.)</label>
+            <input type="number" step="0.1" id="ob-neck" placeholder="เช่น 34"
+              class="w-full px-3 py-2 rounded-xl border border-gray-300 text-sm focus:outline-none focus:border-rose-500" />
           </div>
         </div>
 
         <button type="submit"
-          class="w-full h-12 rounded-2xl bg-gradient-to-r from-rose-500 to-pink-600 text-white font-bold text-sm shadow-md transition">
-          ✨ สร้าง Dashboard เฉพาะบุคคลของฉัน
+          class="w-full py-3 rounded-2xl bg-gradient-to-r from-rose-500 to-pink-600 text-white font-bold text-sm shadow-md active:scale-[0.99] transition">
+          ✨ บันทึก & เริ่มต้นโปรแกรม 3 เดือน
         </button>
       </form>
     </div>
   </div>
 
-  <!-- Cross-Platform App Installation Modal -->
-  <div id="install-modal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+  <!-- ========================================================= -->
+  <!-- MODAL 2: PWA INSTALL GUIDE                                -->
+  <!-- ========================================================= -->
+  <div id="install-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-md w-full p-5 shadow-2xl border border-rose-100 space-y-4">
       <div class="flex items-center justify-between">
-        <div class="flex items-center gap-2.5">
-          <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-rose-500 to-purple-600 flex items-center justify-center text-white font-bold shadow">
-            📲
-          </div>
-          <div>
-            <h3 class="text-base font-bold text-gray-800">ติดตั้งแอปลงหน้าจอหลัก</h3>
-            <p class="text-[11px] text-gray-500">รองรับ iOS, Android และ HarmonyOS</p>
-          </div>
-        </div>
-        <button onclick="closeInstallModal()" class="w-9 h-9 rounded-full bg-gray-100 text-gray-600 font-bold">✕</button>
+        <h3 class="text-base font-bold text-gray-800">📲 ติดตั้งแอปลงบนหน้าจอมือถือ</h3>
+        <button onclick="closeInstallModal()" class="w-8 h-8 rounded-full bg-gray-100 text-gray-500 font-bold text-sm">✕</button>
       </div>
 
-      <div id="native-install-box" class="hidden p-3 rounded-2xl bg-rose-50 border border-rose-200 text-center space-y-2">
-        <p class="text-xs font-semibold text-rose-800">เบราว์เซอร์ของคุณรองรับการติดตั้งทันที!</p>
-        <button onclick="triggerNativeInstall()" class="w-full h-11 rounded-xl bg-rose-500 text-white font-bold text-xs shadow">
-          ⬇️ กดติดตั้งแอป 3-Month Feminine Sculpting
+      <div id="native-install-box" class="hidden p-3 rounded-2xl bg-rose-50 border border-rose-200">
+        <button onclick="triggerNativeInstall()"
+          class="w-full py-2.5 rounded-xl bg-rose-500 text-white font-bold text-xs shadow-xs">
+          ⬇️ ติดตั้งแอปทันที (One-Tap Install)
         </button>
       </div>
 
-      <div class="space-y-2 text-xs text-gray-700">
+      <div class="space-y-2.5 text-xs text-gray-600 leading-relaxed">
         <div class="p-3 rounded-2xl bg-gray-50 border border-gray-200">
-          <div class="font-bold text-gray-900 mb-1">🍎 iOS (Safari)</div>
-          <p>แตะปุ่ม <strong>แชร์ (Share)</strong> ด้านล่าง → เลือก <strong>"เพิ่มไปยังหน้าจอโฮม" (Add to Home Screen)</strong></p>
+          <strong class="text-gray-800 block mb-1">🍎 สำหรับ iPhone / iPad (Safari):</strong>
+          แตะปุ่ม <strong>แชร์ (Share)</strong> ด้านล่างหน้าจอ → เลือก <strong>"เพิ่มไปยังหน้าจอโฮม" (Add to Home Screen)</strong>
         </div>
         <div class="p-3 rounded-2xl bg-gray-50 border border-gray-200">
-          <div class="font-bold text-gray-900 mb-1">🤖 Android (Chrome / Edge)</div>
-          <p>แตะเมนู <strong>(⋮)</strong> มุมขวาบน → เลือก <strong>"ติดตั้งแอป" (Install app)</strong></p>
-        </div>
-        <div class="p-3 rounded-2xl bg-gray-50 border border-gray-200">
-          <div class="font-bold text-gray-900 mb-1">🌸 HarmonyOS (Huawei Browser)</div>
-          <p>แตะเมนู <strong>(⋮ หรือ ☰)</strong> ด้านล่าง → เลือก <strong>"เพิ่มไปยังหน้าจอหลัก"</strong></p>
+          <strong class="text-gray-800 block mb-1">🤖 สำหรับ Android (Chrome / Edge):</strong>
+          แตะเมนู <strong>จุด 3 จุด (⋮)</strong> มุมขวาบน → เลือก <strong>"ติดตั้งแอป" (Install App)</strong> หรือ <strong>"เพิ่มลงในหน้าจอหลัก"</strong>
         </div>
       </div>
 
-      <button onclick="closeInstallModal()" class="w-full h-11 rounded-2xl bg-gray-900 text-white text-xs font-semibold">
+      <button onclick="closeInstallModal()"
+        class="w-full py-2.5 rounded-xl bg-gray-900 text-white font-bold text-xs">
         เข้าใจแล้ว
       </button>
     </div>
   </div>
 
   <!-- Toast Notification -->
-  <div id="toast-box" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none transition-all duration-300 opacity-0 translate-y-20">
-    <div class="bg-gray-900 text-white px-4 py-2.5 rounded-2xl shadow-xl border border-white/10 text-xs font-medium flex items-center gap-2 whitespace-nowrap">
-      <span id="toast-icon">✨</span>
-      <span id="toast-msg">พร้อมใช้งาน</span>
-    </div>
+  <div id="toast-box"
+    class="fixed bottom-20 inset-x-4 max-w-md mx-auto z-50 bg-gray-900/95 text-white px-4 py-3 rounded-2xl shadow-xl border border-white/10 flex items-center gap-2.5 translate-y-20 opacity-0 pointer-events-none transition-all duration-300">
+    <span id="toast-icon" class="text-lg">✨</span>
+    <span id="toast-msg" class="text-xs font-medium leading-snug">แจ้งเตือน</span>
   </div>
 
   <!-- ========================================================= -->
-  <!-- JAVASCRIPT LOGIC: v13.2 AUTO-CROP & STORAGE MIGRATION     -->
+  <!-- JAVASCRIPT LOGIC: v13.3 ILLUSTRATION CROP & BILINGUAL TTS -->
   <!-- ========================================================= -->
   <script>
     // -----------------------------------------------------------
-    // 1. APP STATE, PERSISTENCE & LEGACY MIGRATION (v13.2)
+    // 1. APP STATE, PERSISTENCE & LEGACY MIGRATION (v13.3)
     // -----------------------------------------------------------
     const STORAGE_KEY = 'feminine_sculpt_v13_state';
 
     let appState = {
-      version: '13.2.0',
+      version: '13.3.0',
       hasOnboarded: false,
       selectedPhase: 1,
       selectedDay: 1,
       useSlideBoard: false,
       voiceCoachEnabled: true,
+      voiceCoachLang: 'th',
       restSeconds: 30,
       profile: {
         name: 'โปรไฟล์ของฉัน',
@@ -705,7 +768,7 @@
 
     function saveState() {
       try {
-        appState.version = '13.2.0';
+        appState.version = '13.3.0';
         localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
       } catch (e) {}
     }
@@ -726,7 +789,8 @@
               appState = {
                 ...appState,
                 ...parsed,
-                version: '13.2.0',
+                version: '13.3.0',
+                voiceCoachLang: parsed.voiceCoachLang || 'th',
                 profile: parsed.profile ? { ...appState.profile, ...parsed.profile } : appState.profile
               };
               saveState();
@@ -746,7 +810,8 @@
           appState = {
             ...appState,
             ...parsed,
-            version: '13.2.0',
+            version: '13.3.0',
+            voiceCoachLang: parsed.voiceCoachLang || 'th',
             profile: parsed.profile ? { ...appState.profile, ...parsed.profile } : appState.profile,
             completedExercises: parsed.completedExercises || {},
             challengeDays: parsed.challengeDays || {},
@@ -771,7 +836,7 @@
         if (appleIcon) appleIcon.href = iconUrl;
 
         const manifestObj = {
-          name: '3-Month Feminine Sculpting & Fat Loss Plan v13.2',
+          name: '3-Month Feminine Sculpting & Fat Loss Plan v13.3',
           short_name: 'Feminine Sculpt',
           start_url: '.',
           display: 'standalone',
@@ -810,7 +875,7 @@
     }
 
     // -----------------------------------------------------------
-    // 2. WORKOUT PLAN DATA (MATCHED TO ORIGINAL POSTERS + 4 SLIDE BOARD POSES)
+    // 2. WORKOUT PLAN DATA (WITH STRUCTURED SETS, REPS & DURATION)
     // -----------------------------------------------------------
     const WORKOUT_PLAN = [
       {
@@ -823,7 +888,9 @@
           {
             id: 'd1_ex1',
             name: 'สะพานสะโพก (Glute Bridges)',
-            repsText: '3 เซต × 15–20 ครั้ง (หรือ 45 วิ)',
+            enName: 'Glute Bridges',
+            targetReps: '15–20 ครั้ง/เซต',
+            repsText: '3 เซต × 15–20 ครั้ง (45 วินาที/เซต)',
             sets: 3,
             secondsPerSet: 45,
             pose: 'glute_bridge',
@@ -833,7 +900,9 @@
           {
             id: 'd1_ex2',
             name: 'ดองกี้คิก (Donkey Kicks)',
-            repsText: '3 เซต × 15 ครั้ง/ข้าง (หรือ 45 วิ)',
+            enName: 'Donkey Kicks',
+            targetReps: '15 ครั้ง/ข้าง',
+            repsText: '3 เซต × 15 ครั้ง/ข้าง (45 วินาที/เซต)',
             sets: 3,
             secondsPerSet: 45,
             pose: 'donkey_kicks',
@@ -843,7 +912,9 @@
           {
             id: 'd1_ex3',
             name: 'เคิร์ตซี่ลันจ์ (Curtsy Lunges)',
-            repsText: '3 เซต × 12 ครั้ง/ข้าง (หรือ 45 วิ)',
+            enName: 'Curtsy Lunges',
+            targetReps: '12 ครั้ง/ข้าง',
+            repsText: '3 เซต × 12 ครั้ง/ข้าง (45 วินาที/เซต)',
             sets: 3,
             secondsPerSet: 45,
             pose: 'curtsy_lunges',
@@ -855,7 +926,9 @@
           {
             id: 'd1_sb1',
             name: 'คุกเข่าสไลด์หนีบต้นขาใน & อุ้งเชิงกราน (Kneeling Inner-Thigh Glide)',
-            repsText: '3 เซต × 12–15 ครั้ง (หรือ 45 วิ)',
+            enName: 'Kneeling Inner-Thigh and Pelvic Glide',
+            targetReps: '12–15 ครั้ง/เซต',
+            repsText: '3 เซต × 12–15 ครั้ง (45 วินาที/เซต)',
             sets: 3,
             secondsPerSet: 45,
             pose: 'sb_inner_thigh',
@@ -874,7 +947,9 @@
           {
             id: 'd2_ex1',
             name: 'แขม่วท้อง (Stomach Vacuums)',
-            repsText: '3 เซต × ค้าง 30 วินาที (พัก 20 วิ)',
+            enName: 'Stomach Vacuums',
+            targetReps: 'ค้าง 30 วินาที/เซต',
+            repsText: '3 เซต × ค้าง 30 วินาที',
             sets: 3,
             secondsPerSet: 30,
             pose: 'stomach_vacuums',
@@ -884,7 +959,9 @@
           {
             id: 'd2_ex2',
             name: 'เดินเร็วบนทางชัน (Incline Brisk Walking)',
-            repsText: '1 เซต × 35–45 นาที (จับเวลา 60 วิ/รอบ)',
+            enName: 'Incline Brisk Walking',
+            targetReps: 'รวม 35–45 นาที',
+            repsText: '3 รอบ × 60 วินาที (เดินต่อเนื่อง 35–45 นาที)',
             sets: 3,
             secondsPerSet: 60,
             pose: 'incline_walk',
@@ -894,7 +971,9 @@
           {
             id: 'd2_ex3',
             name: 'ไบซิเคิลครันช์ (Bicycle Crunches)',
-            repsText: '3 เซต × 20 ครั้ง (หรือ 45 วิ)',
+            enName: 'Bicycle Crunches',
+            targetReps: '20 ครั้งสลับข้าง',
+            repsText: '3 เซต × 20 ครั้ง (45 วินาที/เซต)',
             sets: 3,
             secondsPerSet: 45,
             pose: 'bicycle_crunches',
@@ -906,7 +985,9 @@
           {
             id: 'd2_sb1',
             name: 'ยืนสไลด์สกีเบิร์นไขมันหน้าท้อง (Standing Ski-Glide Cardio Flow)',
-            repsText: '3 เซต × 30–45 วินาที (พัก 30 วิ)',
+            enName: 'Standing Ski-Glide Cardio Flow',
+            targetReps: 'สไลด์ต่อเนื่อง 30–45 วิ',
+            repsText: '3 เซต × 30–45 วินาที',
             sets: 3,
             secondsPerSet: 45,
             pose: 'sb_ski_glide',
@@ -925,6 +1006,8 @@
           {
             id: 'd3_ex1',
             name: 'ยืดกล้ามเนื้อบ่า (Upper Trapezius Stretch)',
+            enName: 'Upper Trapezius Stretch',
+            targetReps: 'ค้างข้างละ 30 วินาที',
             repsText: '2 เซต × ค้างข้างละ 30 วินาที',
             sets: 2,
             secondsPerSet: 30,
@@ -935,7 +1018,9 @@
           {
             id: 'd3_ex2',
             name: 'กดคางปรับบุคลิก (Chin Tucks / Posture Drill)',
-            repsText: '3 เซต × 10 ครั้ง (หรือ 35 วิ)',
+            enName: 'Chin Tucks Posture Drill',
+            targetReps: '10 ครั้ง/เซต',
+            repsText: '3 เซต × 10 ครั้ง (35 วินาที/เซต)',
             sets: 3,
             secondsPerSet: 35,
             pose: 'chin_tucks',
@@ -945,7 +1030,9 @@
           {
             id: 'd3_ex3',
             name: 'ท่าแมว-วัว (Cat-Cow Stretch)',
-            repsText: '2 เซต × 10–12 ครั้ง (หรือ 40 วิ)',
+            enName: 'Cat-Cow Stretch',
+            targetReps: '10–12 ครั้ง/เซต',
+            repsText: '2 เซต × 10–12 ครั้ง (40 วินาที/เซต)',
             sets: 2,
             secondsPerSet: 40,
             pose: 'cat_cow',
@@ -955,7 +1042,9 @@
           {
             id: 'd3_ex4',
             name: 'ท่าหอยเชลล์ (Clamshells)',
-            repsText: '3 เซต × 15–19 ครั้ง/ข้าง (หรือ 40 วิ)',
+            enName: 'Clamshells',
+            targetReps: '15–19 ครั้ง/ข้าง',
+            repsText: '3 เซต × 15–19 ครั้ง/ข้าง (40 วินาที/เซต)',
             sets: 3,
             secondsPerSet: 40,
             pose: 'clamshells',
@@ -975,7 +1064,9 @@
           {
             id: 'd4_ex1',
             name: 'เดินเร็วกลางแจ้ง (Brisk Outdoor Walking)',
-            repsText: '1 เซต × 45–60 นาที (จับเวลา 60 วิ/รอบ)',
+            enName: 'Brisk Outdoor Walking',
+            targetReps: 'รวม 45–60 นาที',
+            repsText: '3 รอบ × 60 วินาที (เดินต่อเนื่อง 45–60 นาที)',
             sets: 3,
             secondsPerSet: 60,
             pose: 'brisk_walk',
@@ -985,7 +1076,9 @@
           {
             id: 'd4_ex2',
             name: 'ยืดเหยียดเบาๆ ทั่วตัว (Child’s Pose & Mobility)',
-            repsText: '2 เซต × 60 วินาที (รวม 15 นาที)',
+            enName: 'Gentle Full-Body Mobility and Childs Pose',
+            targetReps: 'ยืดค้าง 60 วินาที/เซต',
+            repsText: '2 เซต × 60 วินาที (ยืดเหยียดรวม 15 นาที)',
             sets: 2,
             secondsPerSet: 60,
             pose: 'childs_pose',
@@ -1005,7 +1098,9 @@
           {
             id: 'd5_ex1',
             name: 'ฮิปทรัสต์ (Hip Thrusts)',
-            repsText: '3 เซต × 15 ครั้ง (หรือ 45 วิ)',
+            enName: 'Hip Thrusts',
+            targetReps: '15 ครั้ง/เซต',
+            repsText: '3 เซต × 15 ครั้ง (45 วินาที/เซต)',
             sets: 3,
             secondsPerSet: 45,
             pose: 'hip_thrusts',
@@ -1015,7 +1110,9 @@
           {
             id: 'd5_ex2',
             name: 'ดับเพลิงยกขา (Fire Hydrants)',
-            repsText: '3 เซต × 15 ครั้ง/ข้าง (หรือ 40 วิ)',
+            enName: 'Fire Hydrants',
+            targetReps: '15 ครั้ง/ข้าง',
+            repsText: '3 เซต × 15 ครั้ง/ข้าง (40 วินาที/เซต)',
             sets: 3,
             secondsPerSet: 40,
             pose: 'fire_hydrant',
@@ -1025,7 +1122,9 @@
           {
             id: 'd5_ex3',
             name: 'ซูโม่สควอต (Sumo Squats)',
-            repsText: '3 เซต × 15 ครั้ง (หรือ 45 วิ)',
+            enName: 'Sumo Squats',
+            targetReps: '15 ครั้ง/เซต',
+            repsText: '3 เซต × 15 ครั้ง (45 วินาที/เซต)',
             sets: 3,
             secondsPerSet: 45,
             pose: 'sumo_squat',
@@ -1037,7 +1136,9 @@
           {
             id: 'd5_sb1',
             name: 'ท่าย่อสควอตสไลด์ข้าง (Squat-Hold Side Slide)',
-            repsText: '3 เซต × 12 ครั้ง/ข้าง (หรือ 35 วิ)',
+            enName: 'Squat-Hold Side Slide',
+            targetReps: '12 ครั้ง/ข้าง',
+            repsText: '3 เซต × 12 ครั้ง/ข้าง (35 วินาที/เซต)',
             sets: 3,
             secondsPerSet: 35,
             pose: 'sb_squat_slide',
@@ -1056,7 +1157,9 @@
           {
             id: 'd6_ex1',
             name: 'แพลงก์ศอก (Forearm Plank)',
-            repsText: '3 เซต × 30–45 วินาที (พัก 30 วิ)',
+            enName: 'Forearm Plank',
+            targetReps: 'เกร็งค้าง 30–45 วินาที',
+            repsText: '3 เซต × 30–45 วินาที',
             sets: 3,
             secondsPerSet: 40,
             pose: 'forearm_plank',
@@ -1066,7 +1169,9 @@
           {
             id: 'd6_ex2',
             name: 'ท่าเบิร์ด-ด็อก (Bird-Dog)',
-            repsText: '3 เซต × 12 ครั้งต่อข้าง (หรือ 45 วิ)',
+            enName: 'Bird-Dog',
+            targetReps: '12 ครั้ง/ข้าง',
+            repsText: '3 เซต × 12 ครั้งต่อข้าง (45 วินาที/เซต)',
             sets: 3,
             secondsPerSet: 45,
             pose: 'bird_dog',
@@ -1076,6 +1181,8 @@
           {
             id: 'd6_ex3',
             name: 'คาร์ดิโอแรงกระแทกต่ำ / กระโดดตบ (Low-Impact Cardio)',
+            enName: 'Low-Impact Cardio Jumping Jacks',
+            targetReps: 'ต่อเนื่อง 50 วิ/เซต',
             repsText: '3 เซต × 50 วินาที (วงจรแอโรบิก 15–20 นาที)',
             sets: 3,
             secondsPerSet: 50,
@@ -1088,7 +1195,9 @@
           {
             id: 'd6_sb1',
             name: 'ท่าคุกเข่าตั้งศอกสไลด์หน้าท้อง (Kneeling Forearm Ab-Slide)',
-            repsText: '3 เซต × 10–12 ครั้ง (หรือ 40 วิ)',
+            enName: 'Kneeling Forearm Ab-Slide',
+            targetReps: '10–12 ครั้ง/เซต',
+            repsText: '3 เซต × 10–12 ครั้ง (40 วินาที/เซต)',
             sets: 3,
             secondsPerSet: 40,
             pose: 'sb_forearm_ab',
@@ -1107,7 +1216,9 @@
           {
             id: 'd7_ex1',
             name: 'ผ่อนคลายคอ & บ่า (Trapezius & Neck Release)',
-            repsText: '2 เซต × 45 วินาที (พัก 15 วิ)',
+            enName: 'Trapezius and Neck Release',
+            targetReps: 'เอียงคอ & หมุนไหล่ช้าๆ',
+            repsText: '2 เซต × 45 วินาที',
             sets: 2,
             secondsPerSet: 45,
             pose: 'neck_release_d7',
@@ -1117,7 +1228,9 @@
           {
             id: 'd7_ex2',
             name: 'พับตัวท่านั่ง & ท่าเด็ก (Seated Forward Fold & Child’s Pose)',
-            repsText: '2 เซต × 60 วินาที (พัก 15 วิ)',
+            enName: 'Seated Forward Fold and Childs Pose',
+            targetReps: 'ยืดค้างท่าละ 30 วินาที',
+            repsText: '2 เซต × 60 วินาที',
             sets: 2,
             secondsPerSet: 60,
             pose: 'forward_fold_child',
@@ -1130,7 +1243,7 @@
     ];
 
     // -----------------------------------------------------------
-    // 3. DAILY MEAL DATABASE (16 LOW-SODIUM SCULPTING MEALS)
+    // 3. DAILY MEAL DATABASE (4 SLOTS × 4 CLEAN THAI OPTIONS)
     // -----------------------------------------------------------
     const MEAL_SLOT_KEYS = ['meal_breakfast', 'meal_lunch', 'meal_snack', 'meal_dinner'];
 
@@ -1139,139 +1252,247 @@
         {
           id: 'bf_1',
           time: 'มื้อเช้า (08:00)',
-          icon: '🥣',
           kcal: 360,
-          title: 'ข้าวโอ๊ตต้มนมอัลมอนด์ + ไข่ต้ม 2 ฟอง + เบอร์รี่',
-          desc: 'โปรตีนสูง คาร์บเชิงซ้อน อิ่มนาน ไม่กระตุ้นอินซูลินและลดบวมน้ำยามเช้า'
+          icon: '🍳',
+          title: 'ไข่ต้ม 2 ฟอง + ข้าวโอ๊ตต้มนมอัลมอนด์ & กล้วยหอมครึ่งลูก',
+          desc: 'โปรตีนสูง อิ่มนาน ช่วยกระตุ้นการเผาผลาญตั้งแต่เช้าโดยไม่บวมโซเดียม'
         },
         {
           id: 'bf_2',
           time: 'มื้อเช้า (08:00)',
-          icon: '🍳',
           kcal: 350,
-          title: 'ขนมปังโฮลวีต 2 แผ่น + อะโวคาโดบด + ไข่คนไม่ใส่น้ำมัน',
-          desc: 'ไขมันดีช่วยปรับสมดุลฮอร์โมนและบำรุงผิวพรรณให้เนียนนุ่ม'
+          icon: '🥪',
+          title: 'ขนมปังโฮลวีตปิ้ง 2 แผ่น + ไข่คนไม่ใช้น้ำมัน & อะโวคาโด',
+          desc: 'ไขมันดีช่วยปรับสมดุลฮอร์โมนและบำรุงผิวพรรณให้เนียนใส'
         },
         {
           id: 'bf_3',
           time: 'มื้อเช้า (08:00)',
-          icon: '🥛',
           kcal: 340,
-          title: 'กรีกโยเกิร์ตไขมันต่ำ + กราโนล่าธัญพืช + เมล็ดเจีย',
-          desc: 'โพรไบโอติกส์ช่วยระบบขับถ่าย ลดพุงป่องและหน้าท้องล่างบวม'
+          icon: '🥣',
+          title: 'โจ๊กข้าวกล้องอกไก่ฉีกใส่ขิงซอย + ไข่ลวก 1 ฟอง',
+          desc: 'ย่อยง่าย สบายท้อง ลดอาการบวมน้ำช่วงเช้าได้ดีเยี่ยม'
         },
         {
           id: 'bf_4',
           time: 'มื้อเช้า (08:00)',
-          icon: '🍲',
           kcal: 370,
-          title: 'โจ๊กข้าวกล้องอกไก่ฉีก + ไข่ลวก + ขิงซอยต้นหอม',
-          desc: 'ย่อยง่าย อบอุ่นท้อง โซเดียมต่ำ คุมแคลอรีได้แม่นยำ'
+          icon: '🍌',
+          title: 'กรีกโยเกิร์ตไขมันต่ำ + กราโนล่าธัญพืช & เบอร์รี่รวม',
+          desc: 'เสริมโพรไบโอติกส์ช่วยระบบขับถ่าย ลดพุงป่องช่วงล่าง'
         }
       ],
       meal_lunch: [
         {
           id: 'ln_1',
           time: 'มื้อกลางวัน (12:30)',
+          kcal: 480,
           icon: '🍱',
-          kcal: 450,
-          title: 'ข้าวไรซ์เบอร์รี่ 1 ทัพพี + อกไก่ย่างสมุนไพร + ผักลวก',
-          desc: 'โปรตีนลีนสร้างความกระชับให้สะโพกและก้นโดยไม่เพิ่มไขมันสะสม'
+          title: 'ข้าวไรซ์เบอร์รี่ 1 ทัพพี + อกไก่ย่างสมุนไพร & ผักลวก',
+          desc: 'คาร์บเชิงซ้อนให้พลังงานสำหรับฝึกช่วงเย็นโดยไม่สะสมเป็นไขมันหน้าท้อง'
         },
         {
           id: 'ln_2',
           time: 'มื้อกลางวัน (12:30)',
+          kcal: 470,
           icon: '🐟',
-          kcal: 460,
-          title: 'แซลมอนย่างเกลือชมพูบางๆ + ข้าวกล้อง + บรอกโคลีนึ่ง',
-          desc: 'โอเมก้า-3 ลดการอักเสบและช่วยเผาผลาญไขมันหน้าท้องส่วนล่าง'
+          title: 'ข้าวกล้อง 1 ทัพพี + ปลากะพงนึ่งมะนาว & ผักต้มจิ้มแจ่ว',
+          desc: 'โปรตีนย่อยง่าย โซเดียมต่ำ ช่วยปั้นกล้ามเนื้อก้นและสะโพก'
         },
         {
           id: 'ln_3',
           time: 'มื้อกลางวัน (12:30)',
+          kcal: 490,
           icon: '🥗',
-          kcal: 430,
-          title: 'ยำวุ้นเส้นอกไก่สับเห็ดหูหนูขาว (ปรุงโซเดียมต่ำ)',
-          desc: 'รสจัดจ้านสดชื่น แคลอรีต่ำ ใยอาหารสูง ไม่ทำให้ตัวบวมน้ำ'
+          title: 'ยำวุ้นเส้นอกไก่สับใส่เห็ดหูหนูขาว (ไม่ใส่ผงชูรส)',
+          desc: 'แคลอรีต่ำ อิ่มท้องนาน และช่วยกระตุ้นระบบเผาผลาญ'
         },
         {
           id: 'ln_4',
           time: 'มื้อกลางวัน (12:30)',
-          icon: '🍛',
-          kcal: 440,
-          title: 'กะเพราอกไก่คั่วน้ำ + ไข่ดาวน้ำ + ข้าวกล้อง 1 ทัพพี',
-          desc: 'ผัดด้วยน้ำเปล่าไร้น้ำมัน อร่อยอยู่ท้องและลดไขมันส่วนเกิน'
+          kcal: 460,
+          icon: '🍗',
+          title: 'ข้าวสวย 1 ทัพพี + ผัดกะเพราอกไก่คั่วน้ำ (ไม่ใส่น้ำมัน) + ไข่ดาวน้ำ',
+          desc: 'เมนูโปรดรสจัดจ้านแบบคลีน ลดไขมันส่วนเกินได้อย่างมีความสุข'
         }
       ],
       meal_snack: [
         {
           id: 'sn_1',
-          time: 'มื้อว่างบ่าย (15:30)',
-          icon: '🍏',
-          kcal: 160,
-          title: 'แอปเปิลเขียว 1 ลูก + อัลมอนด์อบธรรมชาติ 10 เม็ด',
-          desc: 'ตัดความอยากของหวานช่วงบ่ายและช่วยควบคุมระดับน้ำตาลในเลือด'
+          time: 'ของว่างบ่าย (15:30)',
+          kcal: 180,
+          icon: '🥛',
+          title: 'นมถั่วเหลืองไม่หวาน 1 กล่อง + อัลมอนด์อบ 10 เม็ด',
+          desc: 'โปรตีนจากพืชและไฟโตเอสโตรเจนธรรมชาติ ช่วยให้ผิวเนียนและคุมหิวมื้อเย็น'
         },
         {
           id: 'sn_2',
-          time: 'มื้อว่างบ่าย (15:30)',
-          icon: '🫘',
+          time: 'ของว่างบ่าย (15:30)',
           kcal: 170,
-          title: 'ถั่วแระญี่ปุ่นต้ม 1 ถ้วยเล็ก + ชาเขียวไม่หวาน',
-          desc: 'โปรตีนจากพืชและสารต้านอนุมูลอิสระช่วยเร่งระบบเผาผลาญ'
+          icon: '🍎',
+          title: 'แอปเปิลเขียว 1 ลูก + เนยถั่วคลีน 1 ช้อนชา',
+          desc: 'กากใยสูง ช่วยดักจับไขมันและลดความอยากของหวาน'
         },
         {
           id: 'sn_3',
-          time: 'มื้อว่างบ่าย (15:30)',
-          icon: '🥛',
-          kcal: 150,
-          title: 'นมถั่วเหลืองไม่หวาน 1 กล่อง + กล้วยหอมครึ่งลูก',
-          desc: 'เติมพลังก่อนออกกำลังกายช่วงเย็นโดยไม่หนักท้อง'
+          time: 'ของว่างบ่าย (15:30)',
+          kcal: 160,
+          icon: '🫘',
+          title: 'ถั่วแระญี่ปุ่นต้ม 1 ถ้วยเล็ก + ชาเขียวอุ่นไม่หวาน',
+          desc: 'สารคาเทชินในชาเขียวช่วยเร่งการเบิร์นไขมันหน้าท้อง'
         },
         {
           id: 'sn_4',
-          time: 'มื้อว่างบ่าย (15:30)',
-          icon: '🥝',
-          kcal: 140,
-          title: 'กีวี 2 ลูก (หรือฝรั่งสด 1 ลูกเล็ก)',
-          desc: 'วิตามินซีและโพแทสเซียมสูง ช่วยขับโซเดียมส่วนเกินออกจากร่างกาย'
+          time: 'ของว่างบ่าย (15:30)',
+          kcal: 190,
+          icon: '🍠',
+          title: 'มันหวานญี่ปุ่นเผาขนาดกลาง 1 หัวเล็ก',
+          desc: 'เติมพลังงานก่อนออกกำลังกายโดยไม่ทำให้น้ำตาลในเลือดพุ่งสูง'
         }
       ],
       meal_dinner: [
         {
           id: 'dn_1',
           time: 'มื้อเย็น (18:30)',
+          kcal: 420,
           icon: '🍲',
-          kcal: 380,
-          title: 'ต้มจืดเต้าหู้ขาวหมูสับไม่ติดมัน + ผักกาดขาวสาหร่าย',
-          desc: 'มื้อเย็นเบาๆ ซดน้ำอุ่นสบายท้อง ตื่นมาหน้าท้องแบนราบ'
+          title: 'สุกี้น้ำอกไก่ใส่ผักกาดขาว เต้าหู้ไข่ & วุ้นเส้นเล็กน้อย',
+          desc: 'อุ่นสบายท้อง โปรตีนสูง ตื่นเช้ามาหน้าท้องแบนราบไม่บวมน้ำ'
         },
         {
           id: 'dn_2',
           time: 'มื้อเย็น (18:30)',
+          kcal: 410,
           icon: '🐟',
-          kcal: 390,
-          title: 'ปลากะพงนึ่งมะนาว + ผักต้มจิ้มแจ่วโซเดียมต่ำ',
-          desc: 'โปรตีนย่อยง่าย ไขมันต่ำมาก เหมาะสำหรับมื้อเย็นช่วงลดเอว'
+          title: 'แซลมอนย่างเกลือพริกไทยดำ + สลัดผักรวมน้ำสลัดงาญี่ปุ่น',
+          desc: 'โอเมก้า 3 ช่วยลดการอักเสบของกล้ามเนื้อหลังฝึกและบำรุงผิว'
         },
         {
           id: 'dn_3',
           time: 'มื้อเย็น (18:30)',
-          icon: '🥗',
-          kcal: 360,
-          title: 'สลัดอกไก่ฉีกไข่ต้ม + น้ำสลัดงาญี่ปุ่น 1 ช้อนโต๊ะ',
-          desc: 'ไฟเบอร์เต็มจาน ช่วยให้ระบบย่อยอาหารทำงานได้ดีตลอดคืน'
+          kcal: 390,
+          icon: '🥣',
+          title: 'แกงจืดเต้าหู้หมูสับไม่ติดมันใส่สาหร่าย + ข้าวกล้องครึ่งทัพพี',
+          desc: 'เบาแคลอรีช่วงค่ำ ช่วยให้ร่างกายดึงไขมันสะสมออกมาใช้ขณะหลับ'
         },
         {
           id: 'dn_4',
           time: 'มื้อเย็น (18:30)',
-          icon: '🍄',
-          kcal: 370,
-          title: 'สุกี้น้ำอกไก่รวมมิตรผัก (เน้นผักและวุ้นเส้นเล็กน้อย)',
-          desc: 'อิ่มอุ่นสบายท้อง คุมแคลอรีและโซเดียมได้อย่างลงตัว'
+          kcal: 430,
+          icon: '🥗',
+          title: 'เมี่ยงปลาทูนึ่ง + ผักสดหลากสี & น้ำจิ้มถั่วตัดสูตรหวานน้อย',
+          desc: 'ไฟเบอร์สูงมาก ช่วยให้ระบบขับถ่ายทำงานดีเยี่ยมในเช้าวันถัดไป'
         }
       ]
     };
+
+    // -----------------------------------------------------------
+    // 4. ILLUSTRATION-ONLY AUTO-CROP (ZERO TEXT OVERLAP 100%)
+    // -----------------------------------------------------------
+    const croppedPoseCache = {};
+
+    const POSE_CROP_MAP = {
+      // Day 1 (Left-Column Illustration Only: x=0.02..0.44)
+      glute_bridge: { srcBase: 'images/day1', rect: [0.02, 0.19, 0.43, 0.20] },
+      donkey_kicks: { srcBase: 'images/day1', rect: [0.02, 0.42, 0.43, 0.24] },
+      curtsy_lunges: { srcBase: 'images/day1', rect: [0.05, 0.67, 0.36, 0.30] },
+
+      // Day 2 (Left-Column Illustration Only: x=0.02..0.44)
+      stomach_vacuums: { srcBase: 'images/day2', rect: [0.02, 0.19, 0.43, 0.21] },
+      incline_walk: { srcBase: 'images/day2', rect: [0.04, 0.41, 0.40, 0.31] },
+      bicycle_crunches: { srcBase: 'images/day2', rect: [0.02, 0.74, 0.43, 0.21] },
+
+      // Day 3 (Left-Column Illustration Only: x=0.02..0.41)
+      neck_stretch: { srcBase: 'images/day3', rect: [0.04, 0.17, 0.34, 0.21] },
+      chin_tucks: { srcBase: 'images/day3', rect: [0.06, 0.40, 0.30, 0.19] },
+      cat_cow: { srcBase: 'images/day3', rect: [0.02, 0.60, 0.38, 0.19] },
+      clamshells: { srcBase: 'images/day3', rect: [0.02, 0.81, 0.38, 0.16] },
+
+      // Day 4 (Left-Column Illustration Only: x=0.02..0.45)
+      brisk_walk: { srcBase: 'images/day4', rect: [0.05, 0.24, 0.38, 0.35] },
+      childs_pose: { srcBase: 'images/day4', rect: [0.02, 0.67, 0.43, 0.20] },
+
+      // Day 5 (Left-Column Illustration Only: x=0.02..0.46)
+      hip_thrusts: { srcBase: 'images/day5', rect: [0.02, 0.24, 0.44, 0.20] },
+      fire_hydrant: { srcBase: 'images/day5', rect: [0.02, 0.48, 0.44, 0.20] },
+      sumo_squat: { srcBase: 'images/day5', rect: [0.05, 0.69, 0.38, 0.28] },
+
+      // Day 6 (Left-Column Illustration Only: x=0.02..0.48)
+      forearm_plank: { srcBase: 'images/day6', rect: [0.02, 0.24, 0.46, 0.16] },
+      bird_dog: { srcBase: 'images/day6', rect: [0.02, 0.47, 0.46, 0.18] },
+      step_jacks: { srcBase: 'images/day6', rect: [0.06, 0.67, 0.34, 0.30] },
+
+      // Day 7 (Centered Top Illustration Above Text: Top Half of Each Row)
+      neck_release_d7: { srcBase: 'images/day7', rect: [0.10, 0.22, 0.80, 0.24] },
+      forward_fold_child: { srcBase: 'images/day7', rect: [0.06, 0.61, 0.88, 0.17] },
+
+      // Pilates Slide Board Guide (Left-Column Illustration Only: x=0.03..0.46)
+      sb_inner_thigh: { srcBase: 'images/slideboard_guide', rect: [0.03, 0.18, 0.43, 0.18] },
+      sb_ski_glide: { srcBase: 'images/slideboard_guide', rect: [0.03, 0.37, 0.43, 0.20] },
+      sb_squat_slide: { srcBase: 'images/slideboard_guide', rect: [0.03, 0.58, 0.43, 0.19] },
+      sb_forearm_ab: { srcBase: 'images/slideboard_guide', rect: [0.03, 0.78, 0.43, 0.16] }
+    };
+
+    function tryLoadPosterImage(srcBase) {
+      const exts = ['.jpg', '.png', '.jpeg'];
+      return new Promise((resolve) => {
+        let idx = 0;
+        function tryNext() {
+          if (idx >= exts.length) {
+            resolve(null);
+            return;
+          }
+          const img = new Image();
+          img.onload = () => resolve(img);
+          img.onerror = () => {
+            idx += 1;
+            tryNext();
+          };
+          img.src = srcBase + exts[idx];
+        }
+        tryNext();
+      });
+    }
+
+    async function autoLoadAndCropAllDayCards() {
+      const uniqueBases = [...new Set(Object.values(POSE_CROP_MAP).map(v => v.srcBase))];
+      const loadedImages = {};
+
+      await Promise.all(uniqueBases.map(async (base) => {
+        const img = await tryLoadPosterImage(base);
+        if (img) loadedImages[base] = img;
+      }));
+
+      let anyCropped = false;
+      Object.entries(POSE_CROP_MAP).forEach(([poseKey, cfg]) => {
+        const img = loadedImages[cfg.srcBase];
+        if (!img || !img.naturalWidth || !img.naturalHeight) return;
+
+        try {
+          const [rx, ry, rw, rh] = cfg.rect;
+          const sx = Math.round(img.naturalWidth * rx);
+          const sy = Math.round(img.naturalHeight * ry);
+          const sw = Math.max(10, Math.round(img.naturalWidth * rw));
+          const sh = Math.max(10, Math.round(img.naturalHeight * rh));
+
+          const canvas = document.createElement('canvas');
+          canvas.width = sw;
+          canvas.height = sh;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, sx, sy, sw, sh, 0, 0, sw, sh);
+          croppedPoseCache[poseKey] = canvas.toDataURL('image/png');
+          anyCropped = true;
+        } catch (e) {}
+      });
+
+      if (anyCropped) {
+        renderExercisesForDay(appState.selectedDay || 1);
+        if (timerState.exercise) {
+          const stage = document.getElementById('trainer-pose-stage');
+          if (stage) stage.innerHTML = renderExercisePoseHTML(timerState.exercise.pose);
+        }
+      }
+    }
 
     function getExercisesForDay(dayNum) {
       const dayObj = WORKOUT_PLAN.find(d => d.day === dayNum);
@@ -1297,192 +1518,6 @@
           : 'ปิดโหมดบอร์ดสไลด์พิลาทิส (แสดงเฉพาะท่าบอดี้เวท)',
         '🎿'
       );
-    }
-
-    // -----------------------------------------------------------
-    // 4. INFOGRAPHIC AUTO-CROP (VERTICAL ROW-BY-ROW EXACT MAPPING)
-    // -----------------------------------------------------------
-    const croppedPoseCache = {};
-
-    const POSE_CROP_MAP = {
-      // Day 1 (3 Vertical Rows)
-      glute_bridge: { srcBase: 'images/day1', rect: [0.02, 0.17, 0.96, 0.25] },
-      donkey_kicks: { srcBase: 'images/day1', rect: [0.02, 0.43, 0.96, 0.25] },
-      curtsy_lunges: { srcBase: 'images/day1', rect: [0.02, 0.69, 0.96, 0.28] },
-
-      // Day 2 (3 Vertical Rows)
-      stomach_vacuums: { srcBase: 'images/day2', rect: [0.02, 0.17, 0.96, 0.25] },
-      incline_walk: { srcBase: 'images/day2', rect: [0.02, 0.43, 0.96, 0.27] },
-      bicycle_crunches: { srcBase: 'images/day2', rect: [0.02, 0.71, 0.96, 0.26] },
-
-      // Day 3 (4 Vertical Rows)
-      neck_stretch: { srcBase: 'images/day3', rect: [0.02, 0.16, 0.96, 0.20] },
-      chin_tucks: { srcBase: 'images/day3', rect: [0.02, 0.37, 0.96, 0.20] },
-      cat_cow: { srcBase: 'images/day3', rect: [0.02, 0.58, 0.96, 0.20] },
-      clamshells: { srcBase: 'images/day3', rect: [0.02, 0.79, 0.96, 0.19] },
-
-      // Day 4 (2 Vertical Rows)
-      brisk_walk: { srcBase: 'images/day4', rect: [0.02, 0.22, 0.96, 0.36] },
-      childs_pose: { srcBase: 'images/day4', rect: [0.02, 0.60, 0.96, 0.36] },
-
-      // Day 5 (3 Vertical Rows)
-      hip_thrusts: { srcBase: 'images/day5', rect: [0.02, 0.21, 0.96, 0.24] },
-      fire_hydrant: { srcBase: 'images/day5', rect: [0.02, 0.46, 0.96, 0.24] },
-      sumo_squat: { srcBase: 'images/day5', rect: [0.02, 0.71, 0.96, 0.26] },
-
-      // Day 6 (3 Vertical Rows)
-      forearm_plank: { srcBase: 'images/day6', rect: [0.02, 0.21, 0.96, 0.24] },
-      bird_dog: { srcBase: 'images/day6', rect: [0.02, 0.46, 0.96, 0.24] },
-      step_jacks: { srcBase: 'images/day6', rect: [0.02, 0.71, 0.96, 0.26] },
-
-      // Day 7 (2 Vertical Rows)
-      neck_release_d7: { srcBase: 'images/day7', rect: [0.02, 0.21, 0.96, 0.38] },
-      forward_fold_child: { srcBase: 'images/day7', rect: [0.02, 0.60, 0.96, 0.37] },
-
-      // Pilates Slide Board Guide (4 Vertical Rows in images/slideboard_guide.jpg)
-      sb_inner_thigh: { srcBase: 'images/slideboard_guide', rect: [0.02, 0.17, 0.96, 0.19] },
-      sb_ski_glide: { srcBase: 'images/slideboard_guide', rect: [0.02, 0.36, 0.96, 0.20] },
-      sb_squat_slide: { srcBase: 'images/slideboard_guide', rect: [0.02, 0.56, 0.96, 0.20] },
-      sb_forearm_ab: { srcBase: 'images/slideboard_guide', rect: [0.02, 0.76, 0.96, 0.19] }
-    };
-
-    function loadImageWithFallbackExt(basePath) {
-      return new Promise((resolve) => {
-        const exts = ['.jpg', '.png', '.jpeg'];
-        let idx = 0;
-        function tryNext() {
-          if (idx >= exts.length) {
-            resolve(null);
-            return;
-          }
-          const img = new Image();
-          img.onload = () => resolve(img);
-          img.onerror = () => {
-            idx++;
-            tryNext();
-          };
-          img.src = basePath + exts[idx];
-        }
-        tryNext();
-      });
-    }
-
-    async function autoLoadAndCropAllDayCards() {
-      const uniqueBases = [...new Set(Object.values(POSE_CROP_MAP).map(item => item.srcBase))];
-      const loadedMap = {};
-
-      await Promise.all(
-        uniqueBases.map(async (base) => {
-          const img = await loadImageWithFallbackExt(base);
-          if (img) loadedMap[base] = img;
-        })
-      );
-
-      Object.entries(POSE_CROP_MAP).forEach(([poseKey, cfg]) => {
-        const img = loadedMap[cfg.srcBase];
-        if (!img) return;
-        try {
-          const [rx, ry, rw, rh] = cfg.rect;
-          const sx = Math.floor(img.naturalWidth * rx);
-          const sy = Math.floor(img.naturalHeight * ry);
-          const sw = Math.max(10, Math.floor(img.naturalWidth * rw));
-          const sh = Math.max(10, Math.floor(img.naturalHeight * rh));
-
-          const canvas = document.createElement('canvas');
-          canvas.width = sw;
-          canvas.height = sh;
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(img, sx, sy, sw, sh, 0, 0, sw, sh);
-          croppedPoseCache[poseKey] = canvas.toDataURL('image/jpeg', 0.9);
-        } catch (e) {}
-      });
-
-      if (Object.keys(croppedPoseCache).length > 0) {
-        renderExercisesForDay(appState.selectedDay || 1);
-        if (timerState && timerState.exercise) {
-          const stage = document.getElementById('trainer-pose-stage');
-          if (stage) stage.innerHTML = renderExercisePoseHTML(timerState.exercise.pose);
-        }
-      }
-    }
-
-    function getMuscleFocusLabel(poseKey) {
-      const map = {
-        glute_bridge: 'ก้น & สะโพก',
-        donkey_kicks: 'ก้นส่วนบน',
-        curtsy_lunges: 'สะโพก & ก้นโค้งเว้า',
-        clamshells: 'สะโพกด้านนอก',
-        stomach_vacuums: 'เอวคอดชั้นลึก',
-        incline_walk: 'คาร์ดิโอเบิร์นไขมัน',
-        bicycle_crunches: 'ร่องเอวเลข 11',
-        step_jacks: 'คาร์ดิโอแรงกระแทกต่ำ',
-        sumo_squat: 'ต้นขาด้านใน & ก้น',
-        neck_stretch: 'ลดขนาดลำคอ & บ่า',
-        chin_tucks: 'ปรับบุคลิกลำคอระหง',
-        cat_cow: 'คลายแนวสันหลัง',
-        brisk_walk: 'เดินเผาผลาญไขมัน',
-        hip_thrusts: 'ปั้นก้นกลมกลึง',
-        fire_hydrant: 'สะโพกด้านข้าง',
-        forearm_plank: 'แกนกลาง & หน้าท้อง',
-        bird_dog: 'แกนกลาง & ทรงตัว',
-        childs_pose: 'ผ่อนคลายบ่า & หลัง',
-        neck_release_d7: 'ผ่อนคลายคอ & บ่า',
-        forward_fold_child: 'ยืดเหยียดฟื้นฟูทั่วตัว',
-        sb_inner_thigh: 'ต้นขาใน & อุ้งเชิงกราน',
-        sb_ski_glide: 'เบิร์นหน้าท้อง & สะโพก',
-        sb_squat_slide: 'ปั้นก้นกลม & สะโพก',
-        sb_forearm_ab: 'หน้าท้องเลข 11 (ไม่เกร็งบ่า)'
-      };
-      return map[poseKey] || 'ปั้นสัดส่วนผู้หญิง';
-    }
-
-    function renderExercisePoseHTML(poseKey) {
-      if (croppedPoseCache[poseKey]) {
-        return `<img src="${croppedPoseCache[poseKey]}" alt="${poseKey}" class="w-full h-full object-contain rounded-xl" />`;
-      }
-
-      const isSlideBoard = poseKey.startsWith('sb_');
-      const boardSVG = isSlideBoard
-        ? `<rect x="45" y="128" width="210" height="8" rx="4" fill="#334155"/>
-           <rect x="65" y="121" width="38" height="7" rx="3" fill="#F43F5E"/>
-           <rect x="197" y="121" width="38" height="7" rx="3" fill="#F43F5E"/>`
-        : `<line x1="35" y1="134" x2="265" y2="134" stroke="#E2E8F0" stroke-width="4" stroke-linecap="round"/>`;
-
-      const poses = {
-        glute_bridge: `<circle cx="70" cy="116" r="11" fill="#F43F5E"/><path d="M82 120 L145 92 L195 124 M145 92 L175 124" stroke="#1E293B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
-        donkey_kicks: `<circle cx="205" cy="76" r="11" fill="#F43F5E"/><path d="M192 86 L130 92 L130 126 M192 86 L192 126 M130 92 L95 62" stroke="#1E293B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
-        curtsy_lunges: `<circle cx="150" cy="40" r="11" fill="#F43F5E"/><path d="M150 54 L150 92 M150 92 L132 114 L138 130 M150 92 L176 112 L162 126" stroke="#1E293B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
-        clamshells: `<circle cx="75" cy="108" r="11" fill="#F43F5E"/><path d="M88 112 L150 112 L195 92 L215 122 M150 112 L195 122 L215 122" stroke="#1E293B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
-        stomach_vacuums: `<circle cx="205" cy="76" r="11" fill="#F43F5E"/><path d="M192 86 Q160 72 130 88 L130 126 M192 86 L192 126" stroke="#1E293B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
-        incline_walk: `<circle cx="150" cy="38" r="11" fill="#F43F5E"/><path d="M150 52 L146 88 M146 88 L122 124 M146 88 L174 120 M105 128 L195 116" stroke="#1E293B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
-        bicycle_crunches: `<circle cx="75" cy="106" r="11" fill="#F43F5E"/><path d="M88 114 L155 122 L185 94 M155 122 L222 112" stroke="#1E293B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
-        step_jacks: `<circle cx="150" cy="40" r="11" fill="#F43F5E"/><path d="M150 54 L150 92 M122 36 L150 64 L178 36 M150 92 L124 128 M150 92 L176 128" stroke="#1E293B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
-        sumo_squat: `<circle cx="150" cy="46" r="11" fill="#F43F5E"/><path d="M150 60 L150 96 M132 76 L150 70 L168 76 M150 96 L112 104 L106 128 M150 96 L188 104 L194 128" stroke="#1E293B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
-        neck_stretch: `<circle cx="138" cy="52" r="11" fill="#F43F5E"/><path d="M148 64 L148 106 M124 88 L148 74 L176 92 M122 124 L174 124" stroke="#1E293B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
-        chin_tucks: `<circle cx="150" cy="52" r="11" fill="#F43F5E"/><path d="M150 66 L150 118 M128 86 L150 78 L172 86" stroke="#1E293B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
-        cat_cow: `<circle cx="205" cy="78" r="11" fill="#F43F5E"/><path d="M192 84 Q158 62 125 88 L125 126 M192 84 L192 126" stroke="#1E293B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
-        brisk_walk: `<circle cx="150" cy="38" r="11" fill="#F43F5E"/><path d="M150 52 L150 90 M150 90 L126 128 M150 90 L176 128 M128 76 L150 64 L172 78" stroke="#1E293B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
-        hip_thrusts: `<circle cx="88" cy="84" r="11" fill="#F43F5E"/><path d="M100 92 L155 92 L188 124 M155 92 L205 124" stroke="#1E293B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
-        fire_hydrant: `<circle cx="205" cy="76" r="11" fill="#F43F5E"/><path d="M192 86 L130 92 L130 126 M192 86 L192 126 M130 92 L102 98 L102 120" stroke="#1E293B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
-        forearm_plank: `<circle cx="215" cy="96" r="11" fill="#F43F5E"/><path d="M75 122 L195 104 L208 124" stroke="#1E293B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
-        bird_dog: `<circle cx="195" cy="76" r="11" fill="#F43F5E"/><path d="M182 86 L125 88 L125 126 M182 86 L236 82 M125 88 L72 84" stroke="#1E293B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
-        childs_pose: `<circle cx="196" cy="114" r="11" fill="#F43F5E"/><path d="M105 124 L132 104 L184 114 L235 124" stroke="#1E293B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
-        neck_release_d7: `<circle cx="142" cy="52" r="11" fill="#F43F5E"/><path d="M150 66 L150 114 M126 88 L150 78 L174 88" stroke="#1E293B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
-        forward_fold_child: `<circle cx="148" cy="108" r="11" fill="#F43F5E"/><path d="M85 124 L125 108 L155 124 L215 124" stroke="#1E293B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
-        sb_inner_thigh: `<circle cx="150" cy="48" r="11" fill="#F43F5E"/><path d="M150 62 L150 92 L88 118 M150 92 L212 118" stroke="#1E293B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
-        sb_ski_glide: `<circle cx="150" cy="36" r="11" fill="#F43F5E"/><path d="M150 50 L150 84 L92 118 M150 84 L208 118" stroke="#1E293B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
-        sb_squat_slide: `<circle cx="140" cy="46" r="11" fill="#F43F5E"/><path d="M140 60 L132 90 L88 118 M132 90 L212 118" stroke="#1E293B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
-        sb_forearm_ab: `<circle cx="215" cy="86" r="11" fill="#F43F5E"/><path d="M84 118 L112 92 L188 92 L212 118" stroke="#1E293B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`
-      };
-
-      const bodySVG = poses[poseKey] || poses.glute_bridge;
-      return `
-        <svg viewBox="0 0 300 155" class="w-full h-full max-h-48" xmlns="http://www.w3.org/2000/svg">
-          <rect x="10" y="8" width="280" height="139" rx="18" fill="#FFF1F2" fill-opacity="0.55"/>
-          ${boardSVG}
-          ${bodySVG}
-        </svg>
-      `;
     }
 
     function updateSlideBoardToggleUI() {
@@ -1625,25 +1660,129 @@
     }
 
     // -----------------------------------------------------------
-    // 6. THAI VOICE COACH (TTS) + WEB AUDIO CLOCK ENGINE
+    // 6. BILINGUAL FEMALE AI COACH (TH / EN) + WEB AUDIO ENGINE
     // -----------------------------------------------------------
     let audioCtx = null;
     let soundEnabled = true;
     let voiceCoachEnabled = true;
+    let voiceCoachLang = 'th';
+    let cachedVoices = [];
     let wakeLockSentinel = null;
 
-    function speakThaiCoach(text) {
+    const COACH_SCRIPTS = {
+      th: {
+        start: (name, setNum, totalSets) =>
+          `เริ่มท่า ${name} เซตที่ ${setNum} จาก ${totalSets} กันเลยค่ะ โฟกัสท่าทางให้สวยนะคะ`,
+        halfway: [
+          'ผ่านครึ่งทางแล้วค่ะ สู้ๆ นะคะ เกร็งกล้ามเนื้อเป้าหมายไว้ค่ะ!',
+          'เยี่ยมมากค่ะ อีกนิดเดียว คุมจังหวะหายใจให้สม่ำเสมอนะคะ!',
+          'ดีมากเลยค่ะ หุ่นสวยเอวคอดกำลังมาแล้ว สู้ต่ออีกนิดนะคะ!'
+        ],
+        countdown5: '5 วินาทีสุดท้ายแล้วค่ะ ฮึบอีกนิดเดียว!',
+        rest: (setNum, restSec) =>
+          `เก่งมากค่ะ ครบเซตที่ ${setNum} แล้ว พักหายใจสบายๆ ${restSec} วินาทีนะคะ`,
+        nextSet: (setNum, totalSets) =>
+          `พร้อมนะคะ ลุยต่อเซตที่ ${setNum} จาก ${totalSets} กันเลยค่ะ!`,
+        complete: [
+          'สุดยอดเลยค่ะ! ฝึกท่านี้ครบทุกเซตแล้ว เก่งมากๆ เลยค่ะ!',
+          'ปรบมือให้เลยค่ะ ครบทุกเซตแล้ว พักจิบน้ำนิดนึงนะคะ!'
+        ],
+        test: 'สวัสดีค่ะ โค้ชหญิงพร้อมดูแลและให้กำลังใจคุณตลอดการฝึกแล้วค่ะ ลุยเลย!',
+        switchLangToast: 'สลับเสียงโค้ชหญิงเป็น ภาษาไทย (TH) แล้วค่ะ'
+      },
+      en: {
+        start: (name, setNum, totalSets) =>
+          `Let's start ${name}, set ${setNum} of ${totalSets}. Keep your posture graceful and focused!`,
+        halfway: [
+          'Halfway there! You are doing amazing, keep that core engaged!',
+          'Great job! Stay strong and breathe smoothly through the movement!',
+          'Looking great! Feel the sculpt, just a few more seconds to go!'
+        ],
+        countdown5: 'Five seconds left! Finish strong!',
+        rest: (setNum, restSec) =>
+          `Awesome work! Set ${setNum} complete. Take a gentle ${restSec} second rest and catch your breath.`,
+        nextSet: (setNum, totalSets) =>
+          `Ready? Let's crush set ${setNum} of ${totalSets}!`,
+        complete: [
+          'Fabulous job! You completed all sets for this exercise. So proud of you!',
+          'Way to go! Exercise complete. Take a sip of water and shine on!'
+        ],
+        test: 'Hello! Your female fitness coach is ready to cheer you on. Let us sculpt together!',
+        switchLangToast: 'Switched Female Coach Voice to English (EN)'
+      }
+    };
+
+    function refreshSystemVoices() {
+      try {
+        if ('speechSynthesis' in window) {
+          cachedVoices = window.speechSynthesis.getVoices() || [];
+        }
+      } catch (e) {}
+    }
+
+    if ('speechSynthesis' in window) {
+      refreshSystemVoices();
+      window.speechSynthesis.onvoiceschanged = refreshSystemVoices;
+    }
+
+    function pickBestFemaleVoice(langCode) {
+      if (!cachedVoices.length) refreshSystemVoices();
+      if (!cachedVoices.length) return null;
+
+      if (langCode === 'th') {
+        const thVoices = cachedVoices.filter(v => v.lang && v.lang.toLowerCase().includes('th'));
+        const preferredTh = thVoices.find(v =>
+          /premwadee|kanya|narisa|female|หญิง|google/i.test(v.name)
+        );
+        return preferredTh || thVoices[0] || null;
+      } else {
+        const enVoices = cachedVoices.filter(v => v.lang && v.lang.toLowerCase().startsWith('en'));
+        const preferredEn = enVoices.find(v =>
+          /samantha|victoria|karen|moira|tessa|aria|jenny|zira|female|google us english|google uk english female/i.test(v.name)
+        );
+        return preferredEn || enVoices[0] || null;
+      }
+    }
+
+    function speakCoach(text) {
       if (!voiceCoachEnabled) return;
       try {
         if ('speechSynthesis' in window) {
           window.speechSynthesis.cancel();
+          if (window.speechSynthesis.paused) {
+            window.speechSynthesis.resume();
+          }
           const utter = new SpeechSynthesisUtterance(text);
-          utter.lang = 'th-TH';
-          utter.rate = 1.05;
-          utter.pitch = 1.08;
+          const langCode = voiceCoachLang === 'en' ? 'en' : 'th';
+          utter.lang = langCode === 'en' ? 'en-US' : 'th-TH';
+
+          const femaleVoice = pickBestFemaleVoice(langCode);
+          if (femaleVoice) {
+            utter.voice = femaleVoice;
+          }
+
+          utter.rate = langCode === 'en' ? 1.0 : 1.04;
+          utter.pitch = 1.12;
+          utter.volume = 1.0;
           window.speechSynthesis.speak(utter);
         }
       } catch (e) {}
+    }
+
+    function speakThaiCoach(text) {
+      speakCoach(text);
+    }
+
+    function toggleVoiceCoachLanguage() {
+      voiceCoachLang = voiceCoachLang === 'th' ? 'en' : 'th';
+      appState.voiceCoachLang = voiceCoachLang;
+      saveState();
+      updateVoiceCoachUI();
+      if (voiceCoachEnabled) {
+        const script = COACH_SCRIPTS[voiceCoachLang];
+        speakCoach(script.test);
+      }
+      showToast(COACH_SCRIPTS[voiceCoachLang].switchLangToast, voiceCoachLang === 'th' ? '🇹🇭' : '🇬🇧');
     }
 
     function toggleVoiceCoach() {
@@ -1652,11 +1791,14 @@
       saveState();
       updateVoiceCoachUI();
       if (voiceCoachEnabled) {
-        speakThaiCoach('เปิดเสียงพากย์โค้ชภาษาไทยแล้วค่ะ');
-        showToast('เปิดเสียงพากย์โค้ชภาษาไทยแล้ว', '🗣️');
+        const msg = voiceCoachLang === 'en'
+          ? 'Female voice coach enabled! Let us work out together.'
+          : 'เปิดเสียงพากย์โค้ชหญิงแล้วค่ะ พร้อมลุยไปด้วยกันนะคะ!';
+        speakCoach(msg);
+        showToast(voiceCoachLang === 'en' ? 'Female Voice Coach Enabled' : 'เปิดเสียงพากย์โค้ชหญิงแล้ว', '🗣️');
       } else {
         if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-        showToast('ปิดเสียงพากย์โค้ชแล้ว', '🤐');
+        showToast(voiceCoachLang === 'en' ? 'Voice Coach Muted' : 'ปิดเสียงพากย์โค้ชแล้ว', '🤐');
       }
     }
 
@@ -1674,9 +1816,98 @@
       const icon = document.getElementById('voice-icon');
       const label = document.getElementById('voice-label');
       const chk = document.getElementById('chk-voice-coach');
+      const flagEl = document.getElementById('voice-lang-flag');
+      const langTextEl = document.getElementById('voice-lang-text');
+      const studioBtn = document.getElementById('btn-studio-lang-switch');
+
       if (icon) icon.textContent = voiceCoachEnabled ? '🗣️' : '🤐';
-      if (label) label.textContent = voiceCoachEnabled ? 'โค้ชพากย์' : 'ปิดพากย์';
+      if (label) label.textContent = voiceCoachEnabled ? 'โค้ชหญิง' : 'ปิดพากย์';
       if (chk) chk.checked = voiceCoachEnabled;
+
+      if (flagEl) flagEl.textContent = voiceCoachLang === 'th' ? '🇹🇭' : '🇬🇧';
+      if (langTextEl) langTextEl.textContent = voiceCoachLang === 'th' ? 'TH' : 'EN';
+      if (studioBtn) {
+        studioBtn.textContent = voiceCoachLang === 'th' ? '🇹🇭 โค้ชไทย (สลับ EN)' : '🇬🇧 EN Coach (สลับ TH)';
+      }
+    }
+
+    function getMuscleFocusLabel(poseKey) {
+      const map = {
+        glute_bridge: 'ก้น & สะโพก',
+        donkey_kicks: 'ก้นส่วนบน',
+        curtsy_lunges: 'สะโพก & ก้นโค้งเว้า',
+        clamshells: 'สะโพกด้านนอก',
+        stomach_vacuums: 'เอวคอดชั้นลึก',
+        incline_walk: 'คาร์ดิโอเบิร์นไขมัน',
+        bicycle_crunches: 'ร่องเอวเลข 11',
+        step_jacks: 'คาร์ดิโอแรงกระแทกต่ำ',
+        sumo_squat: 'ต้นขาด้านใน & ก้น',
+        neck_stretch: 'ลดขนาดลำคอ & บ่า',
+        chin_tucks: 'ปรับบุคลิกลำคอระหง',
+        cat_cow: 'คลายแนวสันหลัง',
+        brisk_walk: 'เดินเผาผลาญไขมัน',
+        hip_thrusts: 'ปั้นก้นกลมกลึง',
+        fire_hydrant: 'สะโพกด้านข้าง',
+        forearm_plank: 'แกนกลาง & หน้าท้อง',
+        bird_dog: 'แกนกลาง & ทรงตัว',
+        childs_pose: 'ผ่อนคลายบ่า & หลัง',
+        neck_release_d7: 'ผ่อนคลายคอ & บ่า',
+        forward_fold_child: 'ยืดเหยียดฟื้นฟูทั่วตัว',
+        sb_inner_thigh: 'ต้นขาใน & อุ้งเชิงกราน',
+        sb_ski_glide: 'เบิร์นหน้าท้อง & สะโพก',
+        sb_squat_slide: 'ปั้นก้นกลม & สะโพก',
+        sb_forearm_ab: 'หน้าท้องเลข 11 (ไม่เกร็งบ่า)'
+      };
+      return map[poseKey] || 'ปั้นสัดส่วนผู้หญิง';
+    }
+
+    function renderExercisePoseHTML(poseKey) {
+      if (croppedPoseCache[poseKey]) {
+        return `<img src="${croppedPoseCache[poseKey]}" alt="${poseKey}" class="w-full h-full object-contain rounded-xl" />`;
+      }
+
+      const isSlideBoard = poseKey.startsWith('sb_');
+      const boardSVG = isSlideBoard
+        ? `<rect x="45" y="128" width="210" height="8" rx="4" fill="#334155"/>
+           <rect x="65" y="121" width="38" height="7" rx="3" fill="#F43F5E"/>
+           <rect x="197" y="121" width="38" height="7" rx="3" fill="#F43F5E"/>`
+        : `<line x1="35" y1="134" x2="265" y2="134" stroke="#E2E8F0" stroke-width="4" stroke-linecap="round"/>`;
+
+      const poses = {
+        glute_bridge: `<circle cx="70" cy="116" r="11" fill="#F43F5E"/><path d="M82 120 L145 92 L195 124 M145 92 L175 124" stroke="#1E293B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
+        donkey_kicks: `<circle cx="205" cy="76" r="11" fill="#F43F5E"/><path d="M192 86 L130 92 L130 126 M192 86 L192 126 M130 92 L95 62" stroke="#1E293B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
+        curtsy_lunges: `<circle cx="150" cy="40" r="11" fill="#F43F5E"/><path d="M150 54 L150 92 M150 92 L132 114 L138 130 M150 92 L176 112 L162 126" stroke="#1E293B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
+        clamshells: `<circle cx="75" cy="108" r="11" fill="#F43F5E"/><path d="M88 112 L150 112 L195 92 L215 122 M150 112 L195 122 L215 122" stroke="#1E293B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
+        stomach_vacuums: `<circle cx="205" cy="76" r="11" fill="#F43F5E"/><path d="M192 86 Q160 72 130 88 L130 126 M192 86 L192 126" stroke="#1E293B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
+        incline_walk: `<circle cx="150" cy="38" r="11" fill="#F43F5E"/><path d="M150 52 L146 88 M146 88 L122 124 M146 88 L174 120 M105 128 L195 116" stroke="#1E293B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
+        bicycle_crunches: `<circle cx="75" cy="106" r="11" fill="#F43F5E"/><path d="M88 114 L155 122 L185 94 M155 122 L222 112" stroke="#1E293B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
+        step_jacks: `<circle cx="150" cy="40" r="11" fill="#F43F5E"/><path d="M150 54 L150 92 M122 36 L150 64 L178 36 M150 92 L124 128 M150 92 L176 128" stroke="#1E293B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
+        sumo_squat: `<circle cx="150" cy="46" r="11" fill="#F43F5E"/><path d="M150 60 L150 96 M132 76 L150 70 L168 76 M150 96 L112 104 L106 128 M150 96 L188 104 L194 128" stroke="#1E293B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
+        neck_stretch: `<circle cx="138" cy="52" r="11" fill="#F43F5E"/><path d="M148 64 L148 106 M124 88 L148 74 L176 92 M122 124 L174 124" stroke="#1E293B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
+        chin_tucks: `<circle cx="150" cy="52" r="11" fill="#F43F5E"/><path d="M150 66 L150 118 M128 86 L150 78 L172 86" stroke="#1E293B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
+        cat_cow: `<circle cx="205" cy="78" r="11" fill="#F43F5E"/><path d="M192 84 Q158 62 125 88 L125 126 M192 84 L192 126" stroke="#1E293B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
+        brisk_walk: `<circle cx="150" cy="38" r="11" fill="#F43F5E"/><path d="M150 52 L150 90 M150 90 L126 128 M150 90 L176 128 M128 76 L150 64 L172 78" stroke="#1E293B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
+        hip_thrusts: `<circle cx="88" cy="84" r="11" fill="#F43F5E"/><path d="M100 92 L155 92 L188 124 M155 92 L205 124" stroke="#1E293B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
+        fire_hydrant: `<circle cx="205" cy="76" r="11" fill="#F43F5E"/><path d="M192 86 L130 92 L130 126 M192 86 L192 126 M130 92 L102 98 L102 120" stroke="#1E293B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
+        forearm_plank: `<circle cx="215" cy="96" r="11" fill="#F43F5E"/><path d="M75 122 L195 104 L208 124" stroke="#1E293B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
+        bird_dog: `<circle cx="195" cy="76" r="11" fill="#F43F5E"/><path d="M182 86 L125 88 L125 126 M182 86 L236 82 M125 88 L72 84" stroke="#1E293B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
+        childs_pose: `<circle cx="196" cy="114" r="11" fill="#F43F5E"/><path d="M105 124 L132 104 L184 114 L235 124" stroke="#1E293B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
+        neck_release_d7: `<circle cx="142" cy="52" r="11" fill="#F43F5E"/><path d="M150 66 L150 114 M126 88 L150 78 L174 88" stroke="#1E293B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
+        forward_fold_child: `<circle cx="148" cy="108" r="11" fill="#F43F5E"/><path d="M85 124 L125 108 L155 124 L215 124" stroke="#1E293B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
+        sb_inner_thigh: `<circle cx="150" cy="48" r="11" fill="#F43F5E"/><path d="M150 62 L150 92 L88 118 M150 92 L212 118" stroke="#1E293B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
+        sb_ski_glide: `<circle cx="150" cy="36" r="11" fill="#F43F5E"/><path d="M150 50 L150 84 L92 118 M150 84 L208 118" stroke="#1E293B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
+        sb_squat_slide: `<circle cx="140" cy="46" r="11" fill="#F43F5E"/><path d="M140 60 L132 90 L88 118 M132 90 L212 118" stroke="#1E293B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`,
+        sb_forearm_ab: `<circle cx="215" cy="86" r="11" fill="#F43F5E"/><path d="M84 118 L112 92 L188 92 L212 118" stroke="#1E293B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>`
+      };
+
+      const bodySVG = poses[poseKey] || poses.glute_bridge;
+      return `
+        <svg viewBox="0 0 300 155" class="w-full h-full max-h-48" xmlns="http://www.w3.org/2000/svg">
+          <rect x="10" y="8" width="280" height="139" rx="18" fill="#FFF1F2" fill-opacity="0.55"/>
+          ${boardSVG}
+          ${bodySVG}
+        </svg>
+      `;
     }
 
     function unlockAudioContext() {
@@ -1803,12 +2034,17 @@
       playClockTickSound(false);
       setTimeout(() => playClockTickSound(true), 250);
       setTimeout(() => playCompletionChime(), 500);
-      speakThaiCoach('พร้อมเริ่มฝึกแล้วค่ะ ลุยเลย');
-      showToast('ทดสอบเสียงนาฬิกา กระดิ่ง และเสียงโค้ชภาษาไทยสำเร็จ!', '🔔');
+      speakCoach(COACH_SCRIPTS[voiceCoachLang].test);
+      showToast(
+        voiceCoachLang === 'en'
+          ? 'Tested timer audio & Female English Coach!'
+          : 'ทดสอบเสียงนาฬิกาและเสียงโค้ชหญิงเรียบร้อยแล้ว!',
+        '🔔'
+      );
     }
 
     // -----------------------------------------------------------
-    // 7. REAL-TIME WORKOUT TIMER ENGINE
+    // 7. REAL-TIME WORKOUT TIMER ENGINE (SYNCED HUD & DEMO MODE)
     // -----------------------------------------------------------
     let timerState = {
       dayNum: 1,
@@ -1817,6 +2053,7 @@
       totalSets: 3,
       remainingSeconds: 45,
       totalSecondsForPhase: 45,
+      halfwaySpoken: false,
       isResting: false,
       isRunning: false,
       intervalId: null
@@ -1827,6 +2064,22 @@
       const mins = Math.floor(s / 60);
       const rem = s % 60;
       return `${String(mins).padStart(2, '0')}:${String(rem).padStart(2, '0')}`;
+    }
+
+    function onToggleFastDemo() {
+      if (!timerState.exercise) return;
+      const isFastDemo = document.getElementById('chk-fast-demo').checked;
+      const newDuration = isFastDemo
+        ? (timerState.isResting ? 3 : 5)
+        : (timerState.isResting ? (parseInt(document.getElementById('sel-rest-seconds')?.value, 10) || 30) : timerState.exercise.secondsPerSet);
+
+      if (!timerState.isRunning) {
+        timerState.remainingSeconds = newDuration;
+        timerState.totalSecondsForPhase = newDuration;
+        document.getElementById('timer-target-display').textContent = isFastDemo ? '5 วิ (เทส)' : formatMMSS(timerState.exercise.secondsPerSet);
+        updateTimerUI();
+      }
+      showToast(isFastDemo ? 'เปิดโหมดทดสอบ 5 วินาทีต่อเซตแล้ว' : 'กลับสู่เวลาฝึกจริงตามตารางแล้ว', '⚡');
     }
 
     function selectExerciseForTimer(dayNum, exerciseId, autoStart = false) {
@@ -1845,6 +2098,7 @@
         totalSets: ex.sets,
         remainingSeconds: duration,
         totalSecondsForPhase: duration,
+        halfwaySpoken: false,
         isResting: false,
         isRunning: false,
         intervalId: null
@@ -1855,9 +2109,16 @@
         stage.innerHTML = renderExercisePoseHTML(ex.pose);
       }
 
+      const durationLabel = ex.secondsPerSet >= 60
+        ? `${Math.round(ex.secondsPerSet / 60)} นาที/รอบ`
+        : `${ex.secondsPerSet} วินาที/เซต`;
+
       document.getElementById('timer-rhythm-cue').textContent = ex.rhythmCue || 'ท่าฝึกตามภาพสาธิต';
       document.getElementById('timer-muscle-badge').textContent = getMuscleFocusLabel(ex.pose);
       document.getElementById('timer-ex-title').textContent = ex.name;
+      document.getElementById('timer-hud-sets').textContent = `🔁 ${ex.sets} เซต`;
+      document.getElementById('timer-hud-reps').textContent = `🎯 ${ex.targetReps || ex.repsText}`;
+      document.getElementById('timer-hud-duration').textContent = `⏱️ ${durationLabel}`;
       document.getElementById('timer-ex-subtitle').textContent = ex.instructions;
       document.getElementById('timer-target-display').textContent = isFastDemo ? '5 วิ (เทส)' : formatMMSS(ex.secondsPerSet);
       updateTimerUI();
@@ -1895,9 +2156,12 @@
       requestScreenWakeLock();
       playStartSound();
 
+      const script = COACH_SCRIPTS[voiceCoachLang];
       if (!timerState.isResting) {
-        const cleanName = timerState.exercise.name.split('(')[0].trim();
-        speakThaiCoach(`เริ่มท่า ${cleanName} เซตที่ ${timerState.currentSet}`);
+        const spokenName = voiceCoachLang === 'en'
+          ? (timerState.exercise.enName || timerState.exercise.name)
+          : timerState.exercise.name.split('(')[0].trim();
+        speakCoach(script.start(spokenName, timerState.currentSet, timerState.totalSets));
       }
 
       updateTimerUI();
@@ -1906,10 +2170,17 @@
         if (timerState.remainingSeconds > 1) {
           timerState.remainingSeconds -= 1;
           const tickEverySec = document.getElementById('chk-tick-every-sec').checked;
-          if (timerState.remainingSeconds <= 5) {
+          const halfPoint = Math.floor(timerState.totalSecondsForPhase / 2);
+
+          if (!timerState.isResting && !timerState.halfwaySpoken && timerState.totalSecondsForPhase >= 16 && timerState.remainingSeconds === halfPoint) {
+            timerState.halfwaySpoken = true;
+            const cheers = COACH_SCRIPTS[voiceCoachLang].halfway;
+            const pick = cheers[Math.floor(Math.random() * cheers.length)];
+            speakCoach(pick);
+          } else if (timerState.remainingSeconds <= 5) {
             playClockTickSound(true);
             if (timerState.remainingSeconds === 5) {
-              speakThaiCoach('5 วินาทีสุดท้ายค่ะ');
+              speakCoach(COACH_SCRIPTS[voiceCoachLang].countdown5);
             }
           } else if (tickEverySec) {
             playClockTickSound(false);
@@ -1940,6 +2211,7 @@
       const duration = isFastDemo ? 5 : timerState.exercise.secondsPerSet;
       timerState.currentSet = 1;
       timerState.isResting = false;
+      timerState.halfwaySpoken = false;
       timerState.remainingSeconds = duration;
       timerState.totalSecondsForPhase = duration;
       updateTimerUI();
@@ -1957,14 +2229,16 @@
       playCompletionChime();
       const isFastDemo = document.getElementById('chk-fast-demo').checked;
       const preferredRest = parseInt(document.getElementById('sel-rest-seconds')?.value, 10) || appState.restSeconds || 30;
+      const script = COACH_SCRIPTS[voiceCoachLang];
 
       if (!timerState.isResting) {
         if (timerState.currentSet < timerState.totalSets) {
           timerState.isResting = true;
+          timerState.halfwaySpoken = false;
           const restSec = isFastDemo ? 3 : preferredRest;
           timerState.remainingSeconds = restSec;
           timerState.totalSecondsForPhase = restSec;
-          speakThaiCoach(`ครบเซตที่ ${timerState.currentSet} แล้ว พักหายใจ ${restSec} วินาทีค่ะ`);
+          speakCoach(script.rest(timerState.currentSet, restSec));
           showToast(`ครบเซตที่ ${timerState.currentSet} แล้ว! พักหายใจ ${restSec} วินาที`, '🔔');
           updateTimerUI();
           startOrResumeTimer();
@@ -1976,7 +2250,9 @@
           renderExercisesForDay(appState.selectedDay);
           updateDayCompletionBadge();
           updateAllTopProgressBars();
-          speakThaiCoach('เก่งมากค่ะ ฝึกท่านี้ครบทุกเซตแล้ว');
+
+          const doneCheers = script.complete;
+          speakCoach(doneCheers[Math.floor(Math.random() * doneCheers.length)]);
           showToast(`ยอดเยี่ยม! ฝึกท่า "${timerState.exercise.name}" ครบทุกเซตแล้ว 🎉`, '🏆');
           document.getElementById('timer-status-badge').textContent = 'สำเร็จครบทุกเซต! 🎉';
           document.getElementById('timer-phase-label').textContent = 'เสร็จสิ้น';
@@ -1985,10 +2261,12 @@
 
           timerState.currentSet = 1;
           timerState.isResting = false;
+          timerState.halfwaySpoken = false;
           timerState.remainingSeconds = isFastDemo ? 5 : timerState.exercise.secondsPerSet;
         }
       } else {
         timerState.isResting = false;
+        timerState.halfwaySpoken = false;
         timerState.currentSet += 1;
         const workSec = isFastDemo ? 5 : timerState.exercise.secondsPerSet;
         timerState.remainingSeconds = workSec;
@@ -2211,7 +2489,11 @@
       renderExercisesForDay(appState.selectedDay);
       updateAllTopProgressBars();
       playCompletionChime();
-      speakThaiCoach(`ยินดีด้วยค่ะ บันทึกการฝึก ${dayObj.shortName} เรียบร้อยแล้ว`);
+      speakCoach(
+        voiceCoachLang === 'en'
+          ? `Congratulations! You completed the entire ${dayObj.shortName} workout!`
+          : `ยินดีด้วยค่ะ บันทึกการฝึก ${dayObj.shortName} เรียบร้อยแล้ว`
+      );
       showToast(`บันทึกความสำเร็จ ${dayObj.shortName} ลงในตาราง 3 เดือนแล้ว! 🎉`, '✅');
     }
 
@@ -2351,6 +2633,7 @@
       const ctx = canvas.getContext('2d');
       const dpr = window.devicePixelRatio || 1;
       const rect = canvas.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return;
       canvas.width = rect.width * dpr;
       canvas.height = rect.height * dpr;
       ctx.scale(dpr, dpr);
@@ -2464,7 +2747,7 @@
     }
 
     // -----------------------------------------------------------
-    // 10. DAILY NUTRITION, MEAL RANDOMIZER & LOCK ENGINE (v13.2)
+    // 10. DAILY NUTRITION, MEAL RANDOMIZER & LOCK ENGINE (v13.3)
     // -----------------------------------------------------------
     let countdownIntervalId = null;
 
@@ -2554,7 +2837,11 @@
       saveState();
       renderNutrition();
       playCompletionChime();
-      speakThaiCoach('ยืนยันแผนอาหารวันนี้เรียบร้อยแล้วค่ะ ทานให้ครบตามเป้าหมายนะคะ');
+      speakCoach(
+        voiceCoachLang === 'en'
+          ? 'Your daily meal plan is locked in! Enjoy your healthy meals today.'
+          : 'ยืนยันแผนอาหารวันนี้เรียบร้อยแล้วค่ะ ทานให้ครบตามเป้าหมายนะคะ'
+      );
       showToast('ยืนยัน & ล็อกเมนูอาหารวันนี้เรียบร้อยแล้ว! (สุ่มใหม่ได้พรุ่งนี้)', '🔒');
     }
 
@@ -2662,134 +2949,11 @@
     }
 
     // -----------------------------------------------------------
-    // 10.5 UNIFIED DAILY PROGRESS BARS ACROSS ALL TABS (v13.2)
+    // 10.5 UNIFIED DAILY PROGRESS BARS ACROSS ALL TABS (v13.3)
     // -----------------------------------------------------------
     function updateAllTopProgressBars() {
       const today = getTodayKey();
-
-      // 1. Workout Tab Top Progress Bar
-      const dayExercises = getExercisesForDay(appState.selectedDay || 1);
-      const totalEx = dayExercises.length;
-      const doneEx = dayExercises.filter(ex => appState.completedExercises[`${today}_${ex.id}`]).length;
-      const workoutPct = totalEx > 0 ? Math.round((doneEx / totalEx) * 100) : 0;
-
-      const wText = document.getElementById('workout-top-progress-text');
-      const wBar = document.getElementById('workout-top-progress-bar');
-      const wCue = document.getElementById('workout-top-progress-cue');
-      if (wText) wText.textContent = `${workoutPct}% (${doneEx}/${totalEx} ท่า)`;
-      if (wBar) {
-        wBar.style.width = `${workoutPct}%`;
-        wBar.className = workoutPct === 100
-          ? 'h-full rounded-full bg-gradient-to-r from-teal-500 to-emerald-500 transition-all duration-500'
-          : 'h-full rounded-full bg-gradient-to-r from-rose-500 to-pink-500 transition-all duration-500';
-      }
-      if (wCue) {
-        wCue.textContent = workoutPct === 100
-          ? '🎉 เยี่ยมมาก! คุณฝึกครบทุกท่าของวันนี้แล้ว อย่าลืมกดบันทึกครบทั้งวันด้านล่างนะคะ'
-          : doneEx > 0
-            ? `กำลังไปได้สวย! เหลืออีก ${totalEx - doneEx} ท่าจะครบเป้าหมายวันนี้`
-            : 'เริ่มต้นฝึกท่าแรกเพื่อเก็บแต้มความสำเร็จของวันนี้!';
-      }
-
-      // 2. Dashboard Tab Top Progress Bar (84-Day Challenge)
-      const totalDays = 84;
-      const completedDays = Object.values(appState.challengeDays).filter(Boolean).length;
-      const dashPct = Math.round((completedDays / totalDays) * 100);
-
-      const dText = document.getElementById('dashboard-top-progress-text');
-      const dBar = document.getElementById('dashboard-top-progress-bar');
-      const dCue = document.getElementById('dashboard-top-progress-cue');
-      if (dText) dText.textContent = `${dashPct}% (${completedDays}/${totalDays} วัน)`;
-      if (dBar) dBar.style.width = `${dashPct}%`;
-      if (dCue) {
-        dCue.textContent = completedDays === 0
-          ? 'เริ่มต้นเช็คอินวันแรกของคุณ! ความสม่ำเสมอคือกุญแจสำคัญ'
-          : `สะสมวินัยได้ ${completedDays} วันแล้ว เดินหน้าสู่เป้าหมายหุ่นลีนเอวคอด!`;
-      }
-
-      // 3. Nutrition Tab Top Progress Bar (50% Meals + 50% Water)
-      const todayLog = ensureTodayMealRecord();
-      const mealsChecked = MEAL_SLOT_KEYS.filter(k => !!todayLog[k]).length;
-      const mealScore = (mealsChecked / MEAL_SLOT_KEYS.length) * 50;
-
-      const calc = calculatePersonalizedTargets();
-      const targetGlasses = Math.max(1, calc.waterGlasses);
-      const waterRatio = Math.min(1, (todayLog.water || 0) / targetGlasses);
-      const waterScore = waterRatio * 50;
-
-      const nutritionPct = Math.round(mealScore + waterScore);
-      const nText = document.getElementById('nutrition-top-progress-text');
-      const nBar = document.getElementById('nutrition-top-progress-bar');
-      const nCue = document.getElementById('nutrition-top-progress-cue');
-      if (nText) nText.textContent = `${nutritionPct}% (ทาน ${mealsChecked}/4 มื้อ • น้ำ ${todayLog.water || 0}/${targetGlasses} แก้ว)`;
-      if (nBar) {
-        nBar.style.width = `${nutritionPct}%`;
-        nBar.className = nutritionPct === 100
-          ? 'h-full rounded-full bg-gradient-to-r from-emerald-500 to-teal-500 transition-all duration-500'
-          : 'h-full rounded-full bg-gradient-to-r from-teal-500 to-cyan-500 transition-all duration-500';
-      }
-      if (nCue) {
-        nCue.textContent = nutritionPct === 100
-          ? '🌟 สมบูรณ์แบบ! คุณดูแลโภชนาการและดื่มน้ำครบเป้าหมาย 100% ของวันนี้แล้ว'
-          : 'ทานครบ 4 มื้อ + ดื่มน้ำครบเป้าหมาย เพื่อลดบวมน้ำและเร่งการเผาผลาญไขมัน';
-      }
-    }
-
-    // -----------------------------------------------------------
-    // 11. TOAST NOTIFICATION & INITIALIZATION
-    // -----------------------------------------------------------
-    let toastTimeout = null;
-    function showToast(msg, icon = '✨') {
-      const box = document.getElementById('toast-box');
-      document.getElementById('toast-msg').textContent = msg;
-      document.getElementById('toast-icon').textContent = icon;
-      box.classList.remove('translate-y-20', 'opacity-0');
-      if (toastTimeout) clearTimeout(toastTimeout);
-      toastTimeout = setTimeout(() => {
-        box.classList.add('translate-y-20', 'opacity-0');
-      }, 3200);
-    }
-
-    window.addEventListener('resize', () => {
-      if (!document.getElementById('tab-dashboard').classList.contains('hidden')) {
-        const sorted = [...appState.measurements].sort((a, b) => a.week - b.week);
-        drawProgressChart(sorted);
-      }
-    });
-
-    window.onload = function() {
-      generateAppIconsAndManifest();
-      autoLoadAndCropAllDayCards();
-      loadState();
-
-      voiceCoachEnabled = appState.voiceCoachEnabled !== undefined ? appState.voiceCoachEnabled : true;
-      updateVoiceCoachUI();
-      updateSlideBoardToggleUI();
-
-      const selRest = document.getElementById('sel-rest-seconds');
-      if (selRest && appState.restSeconds) {
-        selRest.value = String(appState.restSeconds);
-      }
-
-      applyPersonalizationToUI();
-      selectPhase(appState.selectedPhase || 1);
-      renderDayTabs();
-      renderExercisesForDay(appState.selectedDay || 1);
-      const initialDayNum = appState.selectedDay || 1;
-      const initialExercises = getExercisesForDay(initialDayNum);
-      if (initialExercises.length > 0) {
-        selectExerciseForTimer(initialDayNum, initialExercises[0].id, false);
-      }
-      renderDashboard();
-      renderNutrition();
-      updateAllTopProgressBars();
-
-      if (countdownIntervalId) clearInterval(countdownIntervalId);
-      countdownIntervalId = setInterval(() => {
-        const cdEl = document.getElementById('meal-midnight-countdown');
-        if (cdEl) cdEl.textContent = getTimeUntilMidnightText();
-      }, 30000);
-
+// ... existing code ... -->
       if (!appState.hasOnboarded) {
         openOnboardingModal(true);
       }

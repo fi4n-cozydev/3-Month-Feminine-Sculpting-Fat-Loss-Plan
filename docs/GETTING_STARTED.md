@@ -1,4 +1,4 @@
-# Getting Started & Deployment Guide (v13.2) 🌸
+# Getting Started & Deployment Guide (v13.3.0) 🌸
 
 ## 1. Local Preview
 
@@ -9,12 +9,17 @@
 ## 2. Folder `images/` Setup (8 Vertical Infographic Files)
 
 Place these **8 vertical poster files** inside the `images/` folder (supports `.jpg`, `.png`, or `.jpeg`):
-* `images/day1.jpg` through `images/day7.jpg` — 7-day vertical workout infographic posters.
-* `images/slideboard_guide.jpg` — 4-pose vertical **บอร์ดสไลด์พิลาทิส (Auto-Rebound Pilates Slide Board)** poster (automatically sliced row-by-row for Days 1, 2, 5, and 6).
+* `images/day1.jpg` through `images/day7.jpg` — 7-day vertical workout infographic posters (the app automatically crops out the text and displays only the character pose illustrations).
+* `images/slideboard_guide.jpg` — 4-pose vertical **บอร์ดสไลด์พิลาทิส (Auto-Rebound Pilates Slide Board)** poster (automatically cropped to character illustrations for Days 1, 2, 5, and 6).
 
 *(Note: Even if `images/` is empty, the app automatically renders inline SVG vector illustrations for all 24 exercises.)*
 
-## 3. Deploying to GitHub Pages
+## 3. Bilingual Female Voice Coach (`🇹🇭 TH` / `🇬🇧 EN`)
+
+* Tap **`🇹🇭 TH`** / **`🇬🇧 EN`** in the top header or inside the Training Studio box to switch between **Thai Female Coach** and **English Female Coach** at any time.
+* Tap **`🔔 เทสเสียง`** to warm up your browser's speech engine and hear a live encouragement greeting.
+
+## 4. Deploying to GitHub Pages
 
 1. Commit and push `index.html`, `README.md`, `CHANGELOG.md`, `docs/`, and `images/` to your GitHub repository.
 2. Open your repository on GitHub and go to **Settings → Pages**.
