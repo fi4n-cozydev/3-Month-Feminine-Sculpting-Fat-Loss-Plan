@@ -1,22 +1,22 @@
-# 3-Month Feminine Sculpting & Fat Loss Plan (v13.5.0) 🌸
+# 3-Month Feminine Sculpting & Fat Loss Plan (v13.6.0) 🌸
 
 A lightweight, smartphone-first single-file (`index.html`) interactive web application designed for a **3-Month (12-Week / 84-Day)** feminine body sculpting, belly fat loss, waist trimming, and trapezius/neck slimming journey.
 
-## ✨ What's New in v13.5.0
+## ✨ What's New in v13.6.0
 
-1. **Exact Week-Locked Dashboard Check-In (`Fixes Week 1 + Week 2 Double Recording`):**
-   * Added an explicit **Active Week Selector (`📆 สัปดาห์ที่ 1–12`)** directly inside the 7-Day Workout header (`appState.currentWeek`) and idempotent daily check-in tracking (`dailyCheckinLog`), ensuring completing a workout records strictly into `w{currentWeek}_d{day}` without ever jumping or double-marking the next week.
-2. **Updated `day5.jpg` Auto-Crop for Single-Leg Glute Bridge (`สะพานสะโพกขาเดียว`):**
-   * Added precision illustration bounding coordinates (`single_leg_bridge: [0.02, 0.21, 0.45, 0.24]`) so the bodyweight mat exercise crops cleanly without clipping the raised foot or bleeding into text.
-3. **Warmer, Playful & Natural Bilingual Female AI Coach (`🇹🇭 TH` / `🇬🇧 EN`):**
-   * Refined prosody (`rate: 0.95`, `pitch: 1.15`) with gentle breathing pauses, randomized encouraging cheer phrases, a 2-second pre-cue before switching sides on all 8 unilateral exercises, and a **`🔄 สลับซ้าย-ขวา`** HUD pill.
-4. **Smart Dual-Mode Timer (`Pacing Check-In` vs. `Full Real-Time Duration 15–50 Mins`):**
-   * Toggle between quick pacing rounds and full countdown timers (`15 / 18 / 40 / 50 mins`) on long cardio and mobility days.
+1. **3-Layer Data Protection & Vault Backup (`localStorage` + `IndexedDB` + JSON/Code Export):**
+   * Automatically mirrors every check-in, body measurement, and nutrition log into **`IndexedDB`** alongside **`localStorage`**, requests **`navigator.storage.persist()`** protection, and auto-recovers data if `localStorage` is ever cleared.
+   * Added a **Backup & Restore Vault** inside the Dashboard allowing one-tap **`.json` file download/import** and **copyable backup codes (`FS13_...`)** for effortless device transfers.
+   * Added a **Smart Storage Guard** banner that warns users when opening inside temporary chat browsers (LINE / Facebook) or non-standalone iOS Safari.
+2. **Exact Week-Locked Dashboard Check-In (`📆 สัปดาห์ที่ 1–12`):**
+   * Explicit active week selector (`appState.currentWeek`) and idempotent daily logging (`dailyCheckinLog`) prevent cross-week double check-ins.
+3. **Updated `day5.jpg` Single-Leg Glute Bridge & Warm Bilingual Female Coach (`TH` / `EN`):**
+   * Precision illustration-only auto-cropping across all 24 poses and natural, encouraging female voice prompts with 2-second side-switch pre-warnings.
 
 ## 📁 GitHub Repository Structure
 
 ```
-├── index.html                           # Complete standalone Web App + PWA (v13.5.0)
+├── index.html                           # Complete standalone Web App + PWA (v13.6.0)
 ├── README.md                            # Repository overview & quick-start guide
 ├── CHANGELOG.md                         # Full version history & release notes
 ├── docs/
