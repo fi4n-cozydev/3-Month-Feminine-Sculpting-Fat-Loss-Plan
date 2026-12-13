@@ -1,4 +1,4 @@
-# Getting Started & Deployment Guide (v13.4.0) 🌸
+# Getting Started & Deployment Guide (v13.5.0) 🌸
 
 ## 1. Local Preview
 
@@ -9,14 +9,13 @@
 ## 2. Folder `images/` Setup (8 Vertical Infographic Files)
 
 Place these **8 vertical poster files** inside the `images/` folder (supports `.jpg`, `.png`, or `.jpeg`):
-* `images/day1.jpg` through `images/day7.jpg` — 7-day vertical workout infographic posters (the app automatically crops out the text and displays only the character pose illustrations via Canvas or CSS Background fallback).
-* `images/slideboard_guide.jpg` — 4-pose vertical **บอร์ดสไลด์พิลาทิส (Auto-Rebound Pilates Slide Board)** poster (automatically cropped to character illustrations for Days 1, 2, 5, and 6).
+* `images/day1.jpg` through `images/day7.jpg` — 7-day vertical workout infographic posters (including the updated `day5.jpg` featuring **Single-Leg Glute Bridge**). The app automatically crops out all text and displays only the character pose illustrations.
+* `images/slideboard_guide.jpg` — 4-pose vertical **บอร์ดสไลด์พิลาทิส (Auto-Rebound Pilates Slide Board)** poster for Days 1, 2, 5, and 6.
 
-## 3. Smart Dual-Mode Timer & Bilingual Female Coach (`🇹🇭 TH` / `🇬🇧 EN`)
+## 3. Active Week Selector & Dashboard Sync (`📆 สัปดาห์ที่ 1–12`)
 
-* **Dual-Mode Timer:** When training on **Day 2 (Incline Walk)**, **Day 4 (Outdoor Walk / Mobility)**, or **Day 6 (Low-Impact Cardio)**, use the mode pills inside the Training Studio to switch between **3-Round Pacing Check-In** and **Full Real-Time Countdown (`15–50 mins`)**.
-* **Alternating-Side Alerts:** On unilateral exercises (such as Donkey Kicks, Curtsy Lunges, Clamshells, Fire Hydrants, and Bird-Dog), the Female Coach automatically announces when to switch sides at the halfway mark.
-* **Language Toggle:** Tap **`🇹🇭 TH`** / **`🇬🇧 EN`** in the header or Training Studio to switch between Thai and English Female Coach voices anytime.
+* Use the **`📆 สัปดาห์ที่ 1 / 12`** dropdown at the top of the 7-Day Workout section to select which week of the 3-month challenge you are currently training.
+* Completing all exercises for the day or tapping **`✅ บันทึกว่าฝึกครบทั้งวันแล้ว`** records your progress strictly into that active week (`w{week}_d{day}`) on the 84-day Dashboard grid.
 
 ## 4. Deploying to GitHub Pages
 
