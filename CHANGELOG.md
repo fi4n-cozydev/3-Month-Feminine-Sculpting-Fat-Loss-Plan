@@ -2,23 +2,20 @@
 
 All notable changes to the **3-Month Feminine Sculpting & Fat Loss Plan** web application are documented in this file.
 
-## [13.7.4] - 2026-12-13
-### Fixed
-- **Proven Dual-Engine `<canvas>` + CSS `background-image` Auto-Cropper:**
-  - Removed `img.crossOrigin = 'anonymous'` from poster image loading so local servers, GitHub Pages, and preview servers without wildcard CORS headers never reject `images/day1.jpg`–`day7.jpg` or `images/slideboard_guide.jpg`.
-  - Restored proven CSS `background-image` precision cropping (`cssFallbackPoseMap`) alongside `<canvas>` cropping for rock-solid rendering on `file://`, iOS Safari, Android Chrome, and desktop browsers.
-  - Cleaned stray markdown fence text from `index.html`.
-
-## [13.7.3] - 2026-12-13
-### Fixed
-- **Universal Aspect-Ratio Auto-Cropper (`file://` & Mobile Safe):**
-  - Replaced `<svg><image>` fallback cropping with HTML viewport cropping alongside `<canvas>` and removed blocking `confirm()` dialogs.
-
-## [13.7.2] - 2026-12-13
-### Fixed
-- **Pixel-Calibrated Illustration-Only Auto-Crop (All 24 Poses):**
-  - Fine-tuned bounding boxes in `POSE_CROP_MAP` across all 8 vertical infographic posters (`day1.jpg`–`day7.jpg` and `slideboard_guide.jpg`) so every pose captures full limbs, footwear, yoga mats, and directional arrows without clipping or capturing adjacent text columns.
-
-## [13.6.0] - 2026-12-13
+## [13.4.0] - 2026-12-12
 ### Added
-- **3-Layer Data Protection & Auto-Recovery Vault:** Parallel `IndexedDB` mirroring, `navigator.storage.persist()`, `.json` export/import, `FS13_` backup codes, and Smart Storage Guard.
+- **Smart Dual-Mode Timer for Long Cardio & Mobility Exercises:** Added an instant mode toggle (`⚡ โหมดเช็กจังหวะ` vs. `⏱️ โหมดจับเวลาจริงเต็มจำนวน`) for Day 2 Incline Walking (`40 mins`), Day 4 Brisk Outdoor Walking (`50 mins`), Day 4 Full-Body Mobility (`15 mins`), and Day 6 Low-Impact Cardio (`18 mins`), complete with a `🏁 เป้าหมายจริง` HUD badge and 5-minute milestone voice check-ins.
+- **Unilateral Left/Right Switch & Day 7 Transition Coach Cues:** Added `isAlternatingSide` halfway voice reminders (`TH` & `EN`) across all 7 single-side exercises and a 30-second transition cue on Day 7 (`Seated Forward Fold` → `Child's Pose`).
+
+### Fixed
+- **Clean State & Helper Restoration:** Verified full initialization of `appState` (including `measurements`, `completedExercises`, `challengeDays`, `dailyMeals`, and `exerciseTimerModes`) and `getTodayKey()` with zero syntax or runtime errors.
+
+## [13.3.1] - 2026-12-12
+### Fixed
+- **Initial Load Blank Screen & Truncated Script Repair:** Restored the complete initialization block (`updateAllTopProgressBars()`, `showToast()`, and `window.onload`) in `index.html`.
+- **Dual-Layer Auto-Crop (`Canvas` + `CSS Background Fallback`):** Added `cssFallbackPoseMap` and flexible filename resolution so exercise illustrations render reliably on both GitHub Pages (`https://`) and local offline files (`file://`).
+
+## [13.3.0] - 2026-12-12
+### Added
+- **Bilingual Female AI Coach (`TH` / `EN` Switchable):** Added a language switcher (`🇹🇭 TH` / `🇬🇧 EN`), female voice selection, and mid-set motivational cues.
+- **Training Studio Prescription HUD:** Added dedicated badges displaying **Sets (`🔁`)**, **Target Reps (`🎯`)**, and **Duration per Set (`⏱️`)** inside `#timer-studio`.
