@@ -1,4 +1,4 @@
-# Getting Started & Deployment Guide (v13.6.0) 🌸
+# Getting Started & Deployment Guide (v13.7.2) 🌸
 
 ## 1. Local Preview & Data Safety
 
@@ -8,9 +8,10 @@
 
 ## 2. Folder `images/` Setup (8 Vertical Infographic Files)
 
-Place these **8 vertical poster files** inside the `images/` folder (supports `.jpg`, `.png`, or `.jpeg`):
+Place these **8 vertical poster files** inside the `images/` folder (supports `.jpg`, `.JPG`, `.png`, `.PNG`, `.jpeg`, or `.webp`):
 * `images/day1.jpg` through `images/day7.jpg` — 7-day vertical workout infographic posters (including the updated `day5.jpg` featuring **Single-Leg Glute Bridge**).
 * `images/slideboard_guide.jpg` — 4-pose vertical **บอร์ดสไลด์พิลาทิส (Auto-Rebound Pilates Slide Board)** poster for Days 1, 2, 5, and 6.
+* *Tip:* If you open `index.html` from a separate folder on your computer, tap **`📁 โหลดรูป images/`** right above the day tabs to select your `images` folder directly.
 
 ## 3. Deploying to GitHub Pages
 
