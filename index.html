@@ -1130,7 +1130,7 @@
       const imgWidthPct = (100 / rw).toFixed(3);
       const imgHeightPct = (100 / rh).toFixed(3);
       const marginLeftPct = (-(rx / rw) * 100).toFixed(3);
-      const marginTopPct = (-(ry / rw) * 100).toFixed(3);
+      const marginTopPct = (-(ry / rh) * 100).toFixed(3);
       return {
         imgUrl,
         aspectRatio,
@@ -1186,6 +1186,9 @@
           }
           const url = candidates[idx++];
           const img = new Image();
+          if (/^https?:/i.test(window.location.protocol)) {
+            img.crossOrigin = 'anonymous';
+          }
           img.onload = () => {
             applyLoadedImageToAllPosesForBase(srcBase, img, url);
             resolve(true);
