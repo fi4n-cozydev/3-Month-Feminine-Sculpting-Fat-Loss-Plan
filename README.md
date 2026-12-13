@@ -1,27 +1,28 @@
-# 3-Month Feminine Sculpting & Fat Loss Plan (v13.4.0) 🌸
+# 3-Month Feminine Sculpting & Fat Loss Plan (v13.7.6) 🌸
 
 A lightweight, smartphone-first single-file (`index.html`) interactive web application designed for a **3-Month (12-Week / 84-Day)** feminine body sculpting, belly fat loss, waist trimming, and trapezius/neck slimming journey.
 
-## ✨ What's New in v13.4.0
+## ✨ What's New in v13.7.6
 
-1. **Smart Dual-Mode Timer (`Pacing Check-In` vs. `Full Real-Time Duration 15–50 Mins`):**
-   * For long cardio and mobility sessions (**Day 2 Incline Walk**, **Day 4 Outdoor Walk**, **Day 4 Child's Pose Mobility**, and **Day 6 Low-Impact Cardio**), users can now toggle directly inside the Training Studio between **Quick Pacing Mode (`3 rounds × 50–60s`)** and **Full Real-Time Duration Mode (`15 / 18 / 40 / 50 mins`)** with automatic 5-minute milestone encouragement and silent ticks during long intervals.
-2. **Alternating-Side & Multi-Pose Transition Voice Cues:**
-   * Added automatic halfway voice reminders from the **Bilingual Female AI Coach (`🇹🇭 TH` / `🇬🇧 EN`)** to switch left/right sides on all 7 unilateral exercises (`Donkey Kicks`, `Curtsy Lunges`, `Upper Trapezius Stretch`, `Clamshells`, `Fire Hydrants`, `Squat-Hold Side Slide`, `Bird-Dog`) plus a 30-second pose transition prompt on Day 7 (`Seated Forward Fold → Child's Pose`).
-3. **Dual-Layer Illustration-Only Auto-Crop (`Zero Text Overlap`) & Training HUD Pills:**
-   * Extracts pure character pose illustrations from `images/day1.jpg`–`images/day7.jpg` and `images/slideboard_guide.jpg` via Canvas + CSS Background fallback, paired with clear `Sets • Reps • Duration • Real Goal` prescription pills inside the Training Studio.
-4. **บอร์ดสไลด์พิลาทิส (Auto-Rebound Pilates Slide Board) Optional Mode:**
-   * Toggle **`🎿 บอร์ดสไลด์พิลาทิส: เปิด/ปิด`** to integrate 4 MTF-safe exercises (Days 1, 2, 5, 6), with automatic `localStorage` migration from `v10`–`v12`.
+1. **Fast Parallel Dual-Engine Auto-Cropper (`Promise.any` + Progressive Render):**
+   * Loads `images/day1.jpg`–`day7.jpg` (including the updated `day5.jpg` **Single-Leg Glute Bridge**) and `images/slideboard_guide.jpg` concurrently without waiting on sequential 404 fallbacks.
+   * Renders crisp character-only crops across all 24 poses using `<canvas>` on HTTP/HTTPS and precision CSS `background-image` viewport cropping on `file://` and mobile browsers.
+2. **Restored `v13.4.0` Pilates Slide Board Bonus Mode (`🎿 บอร์ดสไลด์พิลาทิส`):**
+   * Adds 4 MTF-safe bonus exercises onto Days 1, 2, 5, and 6 alongside the MTF Form Rules reminder banner when toggled ON.
+3. **3-Layer Data Protection & Auto-Recovery Vault (`localStorage` + `IndexedDB` + JSON/Code Export):**
+   * Mirrors every check-in, body measurement, and nutrition log into **`IndexedDB`** alongside **`localStorage`**, requests **`navigator.storage.persist()`**, and supports `.json` file or `FS13_` backup code export/import.
+4. **Exact Week-Locked Dashboard Check-In (`📆 สัปดาห์ที่ 1–12`) & Warm Bilingual Female Coach (`TH` / `EN`):**
+   * Explicit active week selector (`appState.currentWeek`), idempotent daily check-in (`dailyCheckinLog`), dual-mode cardio/mobility timer (`15–50 mins`), and warm bilingual female voice cues across all 24 poses.
 
-## 📁 GitHub Repository Structure
+## 📂 Repository Structure
 
-```
-├── index.html                           # Complete standalone Web App + PWA (v13.4.0)
+```text
+├── index.html                           # Complete standalone v13.7.6 web app
 ├── README.md                            # Repository overview & quick-start guide
-├── CHANGELOG.md                         # Full version history & release notes
+├── CHANGELOG.md                         # Full version history up to v13.7.6
 ├── docs/
-│   ├── GETTING_STARTED.md               # Local preview, GitHub Pages deploy & PWA install guide
-│   ├── ARCHITECTURE.md                  # Technical architecture, state schema & audio/crop engines
-│   └── PILATES_SLIDE_BOARD_GUIDE.md     # Dedicated 4-pose MTF routine for Pilates Slide Board
-└── images/                              # 8 vertical infographic files (day1-day7 + slideboard_guide)
+│   ├── GETTING_STARTED.md               # Local setup, images/ guide & GitHub Pages deployment
+│   ├── ARCHITECTURE.md                  # Technical architecture & engineering notes
+│   └── PILATES_SLIDE_BOARD_GUIDE.md     # 4-pose Auto-Rebound Pilates Slide Board MTF guide
+└── images/                              # 8 vertical infographic posters (day1.jpg..day7.jpg, slideboard_guide.jpg)
 ```

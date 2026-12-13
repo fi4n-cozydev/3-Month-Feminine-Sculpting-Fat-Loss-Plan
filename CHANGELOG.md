@@ -2,20 +2,25 @@
 
 All notable changes to the **3-Month Feminine Sculpting & Fat Loss Plan** web application are documented in this file.
 
-## [13.4.0] - 2026-12-12
-### Added
-- **Smart Dual-Mode Timer for Long Cardio & Mobility Exercises:** Added an instant mode toggle (`⚡ โหมดเช็กจังหวะ` vs. `⏱️ โหมดจับเวลาจริงเต็มจำนวน`) for Day 2 Incline Walking (`40 mins`), Day 4 Brisk Outdoor Walking (`50 mins`), Day 4 Full-Body Mobility (`15 mins`), and Day 6 Low-Impact Cardio (`18 mins`), complete with a `🏁 เป้าหมายจริง` HUD badge and 5-minute milestone voice check-ins.
-- **Unilateral Left/Right Switch & Day 7 Transition Coach Cues:** Added `isAlternatingSide` halfway voice reminders (`TH` & `EN`) across all 7 single-side exercises and a 30-second transition cue on Day 7 (`Seated Forward Fold` → `Child's Pose`).
+## [13.7.6] - 2026-12-14
+### Added & Fixed
+- **Restored `v13.4.0` Pilates Slide Board Bonus Mode (`🎿 บอร์ดสไลด์พิลาทิส`):**
+  - Toggling `🎿 บอร์ดสไลด์พิลาทิส` now appends the 4 MTF-safe bonus exercises onto Days 1, 2, 5, and 6 (`d1_sb1`, `d2_sb1`, `d5_sb1`, `d6_sb1`) and displays the mint-green MTF Form Rules guidance card.
+- **Fast Parallel Image Auto-Cropper (`Promise.any` + Progressive Render):**
+  - Loads all candidate filenames (`./images/day1.jpg`..`day7.jpg`, `./images/slideboard_guide.jpg`) concurrently so every exercise card renders immediately upon load on GitHub Pages and mobile devices.
+- **Clean HTML Output:**
+  - Removed stray markdown code fence at line 1 of `index.html`.
 
+## [13.7.4] - 2026-12-13
 ### Fixed
-- **Clean State & Helper Restoration:** Verified full initialization of `appState` (including `measurements`, `completedExercises`, `challengeDays`, `dailyMeals`, and `exerciseTimerModes`) and `getTodayKey()` with zero syntax or runtime errors.
+- **Proven Dual-Engine `<canvas>` + CSS `background-image` Auto-Cropper:**
+  - Removed `img.crossOrigin = 'anonymous'` and paired `<canvas>` cropping with precision CSS `background-image` viewport cropping (`cssFallbackPoseMap`).
 
-## [13.3.1] - 2026-12-12
+## [13.7.2] - 2026-12-13
 ### Fixed
-- **Initial Load Blank Screen & Truncated Script Repair:** Restored the complete initialization block (`updateAllTopProgressBars()`, `showToast()`, and `window.onload`) in `index.html`.
-- **Dual-Layer Auto-Crop (`Canvas` + `CSS Background Fallback`):** Added `cssFallbackPoseMap` and flexible filename resolution so exercise illustrations render reliably on both GitHub Pages (`https://`) and local offline files (`file://`).
+- **Pixel-Calibrated Illustration-Only Auto-Crop (All 24 Poses):**
+  - Calibrated bounding boxes in `POSE_CROP_MAP` across all 8 vertical infographic posters (`day1.jpg`–`day7.jpg` and `slideboard_guide.jpg`).
 
-## [13.3.0] - 2026-12-12
+## [13.6.0] - 2026-12-13
 ### Added
-- **Bilingual Female AI Coach (`TH` / `EN` Switchable):** Added a language switcher (`🇹🇭 TH` / `🇬🇧 EN`), female voice selection, and mid-set motivational cues.
-- **Training Studio Prescription HUD:** Added dedicated badges displaying **Sets (`🔁`)**, **Target Reps (`🎯`)**, and **Duration per Set (`⏱️`)** inside `#timer-studio`.
+- **3-Layer Data Protection & Auto-Recovery Vault:** Parallel `IndexedDB` mirroring, `navigator.storage.persist()`, `.json` export/import, `FS13_` backup codes, and Smart Storage Guard.
