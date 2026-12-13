@@ -1,4 +1,4 @@
-# Getting Started & Deployment Guide (v13.7.2) 🌸
+# Getting Started & Deployment Guide (v13.7.3) 🌸
 
 ## 1. Local Preview & Data Safety
 
