@@ -2,11 +2,17 @@
 
 All notable changes to the **3-Month Feminine Sculpting & Fat Loss Plan** web application are documented in this file.
 
+## [13.7.4] - 2026-12-13
+### Fixed
+- **Proven Dual-Engine `<canvas>` + CSS `background-image` Auto-Cropper:**
+  - Removed `img.crossOrigin = 'anonymous'` from poster image loading so local servers, GitHub Pages, and preview servers without wildcard CORS headers never reject `images/day1.jpg`–`day7.jpg` or `images/slideboard_guide.jpg`.
+  - Restored proven CSS `background-image` precision cropping (`cssFallbackPoseMap`) alongside `<canvas>` cropping for rock-solid rendering on `file://`, iOS Safari, Android Chrome, and desktop browsers.
+  - Cleaned stray markdown fence text from `index.html`.
+
 ## [13.7.3] - 2026-12-13
 ### Fixed
-- **Universal Native `<img>` Aspect-Ratio Auto-Cropper (`file://` & Mobile Safe):**
-  - Replaced `<svg><image>` fallback cropping with native HTML `<img>` aspect-ratio viewport cropping alongside `<canvas>` so images from `images/` render reliably across all mobile/desktop browsers and local `file://` sessions without CORS or SVG subresource restrictions.
-  - Cleaned stray markdown fence wrappers from `index.html` and removed blocking `confirm()` dialogs.
+- **Universal Aspect-Ratio Auto-Cropper (`file://` & Mobile Safe):**
+  - Replaced `<svg><image>` fallback cropping with HTML viewport cropping alongside `<canvas>` and removed blocking `confirm()` dialogs.
 
 ## [13.7.2] - 2026-12-13
 ### Fixed

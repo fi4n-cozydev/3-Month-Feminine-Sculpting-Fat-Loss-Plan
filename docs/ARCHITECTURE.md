@@ -1,4 +1,4 @@
-# Technical Architecture & Engineering Design (v13.7.3) 🌸
+# Technical Architecture & Engineering Design (v13.7.4) 🌸
 
 ## 1. Single-File Zero-Build Architecture
 - **Self-Contained `index.html`:** Combines semantic HTML5, Tailwind CSS (via CDN), and modular vanilla ES6+ JavaScript in one file with zero external build tools or bundlers required.
@@ -11,5 +11,5 @@
    - Binds daily workout completions directly to `appState.currentWeek` (`w{currentWeek}_d{day}`) via `recordCurrentWeekDayCompletion()` with idempotent daily logging (`dailyCheckinLog`).
 3. **Smart Dual-Mode Workout Timer & Warm Bilingual Female Voice Coach:**
    - Supports per-exercise timer mode persistence (`appState.exerciseTimerModes`) for switching between quick pacing rounds and full-duration cardio/mobility timers (`15–50 mins`) alongside a warm Bilingual Female TTS Coach (`th-TH` & `en-US`).
-4. **Universal Native `<img>` + `<canvas>` Precision Auto-Cropper:**
-   - Crops pixel-exact character bounding boxes (`POSE_CROP_MAP` v13.7.3) from `images/day1.jpg`–`day7.jpg` and `images/slideboard_guide.jpg` using `<canvas>` on HTTP/HTTPS and native `<img>` aspect-ratio viewport cropping on `file://` so images never distort or hit CORS blocks.
+4. **Dual-Engine `<canvas>` + CSS `background-image` Precision Auto-Cropper:**
+   - Loads `images/day1.jpg`–`day7.jpg` and `images/slideboard_guide.jpg` without `crossOrigin` restrictions, rendering crisp `<canvas>` dataURLs on HTTP/HTTPS and precision CSS `background-image` viewport crops on `file://` and mobile browsers.

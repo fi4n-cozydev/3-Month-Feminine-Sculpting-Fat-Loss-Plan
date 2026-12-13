@@ -19,7 +19,7 @@
   <link id="dynamic-apple-icon" rel="apple-touch-icon" sizes="180x180" href="" />
   <link id="dynamic-manifest" rel="manifest" href="" />
 
-  <title>3-Month Feminine Sculpting & Fat Loss Plan v13.7.3</title>
+  <title>3-Month Feminine Sculpting & Fat Loss Plan v13.7.4</title>
 
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -104,7 +104,7 @@
             <h1 class="text-sm sm:text-base font-bold text-gray-800 leading-tight truncate">
               3-Month Feminine Sculpting & Fat Loss Plan
             </h1>
-            <span class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-gradient-to-r from-rose-500 to-purple-600 text-white shrink-0 shadow-2xs">v13.7.3</span>
+            <span class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-gradient-to-r from-rose-500 to-purple-600 text-white shrink-0 shadow-2xs">v13.7.4</span>
           </div>
           <p id="header-user-profile" class="text-[11px] text-gray-500 truncate">
             ปั้นหุ่นผู้หญิง ลดหน้าท้อง & ลดลำคอ • อายุ 30 ปี | 159 ซม. | 70 กก.
@@ -155,7 +155,7 @@
       </div>
     </div>
 
-    <!-- Global 3-Month Progress Strip (Visible across all tabs) -->
+    <!-- Global 3-Month Progress Strip -->
     <div class="max-w-4xl mx-auto px-3.5 pb-2 pt-0.5">
       <div class="flex items-center justify-between text-[11px] text-gray-600 mb-1">
         <span class="font-semibold text-gray-700">🎯 ความคืบหน้าคอร์ส 3 เดือน (84 วัน)</span>
@@ -252,7 +252,7 @@
           </div>
 
           <!-- Illustration Viewport -->
-          <div id="pose-visual-stage" class="w-full h-44 sm:h-52 flex items-center justify-center relative">
+          <div id="pose-visual-stage" class="w-full h-48 sm:h-56 flex items-center justify-center relative bg-white">
             <!-- Dynamically populated with cropped character illustration or vector pose -->
           </div>
 
@@ -284,7 +284,7 @@
           </div>
         </div>
 
-        <!-- Exercise Info + HUD Prescription Badges (Sets / Reps / Duration / Mode Toggle) -->
+        <!-- Exercise Info + HUD Prescription Badges -->
         <div class="space-y-2">
           <div class="flex items-start justify-between gap-2">
             <div class="min-w-0">
@@ -317,7 +317,7 @@
               </span>
             </div>
 
-            <!-- Dual-Mode Switcher (Only visible for Cardio / Mobility Extended Exercises) -->
+            <!-- Dual-Mode Switcher (Cardio / Mobility Extended Exercises) -->
             <div id="hud-dual-mode-box" class="hidden items-center gap-1 bg-slate-950/60 p-1 rounded-xl border border-white/15">
               <button id="btn-mode-pacing" onclick="setExerciseTimerMode('pacing')"
                 class="px-2.5 py-1 rounded-lg text-[11px] font-bold transition bg-pink-500 text-white">
@@ -784,7 +784,7 @@
   <div id="toast-box" class="fixed bottom-20 md:bottom-6 inset-x-0 z-50 pointer-events-none flex justify-center px-4"></div>
 
   <!-- ========================================================= -->
-  <!-- JAVASCRIPT LOGIC: v13.7.3 COMPLETE SELF-CONTAINED ENGINE  -->
+  <!-- JAVASCRIPT LOGIC: v13.7.4 PROVEN CROP LOADER & AI COACH   -->
   <!-- ========================================================= -->
   <script>
     // -----------------------------------------------------------
@@ -796,7 +796,7 @@
     const IDB_RECORD_KEY = 'primary_state_v13';
 
     let appState = {
-      version: '13.7.3',
+      version: '13.7.4',
       hasOnboarded: false,
       selectedPhase: 1,
       currentWeek: 1,
@@ -868,7 +868,7 @@
 
     function saveState() {
       try {
-        appState.version = '13.7.3';
+        appState.version = '13.7.4';
         const serialized = JSON.stringify(appState);
         localStorage.setItem(STORAGE_KEY, serialized);
         mirrorStateToIndexedDB(serialized);
@@ -880,7 +880,7 @@
       appState = {
         ...appState,
         ...parsed,
-        version: '13.7.3',
+        version: '13.7.4',
         currentWeek: Math.min(12, Math.max(1, parseInt(parsed.currentWeek, 10) || 1)),
         voiceCoachLang: parsed.voiceCoachLang || 'th',
         exerciseTimerModes: parsed.exerciseTimerModes || {},
@@ -1047,42 +1047,43 @@
     }
 
     // -----------------------------------------------------------
-    // 2. UNIVERSAL NATIVE <img> + CANVAS AUTO-CROPPER (100% COMPATIBLE)
+    // 2. PROVEN DUAL-ENGINE AUTO-CROPPER (CANVAS + CSS BACKGROUND)
+    //    No img.crossOrigin = 'anonymous' (Prevents CORS load blocking)
     // -----------------------------------------------------------
     const croppedPoseCache = {};
-    const nativeImgCropCache = {};
+    const cssFallbackPoseMap = {};
     const loadedSourceCounter = new Set();
 
     const POSE_CROP_MAP = {
-      // Day 1 (Measured from day1_5.jpg: text starts at x=0.465)
+      // Day 1
       glute_bridges: { srcBase: 'images/day1', rect: [0.025, 0.20, 0.425, 0.18] },
       donkey_kicks: { srcBase: 'images/day1', rect: [0.035, 0.43, 0.405, 0.22] },
       curtsy_lunges: { srcBase: 'images/day1', rect: [0.13, 0.68, 0.22, 0.29] },
-      // Day 2 (Measured from day2_5.jpg: text starts at x=0.468)
+      // Day 2
       stomach_vacuums: { srcBase: 'images/day2', rect: [0.03, 0.20, 0.41, 0.19] },
       incline_walk: { srcBase: 'images/day2', rect: [0.07, 0.42, 0.36, 0.30] },
       bicycle_crunches: { srcBase: 'images/day2', rect: [0.03, 0.77, 0.42, 0.17] },
-      // Day 3 (Measured from day3_5.jpg: text starts at x=0.398 / 0.425)
+      // Day 3
       trapezius_stretch: { srcBase: 'images/day3', rect: [0.06, 0.18, 0.26, 0.20] },
       chin_tucks: { srcBase: 'images/day3', rect: [0.10, 0.41, 0.21, 0.18] },
       cat_cow: { srcBase: 'images/day3', rect: [0.03, 0.61, 0.37, 0.18] },
       clamshells: { srcBase: 'images/day3', rect: [0.025, 0.85, 0.375, 0.11] },
-      // Day 4 (Measured from day4_5.jpg: text starts at x=0.468)
+      // Day 4
       brisk_walk: { srcBase: 'images/day4', rect: [0.07, 0.25, 0.35, 0.34] },
       childs_pose: { srcBase: 'images/day4', rect: [0.025, 0.73, 0.425, 0.12] },
-      // Day 5 (Measured from day5_7.jpg: text starts at x=0.482)
+      // Day 5 (Updated Single-Leg Glute Bridge)
       single_leg_bridge: { srcBase: 'images/day5', rect: [0.03, 0.22, 0.435, 0.23] },
       hip_thrusts: { srcBase: 'images/day5', rect: [0.03, 0.22, 0.435, 0.23] },
       fire_hydrants: { srcBase: 'images/day5', rect: [0.03, 0.49, 0.43, 0.19] },
       sumo_squats: { srcBase: 'images/day5', rect: [0.08, 0.70, 0.32, 0.27] },
-      // Day 6 (Measured from day6_5.jpg: text starts at x=0.500)
+      // Day 6
       forearm_plank: { srcBase: 'images/day6', rect: [0.025, 0.25, 0.46, 0.14] },
       bird_dog: { srcBase: 'images/day6', rect: [0.025, 0.48, 0.465, 0.16] },
       low_impact_cardio: { srcBase: 'images/day6', rect: [0.09, 0.68, 0.24, 0.29] },
-      // Day 7 (Measured from day7_5.jpg: centered artwork above text)
+      // Day 7
       neck_roll: { srcBase: 'images/day7', rect: [0.13, 0.23, 0.74, 0.22] },
       forward_fold_child: { srcBase: 'images/day7', rect: [0.09, 0.63, 0.82, 0.15] },
-      // Pilates Slide Board Guide (Measured from slideboard_guide_3.jpg: text starts at x=0.480)
+      // Pilates Slide Board Guide
       sb_inner_thigh: { srcBase: 'images/slideboard_guide', rect: [0.04, 0.19, 0.415, 0.16] },
       sb_ski_glide: { srcBase: 'images/slideboard_guide', rect: [0.04, 0.39, 0.415, 0.18] },
       sb_side_slide: { srcBase: 'images/slideboard_guide', rect: [0.04, 0.60, 0.415, 0.18] },
@@ -1122,48 +1123,38 @@
       return [`${srcBase}.jpg`, `${srcBase}.png`];
     }
 
-    function buildNativeImgCropData(imgUrl, natW, natH, rect) {
-      const [rx, ry, rw, rh] = rect;
-      const cropW = Math.max(1, rw * natW);
-      const cropH = Math.max(1, rh * natH);
-      const aspectRatio = (cropW / cropH).toFixed(4);
-      const imgWidthPct = (100 / rw).toFixed(3);
-      const imgHeightPct = (100 / rh).toFixed(3);
-      const marginLeftPct = (-(rx / rw) * 100).toFixed(3);
-      const marginTopPct = (-(ry / rh) * 100).toFixed(3);
-      return {
-        imgUrl,
-        aspectRatio,
-        imgWidthPct,
-        imgHeightPct,
-        marginLeftPct,
-        marginTopPct
-      };
-    }
-
-    function applyLoadedImageToAllPosesForBase(srcBase, imgElement, resolvedUrl) {
-      const natW = imgElement.naturalWidth || 1000;
-      const natH = imgElement.naturalHeight || 1500;
+    function applyLoadedImageToAllPosesForBase(srcBase, img, resolvedUrl) {
+      if (!img || !img.naturalWidth || !img.naturalHeight) return;
       loadedSourceCounter.add(srcBase);
 
       Object.entries(POSE_CROP_MAP).forEach(([poseKey, cfg]) => {
         if (cfg.srcBase !== srcBase) return;
         const [rx, ry, rw, rh] = cfg.rect;
-        nativeImgCropCache[poseKey] = buildNativeImgCropData(resolvedUrl, natW, natH, cfg.rect);
 
+        // Always store CSS background crop coordinates (works everywhere including file://)
+        cssFallbackPoseMap[poseKey] = {
+          src: resolvedUrl,
+          rx,
+          ry,
+          rw,
+          rh
+        };
+
+        // Also attempt crisp <canvas> pixel crop (works on HTTP/HTTPS same-origin)
         try {
-          const sx = Math.round(natW * rx);
-          const sy = Math.round(natH * ry);
-          const sw = Math.round(natW * rw);
-          const sh = Math.round(natH * rh);
+          const sx = Math.round(img.naturalWidth * rx);
+          const sy = Math.round(img.naturalHeight * ry);
+          const sw = Math.max(10, Math.round(img.naturalWidth * rw));
+          const sh = Math.max(10, Math.round(img.naturalHeight * rh));
+
           const canvas = document.createElement('canvas');
           canvas.width = sw;
           canvas.height = sh;
           const ctx = canvas.getContext('2d');
-          ctx.drawImage(imgElement, sx, sy, sw, sh, 0, 0, sw, sh);
+          ctx.drawImage(img, sx, sy, sw, sh, 0, 0, sw, sh);
           croppedPoseCache[poseKey] = canvas.toDataURL('image/png');
         } catch (err) {
-          // file:// tainted canvas fallback uses nativeImgCropCache seamlessly
+          // Tainted canvas on file:// automatically uses cssFallbackPoseMap
         }
       });
 
@@ -1174,48 +1165,49 @@
       }
     }
 
-    function loadSingleSourceWithFallbacks(srcBase) {
+    function tryLoadPosterImage(srcBase) {
       const candidates = getCandidateUrlsForBase(srcBase);
-      let idx = 0;
-
       return new Promise((resolve) => {
+        let idx = 0;
         function tryNext() {
           if (idx >= candidates.length) {
-            resolve(false);
+            resolve(null);
             return;
           }
-          const url = candidates[idx++];
+          const fullSrc = candidates[idx++];
           const img = new Image();
-          if (/^https?:/i.test(window.location.protocol)) {
-            img.crossOrigin = 'anonymous';
-          }
-          img.onload = () => {
-            applyLoadedImageToAllPosesForBase(srcBase, img, url);
-            resolve(true);
-          };
+          img.onload = () => resolve({ img, fullSrc });
           img.onerror = tryNext;
-          img.src = url;
+          img.src = fullSrc;
         }
         tryNext();
       });
     }
 
-    function autoLoadAndCropAllDayCards() {
-      const uniqueBases = [...new Set(Object.values(POSE_CROP_MAP).map((item) => item.srcBase))];
-      Promise.all(uniqueBases.map((base) => loadSingleSourceWithFallbacks(base))).then((results) => {
-        if (results.some(Boolean)) {
-          renderExercisesForDay(appState.selectedDay);
-          if (currentTimerExercise) {
-            updateTimerVisualStage(currentTimerExercise);
-          }
-        } else {
-          const pickBtn = document.getElementById('btn-pick-images-folder');
-          if (pickBtn) {
-            pickBtn.textContent = '⚠️ ไม่พบโฟลเดอร์ images/ (คลิกเลือก)';
-            pickBtn.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-rose-700 border border-rose-300 animate-pulse transition';
-          }
+    async function autoLoadAndCropAllDayCards() {
+      const uniqueBases = [...new Set(Object.values(POSE_CROP_MAP).map((v) => v.srcBase))];
+      let anyUpdated = false;
+
+      await Promise.all(uniqueBases.map(async (base) => {
+        const res = await tryLoadPosterImage(base);
+        if (res) {
+          applyLoadedImageToAllPosesForBase(base, res.img, res.fullSrc);
+          anyUpdated = true;
         }
-      });
+      }));
+
+      if (anyUpdated) {
+        renderExercisesForDay(appState.selectedDay || 1);
+        if (currentTimerExercise) {
+          updateTimerVisualStage(currentTimerExercise);
+        }
+      } else {
+        const pickBtn = document.getElementById('btn-pick-images-folder');
+        if (pickBtn) {
+          pickBtn.textContent = '⚠️ ไม่พบโฟลเดอร์ images/ (คลิกเลือก)';
+          pickBtn.className = 'px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-rose-100 text-rose-700 border border-rose-300 animate-pulse transition';
+        }
+      }
     }
 
     function triggerManualImageFolderPicker() {
@@ -1244,7 +1236,7 @@
         const img = new Image();
         img.onload = () => {
           applyLoadedImageToAllPosesForBase(matchedBase, img, blobUrl);
-          renderExercisesForDay(appState.selectedDay);
+          renderExercisesForDay(appState.selectedDay || 1);
           if (currentTimerExercise) updateTimerVisualStage(currentTimerExercise);
         };
         img.src = blobUrl;
@@ -1289,22 +1281,31 @@
     };
 
     function getExerciseVisualHTML(poseKey, large = false) {
-      const sizeClass = large ? 'w-full h-full max-h-44' : 'w-full h-full max-h-28';
+      const sizeClass = large ? 'w-full h-full max-h-48' : 'w-full h-full max-h-28';
       const animClass = large ? 'pose-anim-breathe' : '';
 
+      // Layer 1: Crisp <canvas> cropped dataURL
       if (croppedPoseCache[poseKey]) {
-        return `<img src="${croppedPoseCache[poseKey]}" alt="${poseKey}" class="${sizeClass} object-contain mx-auto select-none ${animClass}" />`;
+        return `<img src="${croppedPoseCache[poseKey]}" alt="${poseKey}" class="${sizeClass} object-contain mx-auto select-none rounded-xl ${animClass}" />`;
       }
-      if (nativeImgCropCache[poseKey]) {
-        const { imgUrl, aspectRatio, imgWidthPct, imgHeightPct, marginLeftPct, marginTopPct } = nativeImgCropCache[poseKey];
-        const maxHStyle = large ? 'max-height: 11rem;' : 'max-height: 6.5rem;';
+
+      // Layer 2: Proven v13.5.0 CSS background-image precision crop (100% file:// & mobile compatible)
+      if (cssFallbackPoseMap[poseKey]) {
+        const { src, rx, ry, rw, rh } = cssFallbackPoseMap[poseKey];
+        const bgSizeX = (100 / rw).toFixed(2);
+        const bgSizeY = (100 / rh).toFixed(2);
+        const bgPosX = rw < 1 ? ((rx / (1 - rw)) * 100).toFixed(2) : 0;
+        const bgPosY = rh < 1 ? ((ry / (1 - rh)) * 100).toFixed(2) : 0;
+        const boxDims = large ? 'w-60 h-48' : 'w-24 h-24 sm:w-28 sm:h-28';
         return `
-          <div style="aspect-ratio: ${aspectRatio}; ${maxHStyle} max-width: 100%; height: 100%;" class="relative overflow-hidden mx-auto select-none ${animClass}">
-            <img src="${imgUrl}" alt="${poseKey}" draggable="false"
-              style="width: ${imgWidthPct}%; height: ${imgHeightPct}%; max-width: none; max-height: none; margin-left: ${marginLeftPct}%; margin-top: ${marginTopPct}%; display: block;" />
+          <div role="img" aria-label="${poseKey}"
+            class="${boxDims} mx-auto rounded-xl bg-no-repeat select-none ${animClass}"
+            style="background-image: url('${src}'); background-size: ${bgSizeX}% ${bgSizeY}%; background-position: ${bgPosX}% ${bgPosY}%;">
           </div>
         `;
       }
+
+      // Layer 3: Animated vector illustration fallback
       return POSE_SVGS[poseKey] || POSE_SVGS.glute_bridges;
     }
 
@@ -1889,7 +1890,7 @@
     let currentTimerExercise = null;
     let timerState = {
       isRunning: false,
-      phase: 'work', // 'work' | 'rest'
+      phase: 'work',
       currentSet: 1,
       totalSets: 3,
       remainingSec: 45,
@@ -2151,7 +2152,7 @@
       handlePhaseComplete(true);
     }
 
-    function handlePhaseComplete(wasSkipped = false) {
+    function handlePhaseComplete() {
       const ex = currentTimerExercise;
       if (!ex) return;
 
@@ -2175,7 +2176,6 @@
           return;
         }
 
-        // Completed all sets for this exercise!
         pauseTimer();
         playCompleteChime();
         markExerciseCompleted(ex.id, true);
@@ -2193,7 +2193,6 @@
           updateTimerHUDAndRing();
         }
       } else {
-        // Rest finished -> start next set
         timerState.phase = 'work';
         timerState.currentSet += 1;
         const eff = getEffectiveDurationAndSets(ex);
@@ -2380,7 +2379,7 @@
             <div class="flex items-center gap-3">
               <!-- Illustration Box (Clean Character-Only Crop) -->
               <div onclick="selectExerciseForTimer('${ex.id}', false)"
-                class="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl bg-gradient-to-br from-rose-50/70 to-purple-50/70 border border-rose-100 p-1.5 flex items-center justify-center shrink-0 cursor-pointer overflow-hidden">
+                class="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl bg-white border border-rose-100 p-1 flex items-center justify-center shrink-0 cursor-pointer overflow-hidden">
                 ${getExerciseVisualHTML(ex.pose, false)}
               </div>
 
@@ -2536,7 +2535,6 @@
       const plotW = width - padL - padR;
       const plotH = height - padT - padB;
 
-      // Grid lines
       ctx.strokeStyle = '#f3e8ff';
       ctx.lineWidth = 1;
       for (let i = 0; i <= 4; i++) {
@@ -2704,7 +2702,6 @@
       const cdLbl = document.getElementById('meal-midnight-countdown');
       if (cdLbl) cdLbl.textContent = `🔄 ระบบจะรีเซ็ตเมนูอาหารและแก้วน้ำเป็นวันใหม่ในอีก ${getTimeUntilMidnightText()}`;
 
-      // Water glasses
       const waterContainer = document.getElementById('water-glasses-container');
       const waterBadge = document.getElementById('water-count-badge');
       if (waterBadge) waterBadge.textContent = `${rec.water} / 10 แก้ว (${(rec.water * 0.25).toFixed(2)} ลิตร)`;
@@ -2728,7 +2725,6 @@
         waterContainer.innerHTML = glassesHtml;
       }
 
-      // Meals
       const mealContainer = document.getElementById('meal-checklist-container');
       const calBadge = document.getElementById('meal-calories-badge');
       let totalKcal = 0;

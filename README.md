@@ -1,12 +1,13 @@
-# 3-Month Feminine Sculpting & Fat Loss Plan (v13.7.3) 🌸
+# 3-Month Feminine Sculpting & Fat Loss Plan (v13.7.4) 🌸
 
 A lightweight, smartphone-first single-file (`index.html`) interactive web application designed for a **3-Month (12-Week / 84-Day)** feminine body sculpting, belly fat loss, waist trimming, and trapezius/neck slimming journey.
 
-## ✨ What's New in v13.7.3
+## ✨ What's New in v13.7.4
 
-1. **Universal Native `<img>` + `<canvas>` Precision Auto-Cropper (All 24 Poses):**
-   * Replaced `<svg><image>` fallback with native HTML `<img>` aspect-ratio viewport cropping alongside `<canvas>`, guaranteeing 100% compatibility across `file://`, GitHub Pages, iOS Safari, Android Chrome, and desktop browsers.
-   * Calibrated all **24 exercise bounding boxes** across `images/day1.jpg`–`day7.jpg` (including the updated `day5.jpg` **Single-Leg Glute Bridge**) and `images/slideboard_guide.jpg` with zero text bleed, plus case-insensitive file lookup (`.jpg`, `.JPG`, `.png`, `.PNG`, `.webp`) and a **`📁 โหลดรูป images/`** directory picker.
+1. **Dual-Engine `<canvas>` + CSS `background-image` Precision Auto-Cropper (All 24 Poses):**
+   * Removed `img.crossOrigin = 'anonymous'` so browsers never block local or preview images due to missing CORS headers.
+   * Uses pixel-calibrated `<canvas>` cropping on HTTP/HTTPS and proven CSS `background-image` precision viewport cropping (`cssFallbackPoseMap`) on `file://` and mobile browsers across `images/day1.jpg`–`day7.jpg` (including the updated `day5.jpg` **Single-Leg Glute Bridge**) and `images/slideboard_guide.jpg`.
+   * Includes case-insensitive file lookup (`.jpg`, `.JPG`, `.png`, `.PNG`, `.webp`) and a **`📁 โหลดรูป images/`** directory picker.
 2. **3-Layer Data Protection & Auto-Recovery Vault (`localStorage` + `IndexedDB` + JSON/Code Export):**
    * Mirrors every check-in, body measurement, and nutrition log into **`IndexedDB`** alongside **`localStorage`**, requests **`navigator.storage.persist()`**, and supports `.json` file or `FS13_` backup code export/import.
 3. **Exact Week-Locked Dashboard Check-In (`📆 สัปดาห์ที่ 1–12`) & Warm Bilingual Female Coach (`TH` / `EN`):**
@@ -15,9 +16,9 @@ A lightweight, smartphone-first single-file (`index.html`) interactive web appli
 ## 📂 Repository Structure
 
 ```text
-├── index.html                           # Complete standalone v13.7.3 web app
+├── index.html                           # Complete standalone v13.7.4 web app
 ├── README.md                            # Repository overview & quick-start guide
-├── CHANGELOG.md                         # Full version history up to v13.7.3
+├── CHANGELOG.md                         # Full version history up to v13.7.4
 ├── docs/
 │   ├── GETTING_STARTED.md               # Local setup, images/ guide & GitHub Pages deployment
 │   ├── ARCHITECTURE.md                  # Technical architecture & engineering notes

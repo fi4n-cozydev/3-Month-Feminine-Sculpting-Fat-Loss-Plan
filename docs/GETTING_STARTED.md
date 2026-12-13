@@ -1,4 +1,4 @@
-# Getting Started & Deployment Guide (v13.7.3) 🌸
+# Getting Started & Deployment Guide (v13.7.4) 🌸
 
 ## 1. Local Preview & Data Safety
 
@@ -15,6 +15,6 @@ Place these **8 vertical poster files** inside the `images/` folder (supports `.
 
 ## 3. Deploying to GitHub Pages
 
-1. Commit and push `index.html`, `README.md`, `CHANGELOG.md`, `docs/`, and `images/` to your GitHub repository (you may safely delete the legacy `docs/MERACH_SKI_TRAINER_GUIDE.md` file).
+1. Commit and push `index.html`, `README.md`, `CHANGELOG.md`, `docs/`, and `images/` to your GitHub repository.
 2. Open your repository on GitHub and go to **Settings → Pages**.
 3. Under **Build and deployment → Branch**, select **`main`** and folder **`/ (root)`**, then click **Save**.
