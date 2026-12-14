@@ -1,4 +1,4 @@
-# Technical Architecture & Engineering Design (v13.9.5) 🌸
+# Technical Architecture & Engineering Design (v13.9.6) 🌸
 
 ## 1. Single-File Zero-Build Architecture
 - **Self-Contained `index.html`:** Combines semantic HTML5, Tailwind CSS (via CDN), and modular vanilla ES6+ JavaScript in one file with zero external build tools or bundlers required.

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>3-Month Feminine Sculpting & Fat Loss Plan v13.9.5</title>
+  <title>3-Month Feminine Sculpting & Fat Loss Plan v13.9.6</title>
 
   <!-- Cross-Platform PWA Meta Tags -->
   <meta name="application-name" content="3-Month Feminine Sculpting & Fat Loss Plan" />
@@ -87,7 +87,7 @@
             <h1 class="text-sm sm:text-base font-bold text-gray-800 leading-tight truncate">
               3-Month Feminine Sculpting & Fat Loss Plan
             </h1>
-            <span class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-gradient-to-r from-rose-500 to-purple-600 text-white shrink-0 shadow-2xs">v13.9.5</span>
+            <span class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-gradient-to-r from-rose-500 to-purple-600 text-white shrink-0 shadow-2xs">v13.9.6</span>
           </div>
           <p id="header-user-profile" class="text-[11px] text-gray-500 truncate">
             ปั้นหุ่นผู้หญิง ลดหน้าท้อง & ลดลำคอ • อายุ 30 ปี | 159 ซม. | 70 กก.
@@ -828,7 +828,7 @@
   </div>
 
   <!-- ========================================================= -->
-  <!-- JAVASCRIPT LOGIC: v13.9.5 AUTO-CROP + 4 HOME EQUIPMENTS   -->
+  <!-- JAVASCRIPT LOGIC: v13.9.6 AUTO-CROP + 4 HOME EQUIPMENTS   -->
   <!-- ========================================================= -->
   <script>
     // -----------------------------------------------------------
@@ -840,7 +840,7 @@
     const IDB_RECORD_KEY = 'primary_state_v13';
 
     let appState = {
-      version: '13.9.5',
+      version: '13.9.6',
       hasOnboarded: false,
       selectedPhase: 1,
       currentWeek: 1,
@@ -924,7 +924,7 @@
 
     function saveState() {
       try {
-        appState.version = '13.9.5';
+        appState.version = '13.9.6';
         const serialized = JSON.stringify(appState);
         localStorage.setItem(STORAGE_KEY, serialized);
         mirrorStateToIndexedDB(serialized);
@@ -936,7 +936,7 @@
       appState = {
         ...appState,
         ...parsed,
-        version: '13.9.5',
+        version: '13.9.6',
         currentWeek: Math.min(12, Math.max(1, parseInt(parsed.currentWeek, 10) || 1)),
         useSlideBoard: !!parsed.useSlideBoard,
         useKettlebell: !!parsed.useKettlebell,
@@ -1122,7 +1122,7 @@
         if (appleLink) appleLink.href = iconUrl;
 
         const manifestObj = {
-          name: '3-Month Feminine Sculpting & Fat Loss Plan v13.9.5',
+          name: '3-Month Feminine Sculpting & Fat Loss Plan v13.9.6',
           short_name: 'Feminine Sculpt',
           start_url: '.',
           display: 'standalone',
@@ -2206,11 +2206,11 @@
       // Day 7 Poster (images/day7.jpg - 2 horizontal side-by-side pairs)
       neck_release_d7:    { srcBase: 'images/day7', box: [0.13, 0.22, 0.74, 0.23] },
       forward_fold_child: { srcBase: 'images/day7', box: [0.08, 0.62, 0.84, 0.16] },
-      // Pilates Slide Board Poster (images/slideboard_guide.jpg - Calibrated v13.9.5)
+      // Pilates Slide Board Poster (images/slideboard_guide.jpg - Calibrated v13.9.6)
       sb_inner_thigh:     { srcBase: 'images/slideboard_guide', box: [0.05, 0.195, 0.37, 0.175] },
       sb_ski_glide:       { srcBase: 'images/slideboard_guide', box: [0.05, 0.375, 0.37, 0.195] },
       sb_squat_slide:     { srcBase: 'images/slideboard_guide', box: [0.05, 0.575, 0.37, 0.190] },
-      sb_forearm_ab:      { srcBase: 'images/slideboard_guide', box: [0.05, 0.765, 0.37, 0.185] },
+      sb_forearm_ab:      { srcBase: 'images/slideboard_guide', box: [0.045, 0.785, 0.39, 0.165] },
       // Kettlebell 8 kg Poster (images/kettlebell.jpeg - 4 vertical rows)
       kb_goblet_squat:    { srcBase: 'images/kettlebell', box: [0.12, 0.20, 0.23, 0.18] },
       kb_hip_swing:       { srcBase: 'images/kettlebell', box: [0.10, 0.39, 0.27, 0.20] },

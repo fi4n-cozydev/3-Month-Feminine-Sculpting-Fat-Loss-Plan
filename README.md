@@ -1,11 +1,11 @@
-# 3-Month Feminine Sculpting & Fat Loss Plan (v13.9.5) 🌸
+# 3-Month Feminine Sculpting & Fat Loss Plan (v13.9.6) 🌸
 
 A lightweight, smartphone-first single-file (`index.html`) interactive web application designed for a **3-Month (12-Week / 84-Day)** feminine body sculpting, belly fat loss, waist trimming, and trapezius/neck slimming journey.
 
-## ✨ What's New in v13.9.5
+## ✨ What's New in v13.9.6
 
-1. **Precision Auto-Crop Calibration for Day 5 & Pilates Slide Board (`POSE_CROP_MAP`):**
-   * Refined bounding boxes (`[rx, ry, rw, rh]`) for all 4 Pilates Slide Board exercises (`sb_inner_thigh`, `sb_ski_glide`, `sb_squat_slide`, `sb_forearm_ab`) in `images/slideboard_guide.jpg` and both Day 5 glute poses (`hip_thrusts`, `fire_hydrant`) in `images/day5.jpg` so full character heads, raised feet, and slider rails appear cleanly inside the frame with zero text overlap.
+1. **Precision Auto-Crop Calibration for Day 6 Kneeling Forearm Ab-Slide (`sb_forearm_ab`):**
+   * Refined the bounding box (`[0.045, 0.785, 0.39, 0.165]`) in `images/slideboard_guide.jpg` for **ท่าคุกเข่าตั้งศอกสไลด์หน้าท้อง (Kneeling Forearm Ab-Slide)** so the top rail of the exercise above is completely excluded and the right end of the slider rail fits cleanly inside the frame.
 2. **Exact Poster-Aligned 7-Day Workout Plan (`v13.8.0` Parity):**
    * Matches every exercise across Days 1–7 with your fixed infographic posters (`day1.jpg`–`day7.jpg`), including all 4 poses of `day3.jpg` (`neck_stretch`, `chin_tucks`, `cat_cow`, `clamshells`).
 3. **4 Toggleable Home Equipment Modes:**
@@ -16,7 +16,7 @@ A lightweight, smartphone-first single-file (`index.html`) interactive web appli
 ## 📁 GitHub Repository Structure
 
 ```text
-├── index.html                           # Complete standalone Web App + PWA (v13.9.5)
+├── index.html                           # Complete standalone Web App + PWA (v13.9.6)
 ├── README.md                            # Repository overview & quick-start guide
 ├── CHANGELOG.md                         # Full version history & release notes
 ├── GITHUB_UPDATE_GUIDE.md               # Step-by-step GitHub web & CLI update checklist
