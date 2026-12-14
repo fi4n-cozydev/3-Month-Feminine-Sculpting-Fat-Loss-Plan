@@ -2,13 +2,15 @@
 
 All notable changes to the **3-Month Feminine Sculpting & Fat Loss Plan** web application are documented in this file.
 
+## [13.9.5] - 2026-12-14
+### Fixed & Calibrated
+- **Fine-Tuned Auto-Crop Coordinates (`POSE_CROP_MAP`):**
+  - Updated all 4 Pilates Slide Board bounding boxes in `images/slideboard_guide.jpg` (`sb_inner_thigh`, `sb_ski_glide`, `sb_squat_slide`, `sb_forearm_ab`) to eliminate top head clipping, bottom rail clipping, and right-edge text bleed.
+  - Updated Day 5 bounding boxes in `images/day5.jpg` (`hip_thrusts` for Single-Leg Glute Bridge and `fire_hydrant` for Fire Hydrants) so elevated feet are completely visible without bleeding into right-hand Thai/English text.
+
 ## [13.9.4] - 2026-12-14
 ### Fixed & Calibrated
-- **Restored Exact 7-Day Workout Plan Alignment (`v13.8.0` Parity):**
-  - Removed unintended `sumo_squat` from Day 3 and restored the exact 4 exercises matching `images/day3.jpg` (`neck_stretch`, `chin_tucks`, `cat_cow`, and `clamshells`).
-  - Restored exact exercise ordering across Days 1–7 to match `images/day1.jpg` through `images/day7.jpg` 100%.
-- **Pixel-Accurate Auto-Crop Calibration (`POSE_CROP_MAP`):**
-  - Calibrated bounding boxes (`[rx, ry, rw, rh]`) across all 11 vertical poster files (`day1.jpg`–`day7.jpg`, `slideboard_guide.jpg`, `kettlebell.jpeg`, `ab_crunch.jpeg`, and `sliding ab glider machine.jpeg`) based on exact poster row counts (2-row, 3-row, 4-row, and Day 7's side-by-side pairs) with zero text overlap.
+- Restored exact 7-day workout plan alignment (`v13.8.0` parity) and calibrated auto-crop coordinates across all 11 vertical poster files.
 
 ## [13.9.3] - 2026-12-14
 ### Added & Fixed

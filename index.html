@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>3-Month Feminine Sculpting & Fat Loss Plan v13.9.4</title>
+  <title>3-Month Feminine Sculpting & Fat Loss Plan v13.9.5</title>
 
   <!-- Cross-Platform PWA Meta Tags -->
   <meta name="application-name" content="3-Month Feminine Sculpting & Fat Loss Plan" />
@@ -87,7 +87,7 @@
             <h1 class="text-sm sm:text-base font-bold text-gray-800 leading-tight truncate">
               3-Month Feminine Sculpting & Fat Loss Plan
             </h1>
-            <span class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-gradient-to-r from-rose-500 to-purple-600 text-white shrink-0 shadow-2xs">v13.9.4</span>
+            <span class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-gradient-to-r from-rose-500 to-purple-600 text-white shrink-0 shadow-2xs">v13.9.5</span>
           </div>
           <p id="header-user-profile" class="text-[11px] text-gray-500 truncate">
             ปั้นหุ่นผู้หญิง ลดหน้าท้อง & ลดลำคอ • อายุ 30 ปี | 159 ซม. | 70 กก.
@@ -167,176 +167,31 @@
     </section>
 
     <!-- ========================================================= -->
-    <!-- TAB 1: WORKOUT STUDIO + REAL-TIME TIMER                   -->
+    <!-- TAB 1: WORKOUT & REAL-TIME TIMER STUDIO (DEFAULT VIEW)    -->
     <!-- ========================================================= -->
-    <section id="tab-workout" class="space-y-4">
+    <div id="tab-workout" class="space-y-4">
 
       <!-- Daily Workout Progress Bar -->
-      <div class="bg-white rounded-2xl p-3.5 border border-rose-100 shadow-xs space-y-2">
-        <div class="flex items-center justify-between gap-2">
-          <div class="flex items-center gap-1.5">
-            <span class="text-base">🔥</span>
-            <span class="text-xs font-bold text-gray-800">ความคืบหน้าการฝึกวันนี้</span>
-          </div>
-          <span id="workout-top-progress-text" class="text-xs font-extrabold text-rose-600">0% (0/4 ท่า)</span>
+      <section class="bg-white rounded-2xl p-3.5 shadow-xs border border-rose-100">
+        <div class="flex items-center justify-between text-xs mb-1.5">
+          <span class="font-bold text-gray-700">🔥 ความคืบหน้าการฝึกวันนี้</span>
+          <span id="workout-top-progress-text" class="font-extrabold text-rose-600">0% (0/3 ท่า)</span>
         </div>
-        <div class="w-full h-3 bg-rose-100 rounded-full overflow-hidden">
-          <div id="workout-top-progress-bar" class="h-full bg-gradient-to-r from-rose-500 via-pink-500 to-teal-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+        <div class="w-full h-2.5 bg-rose-100 rounded-full overflow-hidden">
+          <div id="workout-top-progress-bar" class="h-full bg-gradient-to-r from-rose-500 to-purple-600 rounded-full transition-all duration-500" style="width: 0%"></div>
         </div>
-        <div class="flex items-center justify-between text-[11px] text-gray-500">
-          <span id="workout-top-progress-cue">เริ่มต้นฝึกท่าแรกเพื่อเก็บแต้มความสำเร็จของวันนี้!</span>
-          <span id="workout-kcal-est" class="font-semibold text-teal-700">~250–350 kcal</span>
-        </div>
-      </div>
+        <p id="workout-top-progress-cue" class="text-[11px] text-gray-500 mt-1.5">
+          เริ่มต้นฝึกท่าแรกเพื่อเก็บแต้มความสำเร็จของวันนี้!
+        </p>
+      </section>
 
-      <!-- Active Workout Timer Studio -->
-      <div id="timer-studio" class="bg-gradient-to-br from-gray-900 via-gray-800 to-rose-950 text-white rounded-3xl p-4 sm:p-5 shadow-lg border border-rose-500/30">
-        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-          <div class="flex items-center gap-2 min-w-0">
-            <span id="timer-live-dot" class="w-2.5 h-2.5 rounded-full bg-rose-400 shrink-0"></span>
-            <span id="timer-status-badge" class="text-[11px] font-semibold text-rose-200 truncate">
-              พร้อมฝึก • แตะปุ่มเริ่มจับเวลา
-            </span>
-          </div>
-          <div class="flex items-center gap-1.5 shrink-0">
-            <button onclick="openAudioDiagnosticsModal()"
-              class="text-[11px] bg-indigo-500/30 hover:bg-indigo-500/50 text-indigo-100 px-2.5 py-1 rounded-full border border-indigo-400/40 font-semibold">
-              🛠️ เช็กเสียง
-            </button>
-            <button onclick="testAudioSystem()"
-              class="text-[11px] bg-white/15 active:bg-white/25 px-2.5 py-1 rounded-full border border-white/20 font-medium">
-              🔔 เทสเสียง
-            </button>
-          </div>
-        </div>
-
-        <!-- Exercise Illustration Stage -->
-        <div class="mb-3 bg-white rounded-2xl p-2.5 shadow-inner border border-rose-200/40 relative overflow-hidden">
-          <div class="flex items-center justify-between mb-1 px-1">
-            <span id="timer-rhythm-cue" class="text-[11px] font-bold text-rose-600 bg-rose-50 px-2.5 py-0.5 rounded-full">
-              ท่าฝึกตามภาพสาธิต
-            </span>
-            <span id="timer-muscle-badge" class="text-[10px] font-semibold text-teal-700 bg-teal-50 px-2 py-0.5 rounded-full">
-              โฟกัส: ปั้นก้น & ลดหน้าท้อง
-            </span>
-          </div>
-          <div id="trainer-pose-stage" class="w-full h-44 sm:h-52 flex items-center justify-center">
-            <!-- Dynamic Cropped Poster Image or Fallback Pose Vector injected here -->
-          </div>
-        </div>
-
-        <!-- Clock Circle & Exercise Details -->
-        <div class="flex items-center gap-3.5 sm:gap-5">
-          <div id="timer-clock-circle" class="w-24 h-24 shrink-0 rounded-full border-4 border-rose-400 bg-black/40 flex flex-col items-center justify-center">
-            <span id="timer-phase-label" class="text-[10px] font-semibold text-rose-300">เวลาฝึก</span>
-            <span id="timer-digits" class="text-2xl font-bold tracking-tight tabular-nums leading-none my-0.5">00:45</span>
-            <span class="text-[10px] text-gray-300">เซต <strong id="timer-set-display" class="text-white">1/3</strong></span>
-          </div>
-
-          <div class="flex-1 min-w-0">
-            <h3 id="timer-ex-title" class="text-base sm:text-lg font-bold text-white leading-snug line-clamp-2">
-              ยกสะโพกปั้นก้น (Glute Bridges)
-            </h3>
-            <div class="flex flex-wrap items-center gap-1.5 mt-1">
-              <span id="timer-hud-sets" class="px-2 py-0.5 rounded-md bg-rose-500/30 border border-rose-400/40 text-rose-100 text-[11px] font-bold">
-                🔁 3 เซต
-              </span>
-              <span id="timer-hud-reps" class="px-2 py-0.5 rounded-md bg-amber-500/30 border border-amber-400/40 text-amber-100 text-[11px] font-bold">
-                🎯 15 ครั้ง/เซต
-              </span>
-              <span id="timer-hud-duration" class="px-2 py-0.5 rounded-md bg-teal-500/30 border border-teal-400/40 text-teal-100 text-[11px] font-bold">
-                ⏱️ 45 วินาที/เซต
-              </span>
-              <span id="timer-hud-real-goal" class="hidden px-2 py-0.5 rounded-md bg-purple-500/35 border border-purple-400/50 text-purple-100 text-[11px] font-bold">
-                🏁 เป้าหมายจริง: 30–40 นาที
-              </span>
-            </div>
-
-            <!-- Dual-Mode Selector for Long Cardio / Mobility Exercises -->
-            <div id="timer-dual-mode-bar" class="hidden mt-2 flex flex-wrap items-center gap-1.5">
-              <button id="btn-mode-pacing" onclick="setExerciseTimerMode('pacing')"
-                class="px-2.5 py-1 rounded-xl text-[11px] font-bold bg-rose-500 text-white border border-rose-400 shadow-2xs transition">
-                ⚡ เช็กจังหวะ (3 รอบ × 5 นาที)
-              </button>
-              <button id="btn-mode-full" onclick="setExerciseTimerMode('full')"
-                class="px-2.5 py-1 rounded-xl text-[11px] font-bold bg-white/10 text-emerald-200 border border-emerald-400/40 hover:bg-white/20 transition">
-                ⏱️ จับเวลาจริงเต็มจำนวน (35 นาที)
-              </button>
-            </div>
-
-            <p id="timer-ex-subtitle" class="text-xs text-gray-300 mt-1.5 line-clamp-2 leading-relaxed">
-              นอนหงายชันเข่า ดันสะโพกขึ้นด้วยแรงก้น กดไหล่ติดพื้น
-            </p>
-            <div class="flex items-center gap-3 mt-1.5 text-[11px] text-gray-400">
-              <span>เป้าหมาย: <strong id="timer-target-display" class="text-white">00:45</strong></span>
-              <span>•</span>
-              <span id="timer-progress-text" class="text-rose-200">กดเริ่มจับเวลาเพื่อเริ่มต้น</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Primary Touch Controls -->
-        <div class="mt-4 space-y-2">
-          <div class="grid grid-cols-2 gap-2">
-            <button id="btn-timer-start" onclick="startOrResumeTimer()"
-              class="h-12 rounded-2xl bg-rose-500 active:bg-rose-600 text-white font-bold text-sm shadow-md transition flex items-center justify-center gap-1.5">
-              <span>▶️</span> <span id="btn-start-label">เริ่มจับเวลา</span>
-            </button>
-            <button id="btn-timer-pause" onclick="pauseTimer()"
-              class="h-12 rounded-2xl bg-amber-500 active:bg-amber-600 text-gray-900 font-bold text-sm shadow-md transition flex items-center justify-center gap-1.5">
-              <span>⏸️</span> พักชั่วคราว
-            </button>
-          </div>
-          <div class="grid grid-cols-3 gap-2">
-            <button onclick="addExtraTime(15)"
-              class="h-10 rounded-xl bg-white/10 active:bg-white/20 text-white font-semibold text-xs border border-white/15 transition">
-              +15 วินาที
-            </button>
-            <button onclick="resetCurrentTimer()"
-              class="h-10 rounded-xl bg-white/10 active:bg-white/20 text-white font-semibold text-xs border border-white/15 transition">
-              🔄 เริ่มใหม่
-            </button>
-            <button onclick="skipToNextSetOrFinish()"
-              class="h-10 rounded-xl bg-teal-500/80 active:bg-teal-600 text-white font-semibold text-xs transition">
-              ⏭️ จบเซตนี้
-            </button>
-          </div>
-        </div>
-
-        <!-- Voice & Timer Settings Bar -->
-        <div class="mt-3 pt-2.5 border-t border-white/10 flex flex-wrap items-center justify-between gap-2 text-[11px] text-gray-300">
-          <div class="flex items-center gap-3">
-            <label class="flex items-center gap-1.5 cursor-pointer">
-              <input type="checkbox" id="chk-tick-every-sec" checked class="accent-rose-500 rounded w-3.5 h-3.5" />
-              <span>เสียงติ๊กทุกวินาที</span>
-            </label>
-            <label class="flex items-center gap-1.5 cursor-pointer">
-              <input type="checkbox" id="chk-fast-demo" onchange="onToggleFastDemo()" class="accent-teal-400 rounded w-3.5 h-3.5" />
-              <span>เทสเร็ว 5 วิ</span>
-            </label>
-          </div>
-          <div class="flex items-center gap-1.5">
-            <span>เวลาพักเซต:</span>
-            <select id="sel-rest-seconds" onchange="updateRestSeconds(this.value)"
-              class="bg-white/15 text-white border border-white/20 rounded-lg px-2 py-0.5 text-[11px] font-bold">
-              <option value="15" class="text-gray-900">15 วินาที</option>
-              <option value="20" class="text-gray-900">20 วินาที</option>
-              <option value="30" selected class="text-gray-900">30 วินาที</option>
-              <option value="45" class="text-gray-900">45 วินาที</option>
-              <option value="60" class="text-gray-900">60 วินาที</option>
-            </select>
-          </div>
-        </div>
-      </div>
-
-      <!-- Active Week Selector & Home Equipment Toggles -->
-      <div class="bg-white rounded-3xl p-3.5 border border-rose-100 shadow-xs space-y-2.5">
-        <div class="flex items-center justify-between gap-2">
-          <div class="flex items-center gap-1.5">
-            <span class="text-base">📆</span>
-            <span class="text-xs font-bold text-gray-800">สัปดาห์ที่กำลังฝึก:</span>
+      <!-- Active Week Selector & 7-Day Tabs -->
+      <section class="bg-white rounded-3xl p-4 shadow-xs border border-gray-200 space-y-3">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <div class="flex items-center gap-2">
+            <label for="sel-active-week" class="text-xs font-bold text-gray-700">📆 สัปดาห์ที่:</label>
             <select id="sel-active-week" onchange="changeActiveWeek(this.value)"
-              class="px-2.5 py-1 rounded-xl border border-rose-200 bg-rose-50/70 text-rose-700 font-bold text-xs">
+              class="h-9 px-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 font-bold text-xs outline-none">
               <option value="1">สัปดาห์ที่ 1 (เดือน 1)</option>
               <option value="2">สัปดาห์ที่ 2 (เดือน 1)</option>
               <option value="3">สัปดาห์ที่ 3 (เดือน 1)</option>
@@ -351,391 +206,483 @@
               <option value="12">สัปดาห์ที่ 12 (เดือน 3)</option>
             </select>
           </div>
-          <span id="active-week-status-pill" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-teal-50 text-teal-700 border border-teal-200">
+          <span id="active-week-status-pill" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-teal-50 text-teal-700 border border-teal-200">
             สัปดาห์นี้: 0/7 วัน
           </span>
         </div>
 
-        <div class="pt-2 border-t border-gray-100 space-y-2">
-          <div class="flex items-center justify-between">
-            <span class="text-[11px] font-bold text-gray-500">🏠 อุปกรณ์เสริมที่บ้าน (แตะเปิด/ปิดเพื่อเพิ่มท่าฝึกในตาราง):</span>
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-            <!-- 1. Pilates Slide Board -->
-            <div class="flex items-center justify-between gap-2 p-2.5 rounded-2xl bg-rose-50/50 border border-rose-100">
-              <div class="min-w-0">
-                <div class="text-xs font-bold text-gray-800 flex items-center gap-1.5">
-                  <span>🎿</span> บอร์ดสไลด์พิลาทิส
-                </div>
-                <p class="text-[10px] text-gray-500 truncate">
-                  รางคู่มีแรงต้าน • เพิ่มท่าในวันที่ 1, 2, 5, 6
-                </p>
-              </div>
-              <button id="btn-toggle-slideboard" onclick="toggleSlideBoardMode()"
-                class="h-8 px-3 rounded-xl text-[11px] font-bold border transition shrink-0 bg-gray-100 text-gray-600 border-gray-300">
-                ปิดอยู่ (แตะเปิด)
-              </button>
-            </div>
-
-            <!-- 2. Kettlebell 8 kg -->
-            <div class="flex items-center justify-between gap-2 p-2.5 rounded-2xl bg-sky-50/50 border border-sky-100">
-              <div class="min-w-0">
-                <div class="text-xs font-bold text-gray-800 flex items-center gap-1.5">
-                  <span>🏋️‍♀️</span> เคตเทิลเบลล์ 8 กก.
-                </div>
-                <p class="text-[10px] text-gray-500 truncate">
-                  ปั้นก้น & เอวคอด • เพิ่มท่าในวันที่ 1, 5, 6
-                </p>
-              </div>
-              <button id="btn-toggle-kettlebell" onclick="toggleKettlebellMode()"
-                class="h-8 px-3 rounded-xl text-[11px] font-bold border transition shrink-0 bg-gray-100 text-gray-600 border-gray-300">
-                ปิดอยู่ (แตะเปิด)
-              </button>
-            </div>
-
-            <!-- 3. AB Crunch Machine -->
-            <div class="flex items-center justify-between gap-2 p-2.5 rounded-2xl bg-purple-50/50 border border-purple-100">
-              <div class="min-w-0">
-                <div class="text-xs font-bold text-gray-800 flex items-center gap-1.5">
-                  <span>🪑</span> เครื่องซิตอัพ AB Crunch
-                </div>
-                <p class="text-[10px] text-gray-500 truncate">
-                  ซิตอัพมีสปริงพยุงคอ • เพิ่มท่าในวันที่ 2, 3, 6
-                </p>
-              </div>
-              <button id="btn-toggle-abcrunch" onclick="toggleAbCrunchMode()"
-                class="h-8 px-3 rounded-xl text-[11px] font-bold border transition shrink-0 bg-gray-100 text-gray-600 border-gray-300">
-                ปิดอยู่ (แตะเปิด)
-              </button>
-            </div>
-
-            <!-- 4. Sliding Ab Glider Machine -->
-            <div class="flex items-center justify-between gap-2 p-2.5 rounded-2xl bg-pink-50/50 border border-pink-100">
-              <div class="min-w-0">
-                <div class="text-xs font-bold text-gray-800 flex items-center gap-1.5">
-                  <span>🛷</span> เครื่องไถหน้าท้องและขา
-                </div>
-                <p class="text-[10px] text-gray-500 truncate">
-                  ไถระยะสั้นเซฟหลัง • เพิ่มท่าในวันที่ 2, 4, 6
-                </p>
-              </div>
-              <button id="btn-toggle-abglider" onclick="toggleAbGliderMode()"
-                class="h-8 px-3 rounded-xl text-[11px] font-bold border transition shrink-0 bg-gray-100 text-gray-600 border-gray-300">
-                ปิดอยู่ (แตะเปิด)
-              </button>
-            </div>
-          </div>
+        <!-- Horizontal 7-Day Selector -->
+        <div id="day-tabs-container" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+          <!-- Rendered by JS -->
         </div>
-      </div>
 
-      <!-- Pilates Slide Board Form Rules Banner (Shown when enabled) -->
-      <div id="slideboard-guide-banner" class="hidden rounded-2xl p-3 bg-teal-50/90 border border-teal-200 text-xs text-teal-900 space-y-1">
-        <div class="font-bold flex items-center justify-between">
-          <span>🎿 คำแนะนำการใช้อุปกรณ์บอร์ดสไลด์พิลาทิส (ปั้นหุ่นผู้หญิง MTF)</span>
-          <span class="text-[10px] px-2 py-0.5 rounded-full bg-teal-600 text-white font-bold">เปิดใช้งานแล้ว</span>
-        </div>
-        <p class="text-[11px] text-teal-800 leading-relaxed">
-          <strong>กฎเหล็ก:</strong> กดหัวไหล่ลงห่างจากใบหูเสมอ ปล่อยลำคอให้ผ่อนคลาย ใช้แรงดึงจาก <strong>ต้นขาด้านใน กล้ามเนื้อก้น และหน้าท้องส่วนลึก</strong> แทนการเกร็งบ่าหรือหัวไหล่
-        </p>
-      </div>
-
-      <!-- 7-Day Horizontal Scroll Selector -->
-      <div class="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar" id="day-tabs-container">
-        <!-- Injected by JS -->
-      </div>
-
-      <!-- Day Summary & Exercise Cards -->
-      <div class="bg-white rounded-3xl p-4 sm:p-5 shadow-xs border border-gray-100 space-y-4">
-        <div class="space-y-2 border-b border-gray-100 pb-3">
-          <div class="flex items-center justify-between">
+        <!-- Selected Day Header -->
+        <div class="pt-1 border-t border-gray-100">
+          <div class="flex items-center justify-between gap-2 mb-1">
             <span id="day-focus-tag" class="text-xs font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-700">
               วันที่ 1
             </span>
-            <span id="day-completion-badge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-gray-100 text-gray-700">
-              สำเร็จ 0/4 ท่า
+            <span id="day-completion-badge" class="text-xs font-bold text-teal-700">
+              สำเร็จ 0/3 ท่า
             </span>
           </div>
           <h2 id="day-title" class="text-base sm:text-lg font-bold text-gray-800 leading-snug">
-            ปั้นก้นกลมกลึง & หน้าท้องแบนราบ (Glute & Core Sculpt)
+            ปั้นก้นกลมกลึง & หน้าท้องแบนราบ
           </h2>
-          <p id="day-desc" class="text-xs text-gray-500 leading-relaxed">
+          <p id="day-desc" class="text-xs text-gray-600 mt-0.5 leading-relaxed">
             เน้นกระตุ้นกล้ามเนื้อสะโพกและหน้าท้องส่วนลึก โดยไม่เกร็งกล้ามเนื้อบ่าและคอ
           </p>
-          <button id="btn-mark-entire-day" onclick="markEntireDayComplete()"
-            class="w-full h-11 rounded-xl bg-teal-600 active:bg-teal-700 text-white text-xs font-bold shadow-xs transition flex items-center justify-center gap-1.5">
-            <span>✅</span> บันทึกว่าฝึกครบทั้งวันแล้ว
+        </div>
+      </section>
+
+      <!-- Home Equipment Modes (4 Toggleable Devices) -->
+      <section class="bg-white rounded-3xl p-4 shadow-xs border border-gray-200 space-y-2.5">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-bold text-gray-800">🏠 อุปกรณ์เสริมที่บ้าน (เปิด/ปิดตามอุปกรณ์ที่มี)</span>
+          <span class="text-[10px] text-gray-400">เพิ่มท่าอัตโนมัติในวันที่เกี่ยวข้อง</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <!-- 1. Pilates Slide Board -->
+          <div class="p-2.5 rounded-2xl border border-rose-100 bg-rose-50/30 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="text-xs font-bold text-gray-800 truncate">🎿 บอร์ดสไลด์พิลาทิส</div>
+              <div class="text-[10px] text-gray-500 truncate">เพิ่มในวันที่ 1, 2, 5, 6</div>
+            </div>
+            <button id="btn-toggle-slideboard" onclick="toggleSlideBoardMode()"
+              class="h-8 px-3 rounded-xl text-[11px] font-bold border transition shrink-0 bg-gray-100 text-gray-600 border-gray-300">
+              ปิดอยู่ (แตะเปิด)
+            </button>
+          </div>
+
+          <!-- 2. Kettlebell 8 kg -->
+          <div class="p-2.5 rounded-2xl border border-sky-100 bg-sky-50/30 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="text-xs font-bold text-gray-800 truncate">🏋️‍♀️ เคตเทิลเบลล์ 8 กก.</div>
+              <div class="text-[10px] text-gray-500 truncate">เพิ่มในวันที่ 1, 5, 6</div>
+            </div>
+            <button id="btn-toggle-kettlebell" onclick="toggleKettlebellMode()"
+              class="h-8 px-3 rounded-xl text-[11px] font-bold border transition shrink-0 bg-gray-100 text-gray-600 border-gray-300">
+              ปิดอยู่ (แตะเปิด)
+            </button>
+          </div>
+
+          <!-- 3. AB Crunch Machine -->
+          <div class="p-2.5 rounded-2xl border border-purple-100 bg-purple-50/30 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="text-xs font-bold text-gray-800 truncate">🪑 เครื่องซิตอัพ AB Crunch</div>
+              <div class="text-[10px] text-gray-500 truncate">เพิ่มในวันที่ 2, 3, 6</div>
+            </div>
+            <button id="btn-toggle-abcrunch" onclick="toggleAbCrunchMode()"
+              class="h-8 px-3 rounded-xl text-[11px] font-bold border transition shrink-0 bg-gray-100 text-gray-600 border-gray-300">
+              ปิดอยู่ (แตะเปิด)
+            </button>
+          </div>
+
+          <!-- 4. Sliding Ab Glider -->
+          <div class="p-2.5 rounded-2xl border border-pink-100 bg-pink-50/30 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="text-xs font-bold text-gray-800 truncate">🛷 เครื่องไถหน้าท้องและขา</div>
+              <div class="text-[10px] text-gray-500 truncate">เพิ่มในวันที่ 2, 4, 6</div>
+            </div>
+            <button id="btn-toggle-abglider" onclick="toggleAbGliderMode()"
+              class="h-8 px-3 rounded-xl text-[11px] font-bold border transition shrink-0 bg-gray-100 text-gray-600 border-gray-300">
+              ปิดอยู่ (แตะเปิด)
+            </button>
+          </div>
+        </div>
+
+        <!-- Slide Board Form Tip Banner -->
+        <div id="slideboard-guide-banner" class="hidden p-2.5 rounded-xl bg-rose-50 border border-rose-200 text-[11px] text-rose-800 leading-relaxed">
+          <strong>💡 ทริคบอร์ดสไลด์พิลาทิส (MTF):</strong> กดหัวไหล่ลงห่างใบหู ใช้แรงบีบต้นขาด้านในและหน้าท้องส่วนล่างดึงแป้นสไลด์กลับ
+        </div>
+      </section>
+
+      <!-- Real-Time Workout Timer Studio -->
+      <section id="timer-studio" class="bg-gradient-to-br from-gray-900 via-slate-900 to-rose-950 text-white rounded-3xl p-4 sm:p-5 shadow-lg space-y-3.5 border border-rose-900/40">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-2 min-w-0">
+            <span id="timer-live-dot" class="w-2.5 h-2.5 rounded-full bg-rose-400 shrink-0"></span>
+            <span id="timer-status-badge" class="text-[11px] font-semibold text-rose-200 truncate">
+              พร้อมฝึก • แตะปุ่มเริ่มจับเวลา
+            </span>
+          </div>
+          <button onclick="openAudioDiagnosticsModal()"
+            class="px-2.5 py-1 rounded-xl bg-white/10 hover:bg-white/20 text-[10px] font-bold text-rose-100 border border-white/15 shrink-0">
+            🔔 เช็กเสียงโค้ช
           </button>
         </div>
 
-        <!-- Exercise Cards Grid -->
-        <div id="exercise-list-container" class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-          <!-- Injected by JS -->
-        </div>
-      </div>
-    </section>
-
-    <!-- ========================================================= -->
-    <!-- TAB 2: PROGRESS DASHBOARD & 84-DAY TRACKER                -->
-    <!-- ========================================================= -->
-    <section id="tab-dashboard" class="hidden space-y-4">
-
-      <!-- 3-Month Challenge Overall Progress Bar -->
-      <div class="bg-white rounded-2xl p-3.5 border border-purple-100 shadow-xs space-y-2">
-        <div class="flex items-center justify-between gap-2">
-          <div class="flex items-center gap-1.5">
-            <span class="text-base">🏆</span>
-            <span class="text-xs font-bold text-gray-800">ความคืบหน้าภารกิจ 3 เดือน (84 วัน)</span>
-          </div>
-          <span id="dashboard-top-progress-text" class="text-xs font-extrabold text-purple-600">0% (0/84 วัน)</span>
-        </div>
-        <div class="w-full h-3 bg-purple-100 rounded-full overflow-hidden">
-          <div id="dashboard-top-progress-bar" class="h-full bg-gradient-to-r from-purple-500 via-rose-500 to-teal-500 rounded-full transition-all duration-500" style="width: 0%"></div>
-        </div>
-        <div class="flex items-center justify-between text-[11px] text-gray-500">
-          <span id="dashboard-top-progress-cue">เริ่มต้นเช็คอินวันแรกของคุณ! ความสม่ำเสมอคือกุญแจสำคัญ</span>
-          <span id="dashboard-bmi-badge" class="font-semibold text-gray-600">BMI เริ่มต้น: 27.7</span>
-        </div>
-      </div>
-
-      <!-- KPI Summary Cards -->
-      <div class="grid grid-cols-2 gap-2.5">
-        <div class="bg-white p-3.5 rounded-2xl border border-rose-100 shadow-xs">
-          <span class="text-[11px] font-medium text-gray-400">ความสำเร็จ 3 เดือน</span>
-          <div class="text-xl font-bold text-rose-600 mt-0.5" id="kpi-challenge-pct">0%</div>
-          <div class="text-[11px] text-gray-500 mt-0.5" id="kpi-days-done">ฝึกสำเร็จ 0 / 84 วัน</div>
-        </div>
-        <div class="bg-white p-3.5 rounded-2xl border border-teal-100 shadow-xs">
-          <span class="text-[11px] font-medium text-gray-400">น้ำหนักปัจจุบัน</span>
-          <div class="text-xl font-bold text-teal-600 mt-0.5"><span id="kpi-current-weight">70.0</span> <span class="text-xs font-normal">กก.</span></div>
-          <div class="text-[11px] text-gray-500 mt-0.5" id="kpi-weight-diff">เริ่มต้น 70.0 กก.</div>
-        </div>
-        <div class="bg-white p-3.5 rounded-2xl border border-purple-100 shadow-xs">
-          <span class="text-[11px] font-medium text-gray-400">รอบเอว / รอบสะโพก</span>
-          <div class="text-lg font-bold text-purple-600 mt-0.5">
-            <span id="kpi-waist">--</span> / <span id="kpi-hip">--</span> <span class="text-xs font-normal">ซม.</span>
-          </div>
-          <div class="text-[11px] text-gray-500 mt-0.5" id="kpi-whr-ratio">สัดส่วนเอว/สะโพก: --</div>
-        </div>
-        <div class="bg-white p-3.5 rounded-2xl border border-amber-100 shadow-xs">
-          <span class="text-[11px] font-medium text-gray-400">รอบลำคอ (Neck Line)</span>
-          <div class="text-xl font-bold text-amber-600 mt-0.5"><span id="kpi-neck">--</span> <span class="text-xs font-normal">ซม.</span></div>
-          <div class="text-[11px] text-gray-500 mt-0.5">เป้าหมาย: คอเรียวระหง</div>
-        </div>
-      </div>
-
-      <!-- Weight & Body Measurements Logger + Chart -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
-        <div class="lg:col-span-5 bg-white rounded-3xl p-4 sm:p-5 border border-gray-100 shadow-xs space-y-3">
-          <h3 class="text-sm sm:text-base font-bold text-gray-800 flex items-center gap-2">
-            <span>📏</span> บันทึกน้ำหนักและสัดส่วนรายสัปดาห์
-          </h3>
-          <form id="measurement-form" onsubmit="saveMeasurement(event)" class="space-y-3">
-            <div class="grid grid-cols-2 gap-2.5">
-              <div>
-                <label class="block text-xs font-semibold text-gray-600 mb-1">สัปดาห์ที่</label>
-                <select id="inp-week" class="w-full h-11 rounded-xl border border-gray-200 px-3 text-sm bg-gray-50">
-                  <option value="0">เริ่มต้น (สัปดาห์ 0)</option>
-                  <option value="1">สัปดาห์ที่ 1</option>
-                  <option value="2">สัปดาห์ที่ 2</option>
-                  <option value="3">สัปดาห์ที่ 3</option>
-                  <option value="4">สัปดาห์ที่ 4 (ครบ 1 เดือน)</option>
-                  <option value="5">สัปดาห์ที่ 5</option>
-                  <option value="6">สัปดาห์ที่ 6</option>
-                  <option value="7">สัปดาห์ที่ 7</option>
-                  <option value="8">สัปดาห์ที่ 8 (ครบ 2 เดือน)</option>
-                  <option value="9">สัปดาห์ที่ 9</option>
-                  <option value="10">สัปดาห์ที่ 10</option>
-                  <option value="11">สัปดาห์ที่ 11</option>
-                  <option value="12">สัปดาห์ที่ 12 (ครบ 3 เดือน)</option>
-                </select>
-              </div>
-              <div>
-                <label class="block text-xs font-semibold text-gray-600 mb-1">น้ำหนัก (กก.)</label>
-                <input type="number" step="0.1" id="inp-weight" required placeholder="เช่น 69.2"
-                  class="w-full h-11 rounded-xl border border-gray-200 px-3 text-sm" />
-              </div>
+        <!-- Visual Pose Stage + Clock Row -->
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
+          <!-- Pose Preview -->
+          <div class="sm:col-span-5 bg-white rounded-2xl p-2 h-40 flex items-center justify-center relative overflow-hidden">
+            <div id="trainer-pose-stage" class="w-full h-full flex items-center justify-center">
+              <!-- Pose SVG or Cropped Photo rendered by JS -->
             </div>
-
-            <div class="grid grid-cols-3 gap-2">
-              <div>
-                <label class="block text-xs font-semibold text-gray-600 mb-1">เอว (ซม.)</label>
-                <input type="number" step="0.1" id="inp-waist" placeholder="ซม."
-                  class="w-full h-11 rounded-xl border border-gray-200 px-2.5 text-sm" />
-              </div>
-              <div>
-                <label class="block text-xs font-semibold text-gray-600 mb-1">สะโพก (ซม.)</label>
-                <input type="number" step="0.1" id="inp-hip" placeholder="ซม."
-                  class="w-full h-11 rounded-xl border border-gray-200 px-2.5 text-sm" />
-              </div>
-              <div>
-                <label class="block text-xs font-semibold text-gray-600 mb-1">รอบคอ (ซม.)</label>
-                <input type="number" step="0.1" id="inp-neck" placeholder="ซม."
-                  class="w-full h-11 rounded-xl border border-gray-200 px-2.5 text-sm" />
-              </div>
-            </div>
-
-            <button type="submit"
-              class="w-full h-12 rounded-2xl bg-teal-600 active:bg-teal-700 text-white font-bold text-sm shadow-xs transition">
-              💾 บันทึกข้อมูลสัดส่วน
-            </button>
-          </form>
-        </div>
-
-        <div class="lg:col-span-7 bg-white rounded-3xl p-4 sm:p-5 border border-gray-100 shadow-xs flex flex-col justify-between space-y-3">
-          <div class="flex items-center justify-between">
-            <h3 class="text-sm sm:text-base font-bold text-gray-800">📈 กราฟแนวโน้มน้ำหนัก (3 เดือน)</h3>
-            <span class="text-xs text-gray-400">อัปเดตอัตโนมัติ</span>
+            <span id="timer-muscle-badge" class="absolute top-1.5 left-1.5 text-[9px] font-bold px-2 py-0.5 rounded-full bg-rose-600/90 text-white">
+              โฟกัส: ปั้นก้นกลมกลึง
+            </span>
           </div>
-          <div class="w-full h-44 bg-gray-50 rounded-2xl p-2 border border-gray-100 relative">
-            <canvas id="progress-chart" class="w-full h-full"></canvas>
-          </div>
-          <div class="overflow-x-auto max-h-40 border border-gray-100 rounded-xl">
-            <table class="w-full text-left text-xs">
-              <thead class="bg-gray-50 text-gray-500 border-b border-gray-100">
-                <tr>
-                  <th class="py-2 px-3">สัปดาห์</th>
-                  <th class="py-2 px-3">น้ำหนัก</th>
-                  <th class="py-2 px-3">เอว</th>
-                  <th class="py-2 px-3">สะโพก</th>
-                  <th class="py-2 px-3">รอบคอ</th>
-                  <th class="py-2 px-3"></th>
-                </tr>
-              </thead>
-              <tbody id="measurement-table-body" class="divide-y divide-gray-100">
-                <!-- Injected by JS -->
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </div>
 
-      <!-- 3-Month (12-Week / 84-Day) Interactive Checklist + 3-Layer Data Protection Vault -->
-      <div class="bg-white rounded-3xl p-4 sm:p-5 border border-gray-100 shadow-xs space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h3 class="text-sm sm:text-base font-bold text-gray-800">🗓️ ตารางเช็คอินความสำเร็จ 12 สัปดาห์ (84 วัน)</h3>
-            <p class="text-xs text-gray-500">แตะที่หมายเลขวัน (1–7) เพื่อบันทึกว่าคุณฝึกสำเร็จในวันนั้นแล้ว</p>
-          </div>
-          <span id="vault-status-badge" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-50 text-emerald-700 border border-emerald-200">
-            🛡️ ระบบป้องกันข้อมูล 3 ชั้น: พร้อมใช้งาน
-          </span>
-        </div>
-
-        <div id="challenge-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-          <!-- 12 Weeks injected by JS -->
-        </div>
-
-        <!-- 3-Layer Backup & Restore Vault Card -->
-        <div class="p-4 rounded-2xl bg-gradient-to-r from-slate-50 to-rose-50/50 border border-rose-200/70 space-y-3">
-          <div class="flex items-start justify-between gap-2">
+          <!-- Exercise Info & Circular Clock -->
+          <div class="sm:col-span-7 flex flex-col justify-between space-y-2.5">
             <div>
-              <h4 class="text-xs sm:text-sm font-bold text-gray-800 flex items-center gap-1.5">
-                <span>🔐</span> ตู้นิรภัยสำรองข้อมูล & ย้ายเครื่อง (ป้องกันข้อมูลหาย 100%)
-              </h4>
-              <p class="text-[11px] text-gray-600 mt-0.5 leading-relaxed">
-                ระบบบันทึกข้อมูลซ้ำ 2 ชั้นอัตโนมัติ (LocalStorage + IndexedDB) และสามารถส่งออกเป็นไฟล์ <code>.json</code> หรือคัดลอกรหัสสำรองสั้นๆ เก็บไว้ในแอป Note / LINE ได้ทันที
+              <div id="timer-rhythm-cue" class="text-[11px] font-semibold text-amber-300">
+                ขึ้น 1 วิ • ค้างบีบก้น 2 วิ • ลงช้า 2 วิ
+              </div>
+              <h3 id="timer-ex-title" class="text-base font-bold text-white leading-snug mt-0.5">
+                ยกสะโพกปั้นก้น (Glute Bridges)
+              </h3>
+              <p id="timer-ex-subtitle" class="text-[11px] text-gray-300 mt-1 line-clamp-2 leading-relaxed">
+                นอนหงายชันเข่า ดันส้นเท้าขึ้นบีบก้นค้างไว้ 2 วินาที กดหัวไหล่ติดพื้น ปล่อยคอสบายๆ
               </p>
             </div>
-          </div>
 
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-            <button onclick="exportProgressData()"
-              class="h-10 px-3 rounded-xl bg-white active:scale-95 text-gray-800 text-xs font-bold border border-gray-300 shadow-2xs flex items-center justify-center gap-1.5">
-              <span>⬇️</span> โหลดไฟล์ .JSON
-            </button>
-            <label class="h-10 px-3 rounded-xl bg-white active:scale-95 text-teal-700 text-xs font-bold border border-teal-300 shadow-2xs cursor-pointer flex items-center justify-center gap-1.5">
-              <span>⬆️</span> นำเข้าไฟล์ .JSON
-              <input type="file" accept=".json" onchange="importProgressData(event)" class="hidden" />
-            </label>
-            <button onclick="copyBackupCodeToClipboard()"
-              class="h-10 px-3 rounded-xl bg-rose-500 active:scale-95 text-white text-xs font-bold shadow-2xs flex items-center justify-center gap-1.5">
-              <span>📋</span> คัดลอกรหัสสำรอง
-            </button>
-            <button onclick="openRestoreCodeModal()"
-              class="h-10 px-3 rounded-xl bg-purple-600 active:scale-95 text-white text-xs font-bold shadow-2xs flex items-center justify-center gap-1.5">
-              <span>🔑</span> วางรหัสกู้คืน
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
+            <!-- Dual Mode Switcher Bar (Shown for Cardio Walk) -->
+            <div id="timer-dual-mode-bar" class="hidden flex flex-wrap gap-1.5">
+              <button id="btn-mode-pacing" onclick="setExerciseTimerMode('pacing')"
+                class="px-2.5 py-1 rounded-xl text-[11px] font-bold bg-rose-500 text-white border border-rose-400">
+                ⚡ เช็กจังหวะ
+              </button>
+              <button id="btn-mode-full" onclick="setExerciseTimerMode('full')"
+                class="px-2.5 py-1 rounded-xl text-[11px] font-bold bg-white/10 text-emerald-200 border border-emerald-400/40">
+                ⏱️ จับเวลาจริงเต็มจำนวน
+              </button>
+            </div>
 
-    <!-- ========================================================= -->
-    <!-- TAB 3: NUTRITION & HYDRATION PLANNER                      -->
-    <!-- ========================================================= -->
-    <section id="tab-nutrition" class="hidden space-y-4">
+            <div class="flex items-center gap-3">
+              <div id="timer-clock-circle"
+                class="w-24 h-24 shrink-0 rounded-full border-4 border-rose-400 bg-black/40 flex flex-col items-center justify-center">
+                <span id="timer-phase-label" class="text-[10px] font-semibold text-rose-300">เวลาฝึก</span>
+                <span id="timer-digits" class="text-2xl font-extrabold tracking-tight text-white">00:45</span>
+                <span class="text-[10px] text-gray-300">เซต <strong id="timer-set-display" class="text-white">1/3</strong></span>
+              </div>
 
-      <!-- Daily Nutrition & Hydration Progress Bar -->
-      <div class="bg-white rounded-2xl p-3.5 border border-teal-100 shadow-xs space-y-2">
-        <div class="flex items-center justify-between gap-2">
-          <div class="flex items-center gap-1.5">
-            <span class="text-base">🥗</span>
-            <span class="text-xs font-bold text-gray-800">ความคืบหน้าโภชนาการ & การดื่มน้ำวันนี้</span>
-          </div>
-          <span id="nutrition-top-progress-text" class="text-xs font-extrabold text-teal-600">0% (ทาน 0/4 มื้อ)</span>
-        </div>
-        <div class="w-full h-3 bg-teal-100 rounded-full overflow-hidden">
-          <div id="nutrition-top-progress-bar" class="h-full bg-gradient-to-r from-teal-500 via-emerald-500 to-rose-400 rounded-full transition-all duration-500" style="width: 0%"></div>
-        </div>
-        <div class="flex items-center justify-between text-[11px] text-gray-500">
-          <span id="nutrition-top-progress-cue">ทานครบ 4 มื้อ + ดื่มน้ำ 10 แก้ว เพื่อลดบวมน้ำและเร่งเผาผลาญไขมัน</span>
-          <span id="nutrition-target-kcal-badge" class="font-semibold text-rose-600">เป้า ~1,450 kcal</span>
-        </div>
-      </div>
-
-      <div class="bg-white rounded-3xl p-4 sm:p-5 border border-gray-100 shadow-xs space-y-4">
-        <div class="flex flex-wrap items-center justify-between gap-2 border-b border-gray-100 pb-3">
-          <div>
-            <h2 class="text-base sm:text-lg font-bold text-gray-800">🥗 แผนโภชนาการลดหน้าท้อง & ลดบวมน้ำ</h2>
-            <p id="nutrition-personalized-subtitle" class="text-xs text-gray-500">พลังงานเป้าหมาย ~1,400–1,500 kcal/วัน • โปรตีน ~85–100 กรัม/วัน</p>
-          </div>
-          <span id="meal-total-kcal-badge" class="px-3 py-1 rounded-full bg-rose-50 text-rose-700 text-xs font-bold border border-rose-200">
-            รวมชุดนี้ ~1,460 kcal
-          </span>
-        </div>
-
-        <!-- Daily Meal Randomizer & Lock Control Bar -->
-        <div id="meal-lock-control-box" class="p-3 rounded-2xl bg-amber-50/80 border border-amber-200 space-y-2">
-          <!-- Injected by JS -->
-        </div>
-
-        <!-- Water Intake Tracker -->
-        <div class="bg-sky-50/70 rounded-2xl p-3.5 border border-sky-100 flex items-center justify-between gap-3">
-          <div>
-            <div class="text-xs font-bold text-sky-900">💧 ดื่มน้ำลดบวมน้ำ (เป้าหมาย <span id="water-target-glasses">10</span> แก้ว)</div>
-            <div class="text-xs text-sky-700 mt-0.5">
-              ดื่มแล้ว <strong id="water-glasses" class="text-base">0</strong> แก้ว (<span id="water-liters">0.00 ลิตร</span>)
+              <div class="flex-1 space-y-1 text-[11px]">
+                <div class="flex flex-wrap gap-1">
+                  <span id="timer-hud-sets" class="px-2 py-0.5 rounded-lg bg-white/10 text-rose-100 font-semibold">🔁 3 เซต</span>
+                  <span id="timer-hud-reps" class="px-2 py-0.5 rounded-lg bg-white/10 text-amber-200 font-semibold">🎯 15 ครั้ง</span>
+                  <span id="timer-hud-duration" class="px-2 py-0.5 rounded-lg bg-white/10 text-teal-200 font-semibold">⏱️ 45 วิ</span>
+                  <span id="timer-hud-real-goal" class="hidden px-2 py-0.5 rounded-lg bg-emerald-500/20 text-emerald-200 font-semibold"></span>
+                </div>
+                <div class="text-gray-300">เป้าหมาย/เซต: <strong id="timer-target-display" class="text-white">00:45</strong></div>
+                <div id="timer-progress-text" class="text-rose-300 font-semibold">กดเริ่มจับเวลาเพื่อเริ่มต้น</div>
+              </div>
             </div>
           </div>
-          <div class="flex items-center gap-2">
-            <button onclick="updateWater(-1)" class="w-11 h-11 rounded-xl bg-white border border-sky-200 font-bold text-sky-700 active:scale-95 text-base">-</button>
-            <button onclick="updateWater(1)" class="h-11 px-3.5 rounded-xl bg-sky-600 text-white font-bold text-xs active:scale-95 shadow-xs">+ 1 แก้ว</button>
+        </div>
+
+        <!-- Timer Action Controls -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1">
+          <button onclick="startOrResumeTimer()"
+            class="col-span-2 sm:col-span-2 h-12 rounded-2xl bg-gradient-to-r from-rose-500 to-pink-600 active:scale-[0.98] text-white font-bold text-sm shadow-md flex items-center justify-center gap-1.5 transition">
+            <span>▶️</span> <span id="btn-start-label">เริ่มจับเวลา</span>
+          </button>
+          <button onclick="pauseTimer()"
+            class="h-12 rounded-2xl bg-white/15 hover:bg-white/25 active:scale-[0.98] text-white font-bold text-xs flex items-center justify-center gap-1 transition">
+            <span>⏸️</span> หยุดชั่วคราว
+          </button>
+          <button onclick="skipToNextSetOrFinish()"
+            class="h-12 rounded-2xl bg-teal-600/80 hover:bg-teal-600 active:scale-[0.98] text-white font-bold text-xs flex items-center justify-center gap-1 transition">
+            <span>⏭️</span> จบเซตนี้
+          </button>
+        </div>
+
+        <!-- Extra Fine Controls -->
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-white/10 text-[11px] text-gray-300">
+          <div class="flex items-center gap-1.5">
+            <button onclick="resetCurrentTimer()" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white font-semibold">
+              🔄 รีเซ็ต
+            </button>
+            <button onclick="addExtraTime(15)" class="px-2.5 py-1 rounded-lg bg-white/10 hover:bg-white/20 text-white font-semibold">
+              +15 วิ
+            </button>
+            <select id="sel-rest-seconds" onchange="updateRestSeconds(this.value)" title="เวลาพักระหว่างเซต"
+              class="h-7 px-2 rounded-lg bg-white/10 text-white border border-white/15 outline-none">
+              <option value="15" class="text-gray-900">พัก 15 วิ</option>
+              <option value="30" selected class="text-gray-900">พัก 30 วิ</option>
+              <option value="45" class="text-gray-900">พัก 45 วิ</option>
+              <option value="60" class="text-gray-900">พัก 60 วิ</option>
+            </select>
+          </div>
+
+          <div class="flex items-center gap-3">
+            <label class="flex items-center gap-1 cursor-pointer">
+              <input id="chk-tick-every-sec" type="checkbox" checked class="accent-rose-500" />
+              <span>เสียงติ๊ก</span>
+            </label>
+            <label class="flex items-center gap-1 cursor-pointer">
+              <input id="chk-fast-demo" type="checkbox" onchange="onToggleFastDemo()" class="accent-amber-400" />
+              <span class="text-amber-300">เทส 5 วิ</span>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- Exercise Cards Grid -->
+      <section class="space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-bold text-gray-800">📋 รายการท่าฝึกประจำวัน (แตะที่รูปเพื่อจับเวลา)</h3>
+        </div>
+        <div id="exercise-list-container" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <!-- Rendered by JS -->
+        </div>
+      </section>
+
+      <!-- Mark Entire Day Complete Button -->
+      <section class="pt-1">
+        <button id="btn-mark-entire-day" onclick="markEntireDayComplete()"
+          class="w-full h-11 rounded-xl bg-teal-600 active:bg-teal-700 text-white text-xs font-bold shadow-xs transition flex items-center justify-center gap-1.5">
+          <span>✅</span> บันทึกว่าฝึกครบทั้งวันแล้ว
+        </button>
+      </section>
+
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- TAB 2: PROGRESS DASHBOARD, MEASUREMENTS & 84-DAY GRID     -->
+    <!-- ========================================================= -->
+    <div id="tab-dashboard" class="hidden space-y-4">
+
+      <!-- 84-Day Overall Progress Bar -->
+      <section class="bg-white rounded-2xl p-3.5 shadow-xs border border-rose-100">
+        <div class="flex items-center justify-between text-xs mb-1.5">
+          <span class="font-bold text-gray-700">🏆 ความสำเร็จภารกิจ 3 เดือน (84 วัน)</span>
+          <span id="dashboard-top-progress-text" class="font-extrabold text-rose-600">0% (0/84 วัน)</span>
+        </div>
+        <div class="w-full h-2.5 bg-rose-100 rounded-full overflow-hidden">
+          <div id="dashboard-top-progress-bar" class="h-full bg-gradient-to-r from-rose-500 to-teal-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+        </div>
+        <p id="dashboard-top-progress-cue" class="text-[11px] text-gray-500 mt-1.5">
+          เริ่มต้นเช็คอินวันแรกของคุณ! ความสม่ำเสมอคือกุญแจสำคัญ
+        </p>
+      </section>
+
+      <!-- KPI Summary Cards -->
+      <section class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+        <div class="bg-white rounded-2xl p-3.5 border border-rose-100 shadow-xs">
+          <div class="text-[11px] font-semibold text-gray-500">ความสำเร็จ 84 วัน</div>
+          <div id="kpi-challenge-pct" class="text-2xl font-extrabold text-rose-600 mt-0.5">0%</div>
+          <div id="kpi-days-done" class="text-[11px] text-gray-600 mt-0.5">ฝึกสำเร็จ 0 / 84 วัน</div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-3.5 border border-teal-100 shadow-xs">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-semibold text-gray-500">น้ำหนักปัจจุบัน</span>
+            <span id="dashboard-bmi-badge" class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-teal-50 text-teal-700">BMI: 27.7</span>
+          </div>
+          <div class="text-2xl font-extrabold text-teal-700 mt-0.5"><span id="kpi-current-weight">70.0</span> <span class="text-xs font-semibold">กก.</span></div>
+          <div id="kpi-weight-diff" class="text-[11px] text-gray-600 mt-0.5">เริ่มต้น 70.0 กก.</div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-3.5 border border-purple-100 shadow-xs">
+          <div class="text-[11px] font-semibold text-gray-500">เอว / สะโพก (ซม.)</div>
+          <div class="text-xl font-extrabold text-purple-700 mt-0.5"><span id="kpi-waist">--</span> / <span id="kpi-hip">--</span></div>
+          <div id="kpi-whr-ratio" class="text-[11px] text-gray-600 mt-0.5">สัดส่วนเอว/สะโพก: --</div>
+        </div>
+
+        <div class="bg-white rounded-2xl p-3.5 border border-amber-100 shadow-xs">
+          <div class="text-[11px] font-semibold text-gray-500">รอบลำคอ (ซม.)</div>
+          <div class="text-2xl font-extrabold text-amber-700 mt-0.5"><span id="kpi-neck">--</span> <span class="text-xs font-semibold">ซม.</span></div>
+          <div class="text-[11px] text-gray-600 mt-0.5">เป้าหมาย: คอเรียวระหง</div>
+        </div>
+      </section>
+
+      <!-- Weight Trend Chart -->
+      <section class="bg-white rounded-3xl p-4 shadow-xs border border-gray-200 space-y-2">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-bold text-gray-800">📈 กราฟแนวโน้มน้ำหนัก (12 สัปดาห์)</h3>
+          <span class="text-[11px] text-gray-400">หน่วย: กิโลกรัม</span>
+        </div>
+        <div class="w-full h-44">
+          <canvas id="progress-chart" class="w-full h-full"></canvas>
+        </div>
+      </section>
+
+      <!-- Weekly Measurement Form & History Table -->
+      <section class="bg-white rounded-3xl p-4 shadow-xs border border-gray-200 space-y-3">
+        <h3 class="text-sm font-bold text-gray-800">📏 บันทึกน้ำหนัก & สัดส่วนรายสัปดาห์</h3>
+        <form onsubmit="saveMeasurement(event)" class="grid grid-cols-2 sm:grid-cols-6 gap-2">
+          <select id="inp-week" required class="h-10 px-2.5 rounded-xl border border-gray-300 text-xs font-semibold bg-gray-50">
+            <option value="1">สัปดาห์ที่ 1</option>
+            <option value="2">สัปดาห์ที่ 2</option>
+            <option value="3">สัปดาห์ที่ 3</option>
+            <option value="4">สัปดาห์ที่ 4</option>
+            <option value="5">สัปดาห์ที่ 5</option>
+            <option value="6">สัปดาห์ที่ 6</option>
+            <option value="7">สัปดาห์ที่ 7</option>
+            <option value="8">สัปดาห์ที่ 8</option>
+            <option value="9">สัปดาห์ที่ 9</option>
+            <option value="10">สัปดาห์ที่ 10</option>
+            <option value="11">สัปดาห์ที่ 11</option>
+            <option value="12">สัปดาห์ที่ 12</option>
+          </select>
+          <input id="inp-weight" type="number" step="0.1" required placeholder="น้ำหนัก (กก.) *" class="h-10 px-3 rounded-xl border border-gray-300 text-xs" />
+          <input id="inp-waist" type="number" step="0.1" placeholder="รอบเอว (ซม.)" class="h-10 px-3 rounded-xl border border-gray-300 text-xs" />
+          <input id="inp-hip" type="number" step="0.1" placeholder="สะโพก (ซม.)" class="h-10 px-3 rounded-xl border border-gray-300 text-xs" />
+          <input id="inp-neck" type="number" step="0.1" placeholder="รอบคอ (ซม.)" class="h-10 px-3 rounded-xl border border-gray-300 text-xs" />
+          <button type="submit" class="h-10 rounded-xl bg-rose-500 active:bg-rose-600 text-white font-bold text-xs shadow-xs">
+            + บันทึกผล
+          </button>
+        </form>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead>
+              <tr class="border-b border-gray-200 text-gray-500">
+                <th class="py-2 px-3">ช่วงเวลา</th>
+                <th class="py-2 px-3">น้ำหนัก</th>
+                <th class="py-2 px-3">รอบเอว</th>
+                <th class="py-2 px-3">สะโพก</th>
+                <th class="py-2 px-3">รอบคอ</th>
+                <th class="py-2 px-3 text-right">จัดการ</th>
+              </tr>
+            </thead>
+            <tbody id="measurement-table-body" class="divide-y divide-gray-100">
+              <!-- Rendered by JS -->
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- 12-Week / 84-Day Challenge Tracker Grid -->
+      <section class="bg-white rounded-3xl p-4 shadow-xs border border-gray-200 space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-bold text-gray-800">🗓️ ตารางเช็คอิน 12 สัปดาห์ (84 วัน)</h3>
+          <span class="text-[11px] text-gray-500">แตะตัวเลขวันเพื่อเช็คอิน</span>
+        </div>
+        <div id="challenge-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+          <!-- Rendered by JS -->
+        </div>
+      </section>
+
+      <!-- 3-Layer Data Protection & Backup Vault -->
+      <section class="bg-white rounded-3xl p-4 shadow-xs border border-teal-200 space-y-3">
+        <div class="flex items-center justify-between flex-wrap gap-1">
+          <h3 class="text-sm font-bold text-gray-800">🛡️ ศูนย์สำรอง & กู้คืนข้อมูล (3-Layer Vault)</h3>
+          <span id="vault-status-badge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-teal-50 text-teal-700">
+            🛡️ ระบบป้องกันข้อมูล 3 ชั้นทำงานอยู่
+          </span>
+        </div>
+        <p class="text-xs text-gray-600 leading-relaxed">
+          ข้อมูลทั้งหมดถูกบันทึกอัตโนมัติทั้งใน LocalStorage และ IndexedDB คุณสามารถคัดลอกรหัสสำรองหรือดาวน์โหลดไฟล์ .JSON เก็บไว้เพื่อย้ายเครื่องได้ตลอดเวลา
+        </p>
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          <button onclick="copyBackupCodeToClipboard()"
+            class="h-10 px-3 rounded-xl bg-teal-600 text-white font-bold text-xs shadow-2xs flex items-center justify-center gap-1">
+            <span>📋</span> คัดลอกรหัสสำรอง
+          </button>
+          <button onclick="openRestoreCodeModal()"
+            class="h-10 px-3 rounded-xl bg-teal-50 text-teal-800 border border-teal-300 font-bold text-xs flex items-center justify-center gap-1">
+            <span>🔑</span> วางรหัสกู้คืน
+          </button>
+          <button onclick="exportProgressData()"
+            class="h-10 px-3 rounded-xl bg-gray-800 text-white font-bold text-xs flex items-center justify-center gap-1">
+            <span>⬇️</span> ดาวน์โหลด .JSON
+          </button>
+          <label class="h-10 px-3 rounded-xl bg-gray-100 text-gray-800 border border-gray-300 font-bold text-xs flex items-center justify-center gap-1 cursor-pointer">
+            <span>⬆️</span> นำเข้า .JSON
+            <input type="file" accept=".json" onchange="importProgressData(event)" class="hidden" />
+          </label>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- TAB 3: DAILY NUTRITION, MEAL RANDOMIZER & HYDRATION       -->
+    <!-- ========================================================= -->
+    <div id="tab-nutrition" class="hidden space-y-4">
+
+      <!-- Nutrition Daily Progress Bar -->
+      <section class="bg-white rounded-2xl p-3.5 shadow-xs border border-teal-100">
+        <div class="flex items-center justify-between text-xs mb-1.5">
+          <span class="font-bold text-gray-700">🥗 เป้าหมายโภชนาการ & การดื่มน้ำวันนี้</span>
+          <span id="nutrition-top-progress-text" class="font-extrabold text-teal-600">0%</span>
+        </div>
+        <div class="w-full h-2.5 bg-teal-100 rounded-full overflow-hidden">
+          <div id="nutrition-top-progress-bar" class="h-full bg-gradient-to-r from-teal-500 to-emerald-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+        </div>
+        <p id="nutrition-top-progress-cue" class="text-[11px] text-gray-500 mt-1.5">
+          ทานครบ 4 มื้อ + ดื่มน้ำครบเป้าหมาย เพื่อลดบวมน้ำและเร่งการเผาผลาญไขมัน
+        </p>
+      </section>
+
+      <!-- Personalized Calorie & Protein Header -->
+      <section class="bg-white rounded-3xl p-4 shadow-xs border border-gray-200 space-y-3">
+        <div class="flex items-center justify-between gap-2 flex-wrap">
+          <div>
+            <h3 class="text-sm font-bold text-gray-800">🍱 แผนอาหารปั้นหุ่นผู้หญิง (4 มื้อ/วัน)</h3>
+            <p id="nutrition-personalized-subtitle" class="text-xs text-gray-600 mt-0.5">
+              พลังงานเป้าหมาย ~1,450 kcal/วัน • โปรตีน ~84–100 กรัม/วัน
+            </p>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span id="nutrition-target-kcal-badge" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-rose-50 text-rose-700 border border-rose-200">
+              เป้า ~1,450 kcal
+            </span>
+            <span id="meal-total-kcal-badge" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-teal-50 text-teal-700 border border-teal-200">
+              รวมชุดนี้ ~1,440 kcal
+            </span>
           </div>
         </div>
 
-        <!-- Daily 4-Meal Checklist -->
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-3" id="meal-checklist-container">
-          <!-- Injected by JS -->
+        <!-- Meal Lock & Randomizer Control Box -->
+        <div id="meal-lock-control-box">
+          <!-- Rendered by JS -->
         </div>
-      </div>
-    </section>
+
+        <!-- 4 Meal Cards -->
+        <div id="meal-checklist-container" class="space-y-2.5">
+          <!-- Rendered by JS -->
+        </div>
+      </section>
+
+      <!-- Daily Hydration Tracker -->
+      <section class="bg-white rounded-3xl p-4 shadow-xs border border-sky-200 space-y-3">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="text-sm font-bold text-gray-800">💧 บันทึกการดื่มน้ำสะอาด (ลดบวมน้ำ & เร่งเผาผลาญ)</h3>
+            <p class="text-xs text-gray-500">1 แก้ว = 250 มล. • เป้าหมายวันนี้ <strong id="water-target-glasses">10</strong> แก้ว</p>
+          </div>
+          <span id="water-liters" class="text-xs font-extrabold px-3 py-1 rounded-full bg-sky-100 text-sky-800">0.00 ลิตร</span>
+        </div>
+
+        <div class="flex items-center justify-between bg-sky-50/70 rounded-2xl p-3.5 border border-sky-100">
+          <button onclick="updateWater(-1)"
+            class="w-12 h-12 rounded-2xl bg-white border border-sky-200 text-sky-700 font-extrabold text-xl active:scale-95 shadow-2xs">
+            −
+          </button>
+          <div class="text-center">
+            <div class="text-3xl font-extrabold text-sky-700"><span id="water-glasses">0</span> <span class="text-sm font-semibold">แก้ว</span></div>
+            <div class="text-[11px] text-sky-600">จิบน้ำทีละน้อยตลอดวันช่วยลดพุงป่อง</div>
+          </div>
+          <button onclick="updateWater(1)"
+            class="w-12 h-12 rounded-2xl bg-sky-600 text-white font-extrabold text-xl active:scale-95 shadow-xs">
+            +
+          </button>
+        </div>
+      </section>
+
+    </div>
 
   </main>
 
-  <!-- Fixed Bottom Smartphone Tab Bar -->
-  <nav class="fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-gray-200 shadow-lg">
-    <div class="max-w-4xl mx-auto px-2 py-1.5 grid grid-cols-3 gap-1">
-      <button onclick="switchMainTab('workout')" id="nav-workout"
+  <!-- Bottom Navigation Bar -->
+  <nav class="fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-gray-200 px-3 py-1.5 shadow-lg">
+    <div class="max-w-4xl mx-auto grid grid-cols-3 gap-2">
+      <button id="nav-workout" onclick="switchMainTab('workout')"
         class="main-tab-btn h-12 rounded-2xl flex flex-col items-center justify-center gap-0.5 bg-rose-500 text-white font-bold text-[11px] shadow-xs transition">
         <span class="text-base leading-none">🧘‍♀️</span>
         <span>ตารางฝึก 7 วัน</span>
       </button>
-      <button onclick="switchMainTab('dashboard')" id="nav-dashboard"
+      <button id="nav-dashboard" onclick="switchMainTab('dashboard')"
         class="main-tab-btn h-12 rounded-2xl flex flex-col items-center justify-center gap-0.5 text-gray-600 hover:bg-gray-100 font-semibold text-[11px] transition">
         <span class="text-base leading-none">📊</span>
         <span>สัดส่วน & กราฟ</span>
       </button>
-      <button onclick="switchMainTab('nutrition')" id="nav-nutrition"
+      <button id="nav-nutrition" onclick="switchMainTab('nutrition')"
         class="main-tab-btn h-12 rounded-2xl flex flex-col items-center justify-center gap-0.5 text-gray-600 hover:bg-gray-100 font-semibold text-[11px] transition">
         <span class="text-base leading-none">🥗</span>
         <span>โภชนาการ & น้ำ</span>
@@ -743,209 +690,145 @@
     </div>
   </nav>
 
+  <!-- Toast Notification -->
+  <div id="toast-box"
+    class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 bg-gray-900/95 text-white px-4 py-2.5 rounded-2xl shadow-xl flex items-center gap-2 text-xs font-semibold transition-all duration-300 translate-y-20 opacity-0 pointer-events-none max-w-[92vw]">
+    <span id="toast-icon" class="text-base">✨</span>
+    <span id="toast-msg">บันทึกเรียบร้อยแล้ว</span>
+  </div>
+
   <!-- ========================================================= -->
-  <!-- MODAL: FIRST-TIME ONBOARDING & PERSONAL PROFILE           -->
+  <!-- MODALS: ONBOARDING, INSTALL PWA, RESTORE CODE, AUDIO DIAG -->
   <!-- ========================================================= -->
-  <div id="onboarding-modal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
-    <div class="bg-white rounded-3xl max-w-md w-full p-5 sm:p-6 shadow-2xl border border-rose-100 space-y-4 my-auto">
-      <div class="flex items-start justify-between gap-2">
-        <div class="flex items-center gap-2.5">
-          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-rose-500 to-purple-600 flex items-center justify-center text-white text-xl shrink-0">
-            🌸
-          </div>
-          <div>
-            <h3 class="text-base sm:text-lg font-bold text-gray-800">ยินดีต้อนรับสู่คอร์สปั้นหุ่น 3 เดือน</h3>
-            <p class="text-xs text-gray-500">กรอกข้อมูลส่วนตัวและสัดส่วนเริ่มต้น เพื่อคำนวณเป้าหมายเฉพาะคุณ</p>
-          </div>
+
+  <!-- 1. Onboarding / Profile Modal -->
+  <div id="onboarding-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-5 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-base font-bold text-gray-800">🌸 โปรไฟล์ & สัดส่วนเริ่มต้น</h3>
+          <p class="text-xs text-gray-500">เพื่อคำนวณแคลอรีและปริมาณน้ำดื่มที่เหมาะกับคุณ</p>
         </div>
-        <button id="btn-close-onboarding" onclick="closeOnboardingModal()" class="w-8 h-8 rounded-full bg-gray-100 text-gray-500 font-bold text-sm">✕</button>
+        <button id="btn-close-onboarding" onclick="closeOnboardingModal()" class="w-8 h-8 rounded-full bg-gray-100 text-gray-600 font-bold text-sm">✕</button>
       </div>
 
-      <form id="onboarding-form" onsubmit="saveOnboardingProfile(event)" class="space-y-3">
+      <form onsubmit="saveOnboardingProfile(event)" class="space-y-3 text-xs">
         <div>
-          <label class="block text-xs font-semibold text-gray-700 mb-1">ชื่อเล่น (หรือโปรไฟล์)</label>
-          <input type="text" id="ob-name" placeholder="เช่น น้องมายด์ / โปรไฟล์ของฉัน"
-            class="w-full h-11 rounded-xl border border-gray-200 px-3 text-sm bg-gray-50 focus:bg-white" />
+          <label class="block font-bold text-gray-700 mb-1">ชื่อโปรไฟล์</label>
+          <input id="ob-name" type="text" placeholder="เช่น โปรไฟล์ของฉัน" class="w-full h-10 px-3 rounded-xl border border-gray-300" />
         </div>
-
         <div class="grid grid-cols-2 gap-2.5">
           <div>
-            <label class="block text-xs font-semibold text-gray-700 mb-1">อายุ (ปี) *</label>
-            <input type="number" id="ob-age" required min="15" max="80" value="30"
-              class="w-full h-11 rounded-xl border border-gray-200 px-3 text-sm" />
+            <label class="block font-bold text-gray-700 mb-1">อายุ (ปี)</label>
+            <input id="ob-age" type="number" required value="30" class="w-full h-10 px-3 rounded-xl border border-gray-300" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-gray-700 mb-1">ส่วนสูง (ซม.) *</label>
-            <input type="number" id="ob-height" required min="120" max="220" value="159"
-              class="w-full h-11 rounded-xl border border-gray-200 px-3 text-sm" />
+            <label class="block font-bold text-gray-700 mb-1">ส่วนสูง (ซม.)</label>
+            <input id="ob-height" type="number" step="0.1" required value="159" class="w-full h-10 px-3 rounded-xl border border-gray-300" />
           </div>
         </div>
-
         <div class="grid grid-cols-2 gap-2.5">
           <div>
-            <label class="block text-xs font-semibold text-gray-700 mb-1">น้ำหนักเริ่มต้น (กก.) *</label>
-            <input type="number" step="0.1" id="ob-weight" required min="30" max="200" value="70.0"
-              class="w-full h-11 rounded-xl border border-gray-200 px-3 text-sm" />
+            <label class="block font-bold text-gray-700 mb-1">น้ำหนักเริ่มต้น (กก.)</label>
+            <input id="ob-weight" type="number" step="0.1" required value="70.0" class="w-full h-10 px-3 rounded-xl border border-gray-300" />
           </div>
           <div>
-            <label class="block text-xs font-semibold text-gray-700 mb-1">น้ำหนักเป้าหมาย 3 เดือน (กก.)</label>
-            <input type="number" step="0.1" id="ob-goal-weight" min="30" max="200" value="60.0"
-              class="w-full h-11 rounded-xl border border-gray-200 px-3 text-sm" />
+            <label class="block font-bold text-gray-700 mb-1">น้ำหนักเป้าหมาย (กก.)</label>
+            <input id="ob-goal-weight" type="number" step="0.1" required value="60.0" class="w-full h-10 px-3 rounded-xl border border-gray-300" />
+          </div>
+        </div>
+        <div class="grid grid-cols-3 gap-2">
+          <div>
+            <label class="block font-bold text-gray-700 mb-1">เอว (ซม.)</label>
+            <input id="ob-waist" type="number" step="0.1" placeholder="ไม่บังคับ" class="w-full h-10 px-2.5 rounded-xl border border-gray-300" />
+          </div>
+          <div>
+            <label class="block font-bold text-gray-700 mb-1">สะโพก (ซม.)</label>
+            <input id="ob-hip" type="number" step="0.1" placeholder="ไม่บังคับ" class="w-full h-10 px-2.5 rounded-xl border border-gray-300" />
+          </div>
+          <div>
+            <label class="block font-bold text-gray-700 mb-1">รอบคอ (ซม.)</label>
+            <input id="ob-neck" type="number" step="0.1" placeholder="ไม่บังคับ" class="w-full h-10 px-2.5 rounded-xl border border-gray-300" />
           </div>
         </div>
 
-        <div class="pt-1 border-t border-gray-100">
-          <div class="text-[11px] font-bold text-purple-700 mb-1.5">📏 สัดส่วนเริ่มต้น (ซม.) — ใส่หรือข้ามไปบันทึกทีหลังได้</div>
-          <div class="grid grid-cols-3 gap-2">
-            <div>
-              <label class="block text-[11px] font-semibold text-gray-600 mb-1">รอบเอว (ซม.)</label>
-              <input type="number" step="0.1" id="ob-waist" placeholder="เช่น 82"
-                class="w-full h-10 rounded-xl border border-gray-200 px-2.5 text-sm" />
-            </div>
-            <div>
-              <label class="block text-[11px] font-semibold text-gray-600 mb-1">รอบสะโพก (ซม.)</label>
-              <input type="number" step="0.1" id="ob-hip" placeholder="เช่น 98"
-                class="w-full h-10 rounded-xl border border-gray-200 px-2.5 text-sm" />
-            </div>
-            <div>
-              <label class="block text-[11px] font-semibold text-gray-600 mb-1">รอบลำคอ (ซม.)</label>
-              <input type="number" step="0.1" id="ob-neck" placeholder="เช่น 36"
-                class="w-full h-10 rounded-xl border border-gray-200 px-2.5 text-sm" />
-            </div>
-          </div>
-        </div>
-
-        <button type="submit"
-          class="w-full h-12 rounded-2xl bg-gradient-to-r from-rose-500 to-pink-600 active:scale-[0.99] text-white font-bold text-sm shadow-md transition">
-          ✨ บันทึกข้อมูลและเริ่มโปรแกรม 3 เดือน
+        <button type="submit" class="w-full h-11 rounded-2xl bg-gradient-to-r from-rose-500 to-purple-600 text-white font-bold text-sm shadow-md">
+          บันทึกข้อมูล & เริ่มต้นโปรแกรม
         </button>
       </form>
     </div>
   </div>
 
-  <!-- ========================================================= -->
-  <!-- MODAL: RESTORE BACKUP CODE                                -->
-  <!-- ========================================================= -->
-  <div id="restore-code-modal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-md w-full p-5 shadow-2xl border border-purple-100 space-y-3.5">
+  <!-- 2. Install PWA Modal -->
+  <div id="install-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-5 shadow-2xl space-y-4">
       <div class="flex items-center justify-between">
-        <h3 class="text-base font-bold text-gray-800 flex items-center gap-1.5">
-          <span>🔑</span> กู้คืนข้อมูลด้วยรหัสสำรอง
-        </h3>
-        <button onclick="closeRestoreCodeModal()" class="w-8 h-8 rounded-full bg-gray-100 text-gray-600 font-bold text-sm">✕</button>
-      </div>
-      <p class="text-xs text-gray-600 leading-relaxed">
-        วางรหัสสำรองข้อมูล (ที่ขึ้นต้นด้วย <code>FS13_</code>) ที่คุณเคยคัดลอกเก็บไว้ด้านล่าง แล้วกดยืนยันเพื่อกู้คืนความคืบหน้าทั้งหมดทันที
-      </p>
-      <textarea id="inp-restore-code" rows="4" placeholder="วางรหัส FS13_... ที่นี่"
-        class="w-full rounded-2xl border border-gray-300 p-3 text-xs font-mono bg-gray-50 focus:bg-white"></textarea>
-      <button onclick="applyRestoreCode()"
-        class="w-full h-11 rounded-2xl bg-purple-600 active:bg-purple-700 text-white font-bold text-xs shadow-sm">
-        ✅ กู้คืนข้อมูลเดี๋ยวนี้
-      </button>
-    </div>
-  </div>
-
-  <!-- ========================================================= -->
-  <!-- MODAL: CROSS-PLATFORM APP INSTALL GUIDE                   -->
-  <!-- ========================================================= -->
-  <div id="install-modal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-md w-full p-5 shadow-2xl border border-rose-100 space-y-4">
-      <div class="flex items-center justify-between">
-        <div class="flex items-center gap-2">
-          <span class="text-xl">📲</span>
-          <h3 class="text-base font-bold text-gray-800">ติดตั้งแอปลงหน้าจอมือถือ</h3>
-        </div>
+        <h3 class="text-base font-bold text-gray-800">📲 ติดตั้งแอปลงหน้าจอหลัก (PWA)</h3>
         <button onclick="closeInstallModal()" class="w-8 h-8 rounded-full bg-gray-100 text-gray-600 font-bold text-sm">✕</button>
       </div>
 
-      <p class="text-xs text-gray-600 leading-relaxed">
-        เพิ่มโปรแกรมนี้ไว้ที่หน้าจอโฮม (Home Screen) เพื่อเปิดใช้งานเต็มจอเหมือนแอปจริง และช่วยให้ระบบเก็บข้อมูลถาวรไม่ถูกล้างทิ้งอัตโนมัติ:
-      </p>
-
-      <div id="native-install-box" class="hidden">
-        <button onclick="triggerNativeInstall()"
-          class="w-full h-12 rounded-2xl bg-gradient-to-r from-rose-500 to-pink-600 text-white font-bold text-sm shadow-md">
-          ✨ กดเพื่อติดตั้งแอปลงเครื่องทันที
+      <div id="native-install-box" class="hidden p-3 rounded-2xl bg-rose-50 border border-rose-200 space-y-2">
+        <p class="text-xs text-rose-900 font-semibold">เบราว์เซอร์ของคุณรองรับการติดตั้งทันที!</p>
+        <button onclick="triggerNativeInstall()" class="w-full h-10 rounded-xl bg-rose-500 text-white font-bold text-xs">
+          ติดตั้งลงหน้าจอโฮมทันที
         </button>
       </div>
 
-      <div class="space-y-2.5 text-xs">
-        <div class="p-3 rounded-2xl bg-rose-50/70 border border-rose-100">
-          <div class="font-bold text-rose-800 mb-1">🍎 iPhone / iPad (Safari)</div>
-          <ol class="list-decimal list-inside text-gray-700 space-y-0.5 leading-relaxed">
-            <li>แตะปุ่ม <strong>แชร์ (Share)</strong> รูปสี่เหลี่ยมมีลูกศรชี้ขึ้นด้านล่างจอ</li>
-            <li>เลื่อนลงแล้วเลือก <strong>"เพิ่มไปยังหน้าจอโฮม" (Add to Home Screen)</strong></li>
-            <li>แตะ <strong>"เพิ่ม" (Add)</strong> ที่มุมขวาบน</li>
-          </ol>
+      <div class="space-y-2.5 text-xs text-gray-700">
+        <div class="p-3 rounded-2xl bg-gray-50 border border-gray-200">
+          <div class="font-bold text-gray-900 mb-1">🍎 สำหรับ iPhone / iPad (Safari):</div>
+          <p>1. แตะปุ่ม <strong>แชร์ (Share ⬆️)</strong> ที่แถบด้านล่าง<br/>2. เลื่อนลงแล้วเลือก <strong>"เพิ่มไปยังหน้าจอโฮม" (Add to Home Screen)</strong></p>
         </div>
-
-        <div class="p-3 rounded-2xl bg-teal-50/70 border border-teal-100">
-          <div class="font-bold text-teal-800 mb-1">🤖 Android / Huawei (Chrome / Edge / Huawei Browser)</div>
-          <ol class="list-decimal list-inside text-gray-700 space-y-0.5 leading-relaxed">
-            <li>แตะปุ่มเมนู <strong>จุด 3 จุด (⋮)</strong> หรือขีด 3 ขีด ที่มุมหน้าจอ</li>
-            <li>เลือก <strong>"ติดตั้งแอป" (Install App)</strong> หรือ <strong>"เพิ่มลงในหน้าจอหลัก" (Add to Home screen)</strong></li>
-          </ol>
+        <div class="p-3 rounded-2xl bg-gray-50 border border-gray-200">
+          <div class="font-bold text-gray-900 mb-1">🤖 สำหรับ Android / Huawei (Chrome / Browser):</div>
+          <p>1. แตะเมนู <strong>จุด 3 จุด (⋮)</strong> มุมขวาบน<br/>2. เลือก <strong>"ติดตั้งแอป" (Install App)</strong> หรือ <strong>"เพิ่มลงในหน้าจอหลัก"</strong></p>
         </div>
       </div>
+    </div>
+  </div>
 
-      <button onclick="closeInstallModal()" class="w-full h-11 rounded-2xl bg-gray-900 text-white font-bold text-xs">
-        เข้าใจแล้ว ปิดหน้าต่าง
+  <!-- 3. Restore Code Modal -->
+  <div id="restore-code-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-5 shadow-2xl space-y-3">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-bold text-gray-800">🔑 กู้คืนข้อมูลด้วยรหัสสำรอง</h3>
+        <button onclick="closeRestoreCodeModal()" class="w-8 h-8 rounded-full bg-gray-100 text-gray-600 font-bold text-sm">✕</button>
+      </div>
+      <p class="text-xs text-gray-600">วางรหัสสำรองที่ขึ้นต้นด้วย <strong>FS13_</strong> ลงในช่องด้านล่าง:</p>
+      <textarea id="inp-restore-code" rows="4" placeholder="FS13_eyJ2ZXJzaW9uIjoi..."
+        class="w-full p-3 rounded-2xl border border-gray-300 text-xs font-mono"></textarea>
+      <button onclick="applyRestoreCode()" class="w-full h-11 rounded-2xl bg-teal-600 text-white font-bold text-xs shadow-sm">
+        ยืนยันการกู้คืนข้อมูล
       </button>
     </div>
   </div>
 
-  <!-- ========================================================= -->
-  <!-- MODAL: VOICE & AUDIO DIAGNOSTICS                          -->
-  <!-- ========================================================= -->
-  <div id="audio-diag-modal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
-    <div class="bg-white rounded-3xl max-w-md w-full p-5 shadow-2xl border border-indigo-100 space-y-4 my-auto">
+  <!-- 4. Audio & Voice Coach Diagnostics Modal -->
+  <div id="audio-diag-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-5 shadow-2xl space-y-3.5">
       <div class="flex items-center justify-between">
-        <div class="flex items-center gap-2">
-          <span class="text-xl">🛠️</span>
-          <h3 class="text-base font-bold text-gray-800">ตรวจสอบระบบเสียงโค้ชหญิง & นาฬิกา</h3>
-        </div>
+        <h3 class="text-base font-bold text-gray-800">🔔 ตรวจสอบระบบเสียง & โค้ชหญิง</h3>
         <button onclick="closeAudioDiagnosticsModal()" class="w-8 h-8 rounded-full bg-gray-100 text-gray-600 font-bold text-sm">✕</button>
       </div>
-
-      <div id="audio-diag-report" class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 text-xs space-y-2 text-gray-700">
-        <!-- Populated dynamically -->
+      <div id="audio-diag-report" class="p-3 rounded-2xl bg-gray-50 border border-gray-200 space-y-1.5 text-xs text-gray-700">
+        <!-- Populated by JS -->
       </div>
-
       <div class="grid grid-cols-2 gap-2">
-        <button onclick="testDiagnosticsLanguage('th')"
-          class="h-11 rounded-xl bg-rose-500 active:bg-rose-600 text-white font-bold text-xs shadow-xs">
-          🇹🇭 ทดสอบเสียงไทย
+        <button onclick="testDiagnosticsLanguage('th')" class="h-10 rounded-xl bg-indigo-600 text-white font-bold text-xs">
+          🇹🇭 ทดสอบเสียงโค้ชไทย
         </button>
-        <button onclick="testDiagnosticsLanguage('en')"
-          class="h-11 rounded-xl bg-indigo-600 active:bg-indigo-700 text-white font-bold text-xs shadow-xs">
-          🇬🇧 Test English Voice
+        <button onclick="testDiagnosticsLanguage('en')" class="h-10 rounded-xl bg-purple-600 text-white font-bold text-xs">
+          🇬🇧 Test English Coach
         </button>
       </div>
-
-      <div class="p-3 rounded-2xl bg-amber-50 border border-amber-200 text-[11px] text-amber-900 space-y-1">
-        <div class="font-bold">💡 วิธีแก้หากมือถือ Android / Huawei / iOS ไม่มีเสียงพูดภาษาไทย:</div>
-        <p class="leading-relaxed">
-          1. ตรวจสอบว่าไม่ได้เปิดปุ่มปิดเสียง (Mute / Silent Switch) ด้านข้างเครื่อง<br/>
-          2. บน Android/Huawei: ไปที่ <strong>ตั้งค่า &gt; การช่วยเหลือพิเศษ &gt; การอ่านออกเสียงข้อความ (Text-to-Speech)</strong> และเลือก <strong>Google Speech Services</strong> พร้อมดาวน์โหลดเสียงภาษาไทย<br/>
-          3. หรือสลับปุ่ม <strong>🇹🇭 TH / 🇬🇧 EN</strong> มุมขวาบนเป็นภาษาอังกฤษซึ่งมีเสียงโค้ชหญิงรองรับในมือถือทุกเครื่องค่ะ
-        </p>
-      </div>
-
-      <button onclick="closeAudioDiagnosticsModal()" class="w-full h-11 rounded-2xl bg-gray-900 text-white font-bold text-xs">
-        ปิดหน้าต่างตรวจสอบ
+      <button onclick="testAudioSystem()" class="w-full h-10 rounded-xl bg-teal-600 text-white font-bold text-xs">
+        🔊 ทดสอบเสียงนาฬิกา & กระดิ่งครบเซต
       </button>
     </div>
   </div>
 
-  <!-- Toast Notification -->
-  <div id="toast-box" class="fixed bottom-20 left-1/2 -translate-x-1/2 z-50 bg-gray-900 text-white px-4 py-2.5 rounded-2xl shadow-xl text-xs font-medium flex items-center gap-2 transition-all duration-300 translate-y-20 opacity-0 pointer-events-none max-w-[90vw]">
-    <span id="toast-icon">✨</span>
-    <span id="toast-msg" class="truncate">บันทึกข้อมูลเรียบร้อย</span>
-  </div>
-
   <!-- ========================================================= -->
-  <!-- JAVASCRIPT LOGIC: v13.9.3 AUTO-CROP + 4 HOME EQUIPMENTS   -->
+  <!-- JAVASCRIPT LOGIC: v13.9.5 AUTO-CROP + 4 HOME EQUIPMENTS   -->
   <!-- ========================================================= -->
   <script>
     // -----------------------------------------------------------
@@ -957,7 +840,7 @@
     const IDB_RECORD_KEY = 'primary_state_v13';
 
     let appState = {
-      version: '13.9.4',
+      version: '13.9.5',
       hasOnboarded: false,
       selectedPhase: 1,
       currentWeek: 1,
@@ -1041,7 +924,7 @@
 
     function saveState() {
       try {
-        appState.version = '13.9.4';
+        appState.version = '13.9.5';
         const serialized = JSON.stringify(appState);
         localStorage.setItem(STORAGE_KEY, serialized);
         mirrorStateToIndexedDB(serialized);
@@ -1053,7 +936,7 @@
       appState = {
         ...appState,
         ...parsed,
-        version: '13.9.4',
+        version: '13.9.5',
         currentWeek: Math.min(12, Math.max(1, parseInt(parsed.currentWeek, 10) || 1)),
         useSlideBoard: !!parsed.useSlideBoard,
         useKettlebell: !!parsed.useKettlebell,
@@ -1239,7 +1122,7 @@
         if (appleLink) appleLink.href = iconUrl;
 
         const manifestObj = {
-          name: '3-Month Feminine Sculpting & Fat Loss Plan v13.9.4',
+          name: '3-Month Feminine Sculpting & Fat Loss Plan v13.9.5',
           short_name: 'Feminine Sculpt',
           start_url: '.',
           display: 'standalone',
@@ -2313,9 +2196,9 @@
       // Day 4 Poster (images/day4.jpg - 2 vertical rows)
       brisk_walk:         { srcBase: 'images/day4', box: [0.07, 0.25, 0.35, 0.34] },
       childs_pose:        { srcBase: 'images/day4', box: [0.03, 0.72, 0.41, 0.14] },
-      // Day 5 Poster (images/day5.jpg)
-      hip_thrusts:        { srcBase: 'images/day5', box: [0.06, 0.31, 0.44, 0.175] },
-      fire_hydrant:       { srcBase: 'images/day5', box: [0.06, 0.525, 0.43, 0.165] },
+      // Day 5 Poster (images/day5.jpg - Calibrated v13.9.5)
+      hip_thrusts:        { srcBase: 'images/day5', box: [0.03, 0.225, 0.41, 0.225] },
+      fire_hydrant:       { srcBase: 'images/day5', box: [0.03, 0.485, 0.41, 0.185] },
       // Day 6 Poster (images/day6.jpg - 3 vertical rows)
       forearm_plank:      { srcBase: 'images/day6', box: [0.03, 0.24, 0.44, 0.16] },
       bird_dog:           { srcBase: 'images/day6', box: [0.03, 0.47, 0.45, 0.18] },
@@ -2323,11 +2206,11 @@
       // Day 7 Poster (images/day7.jpg - 2 horizontal side-by-side pairs)
       neck_release_d7:    { srcBase: 'images/day7', box: [0.13, 0.22, 0.74, 0.23] },
       forward_fold_child: { srcBase: 'images/day7', box: [0.08, 0.62, 0.84, 0.16] },
-      // Pilates Slide Board Poster (images/slideboard_guide.jpg)
-      sb_inner_thigh:     { srcBase: 'images/slideboard_guide', box: [0.06, 0.24, 0.43, 0.155] },
-      sb_ski_glide:       { srcBase: 'images/slideboard_guide', box: [0.08, 0.415, 0.39, 0.165] },
-      sb_squat_slide:     { srcBase: 'images/slideboard_guide', box: [0.07, 0.60, 0.41, 0.155] },
-      sb_forearm_ab:      { srcBase: 'images/slideboard_guide', box: [0.06, 0.775, 0.43, 0.155] },
+      // Pilates Slide Board Poster (images/slideboard_guide.jpg - Calibrated v13.9.5)
+      sb_inner_thigh:     { srcBase: 'images/slideboard_guide', box: [0.05, 0.195, 0.37, 0.175] },
+      sb_ski_glide:       { srcBase: 'images/slideboard_guide', box: [0.05, 0.375, 0.37, 0.195] },
+      sb_squat_slide:     { srcBase: 'images/slideboard_guide', box: [0.05, 0.575, 0.37, 0.190] },
+      sb_forearm_ab:      { srcBase: 'images/slideboard_guide', box: [0.05, 0.765, 0.37, 0.185] },
       // Kettlebell 8 kg Poster (images/kettlebell.jpeg - 4 vertical rows)
       kb_goblet_squat:    { srcBase: 'images/kettlebell', box: [0.12, 0.20, 0.23, 0.18] },
       kb_hip_swing:       { srcBase: 'images/kettlebell', box: [0.10, 0.39, 0.27, 0.20] },
