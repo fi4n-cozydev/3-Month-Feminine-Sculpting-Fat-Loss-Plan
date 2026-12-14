@@ -1,4 +1,4 @@
-# Technical Architecture & Engineering Design (v13.8.0) 🌸
+# Technical Architecture & Engineering Design (v13.9.3) 🌸
 
 ## 1. Single-File Zero-Build Architecture
 - **Self-Contained `index.html`:** Combines semantic HTML5, Tailwind CSS (via CDN), and modular vanilla ES6+ JavaScript in one file with zero external build tools or bundlers required.
@@ -11,5 +11,5 @@
    - Binds daily workout completions directly to `appState.currentWeek` (`w{currentWeek}_d{day}`) with idempotent daily logging (`dailyCheckinLog`).
 3. **Smart Dual-Mode Workout Timer & Bilingual Female Voice Coach:**
    - Supports per-exercise timer mode persistence (`appState.exerciseTimerModes`) allowing users to switch between quick pacing rounds and full-duration cardio/mobility timers (`15–50 mins`) alongside a Bilingual Female TTS Coach (`th-TH` & `en-US`).
-4. **Automatic Dual-Layer Illustration-Only Auto-Cropper:**
-   - Automatically loads the 8 vertical infographic posters from `images/` (`day1.jpg`–`day7.jpg` and `slideboard_guide.jpg`) and crops pure character artwork bounding boxes onto an offscreen `<canvas>` with automatic CSS `background-position` fallback (`cssFallbackPoseMap`).
+4. **Automatic Dual-Layer Illustration-Only Auto-Cropper & Vector Fallback:**
+   - Automatically loads all 11 vertical infographic posters from `images/` (`day1.jpg`–`day7.jpg`, `slideboard_guide.jpg`, `kettlebell.jpeg`, `ab_crunch.jpeg`, and `sliding ab glider machine.jpeg`) in parallel via `Promise.all`, crops pure character artwork bounding boxes onto an offscreen `<canvas>`, and provides CSS `background-position` (`cssFallbackPoseMap`) plus 35 custom SVG vector poses (`renderExercisePoseHTML`) as instant visual fallbacks.
