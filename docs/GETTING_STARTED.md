@@ -1,4 +1,4 @@
-# Getting Started & Deployment Guide (v13.9.3) 🌸
+# Getting Started & Deployment Guide (v13.9.4) 🌸
 
 ## 1. Local Preview & Data Safety
 
@@ -9,8 +9,8 @@
 
 ## 2. Folder `images/` Setup (11 Vertical Infographic Files)
 
-Keep these **11 vertical poster files** inside your `images/` folder (the app loads, URL-encodes spaces if present, and crops them automatically):
-* `images/day1.jpg` through `images/day7.jpg` — 7-day vertical workout infographic posters (`day5.jpg` features **Single-Leg Glute Bridge**).
+Keep these **11 vertical poster files** inside your `images/` folder (the app loads, URL-encodes spaces if present, and crops them automatically using calibrated `POSE_CROP_MAP` coordinates):
+* `images/day1.jpg` through `images/day7.jpg` — 7-day vertical workout infographic posters matching the exact 7-day routine (`day3.jpg` contains all 4 neck/posture/clamshell exercises; `day5.jpg` features Single-Leg Glute Bridge & Fire Hydrants).
 * `images/slideboard_guide.jpg` — 4-pose vertical **บอร์ดสไลด์พิลาทิส** poster.
 * `images/kettlebell.jpeg` — 4-pose vertical **ท่าฝึกเคตเทิลเบลล์ 8 กก.** poster.
 * `images/ab_crunch.jpeg` — 4-pose vertical **ท่าฝึกเครื่องซิตอัพหน้าท้อง AB Crunch** poster.

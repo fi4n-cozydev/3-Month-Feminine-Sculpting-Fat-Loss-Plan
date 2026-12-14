@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>3-Month Feminine Sculpting & Fat Loss Plan v13.9.3</title>
+  <title>3-Month Feminine Sculpting & Fat Loss Plan v13.9.4</title>
 
   <!-- Cross-Platform PWA Meta Tags -->
   <meta name="application-name" content="3-Month Feminine Sculpting & Fat Loss Plan" />
@@ -87,7 +87,7 @@
             <h1 class="text-sm sm:text-base font-bold text-gray-800 leading-tight truncate">
               3-Month Feminine Sculpting & Fat Loss Plan
             </h1>
-            <span class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-gradient-to-r from-rose-500 to-purple-600 text-white shrink-0 shadow-2xs">v13.9.3</span>
+            <span class="px-2 py-0.5 text-[10px] font-bold rounded-full bg-gradient-to-r from-rose-500 to-purple-600 text-white shrink-0 shadow-2xs">v13.9.4</span>
           </div>
           <p id="header-user-profile" class="text-[11px] text-gray-500 truncate">
             ปั้นหุ่นผู้หญิง ลดหน้าท้อง & ลดลำคอ • อายุ 30 ปี | 159 ซม. | 70 กก.
@@ -957,7 +957,7 @@
     const IDB_RECORD_KEY = 'primary_state_v13';
 
     let appState = {
-      version: '13.9.3',
+      version: '13.9.4',
       hasOnboarded: false,
       selectedPhase: 1,
       currentWeek: 1,
@@ -1041,7 +1041,7 @@
 
     function saveState() {
       try {
-        appState.version = '13.9.3';
+        appState.version = '13.9.4';
         const serialized = JSON.stringify(appState);
         localStorage.setItem(STORAGE_KEY, serialized);
         mirrorStateToIndexedDB(serialized);
@@ -1053,7 +1053,7 @@
       appState = {
         ...appState,
         ...parsed,
-        version: '13.9.3',
+        version: '13.9.4',
         currentWeek: Math.min(12, Math.max(1, parseInt(parsed.currentWeek, 10) || 1)),
         useSlideBoard: !!parsed.useSlideBoard,
         useKettlebell: !!parsed.useKettlebell,
@@ -1239,7 +1239,7 @@
         if (appleLink) appleLink.href = iconUrl;
 
         const manifestObj = {
-          name: '3-Month Feminine Sculpting & Fat Loss Plan v13.9.3',
+          name: '3-Month Feminine Sculpting & Fat Loss Plan v13.9.4',
           short_name: 'Feminine Sculpt',
           start_url: '.',
           display: 'standalone',
@@ -1638,19 +1638,6 @@
             secondsPerSet: 45,
             isAlternatingSide: true,
             instructions: 'ยืนตรง ปล่อยแขนสบาย ก้าวขาขวาไขว้ไปด้านหลังซ้ายแล้วย่อตัว ช่วยปั้นสะโพกด้านข้างให้ผายสวย'
-          },
-          {
-            id: 'd1_e4',
-            name: 'นอนตะแคงเปิดเข่า & แขม่วท้อง (Clamshells + Vacuum)',
-            enName: 'Clamshells and Stomach Vacuum',
-            pose: 'clamshells',
-            rhythmCue: 'เปิดเข่า 1 วิ • ค้าง 2 วิ • หุบลงช้า 2 วิ',
-            sets: 3,
-            repsText: '3 เซต × 15 ครั้ง/ข้าง (40 วินาที/เซต)',
-            targetReps: '15 ครั้ง/ข้าง',
-            secondsPerSet: 40,
-            isAlternatingSide: true,
-            instructions: 'นอนตะแคงงอเข่า เปิดเข่าบนขึ้นโดยให้ส้นเท้าชิดกัน พร้อมแขม่วหน้าท้องเข้าหาแนวกระดูกสันหลัง'
           }
         ]
       },
@@ -1663,6 +1650,18 @@
         exercises: [
           {
             id: 'd2_e1',
+            name: 'แขม่วท้องสร้างเอวเอส (Stomach Vacuums)',
+            enName: 'Stomach Vacuums',
+            pose: 'stomach_vacuums',
+            rhythmCue: 'หายใจออกสุด • แขม่วท้องค้าง 10 วิ • ผ่อนคลาย',
+            sets: 3,
+            repsText: '3 เซต × 35 วินาที (กระชับหน้าท้องส่วนลึก)',
+            targetReps: 'ค้างรอบละ 10 วิ',
+            secondsPerSet: 35,
+            instructions: 'หายใจออกให้สุด แล้วดึงสะดือเข้าไปหาแผ่นหลังให้ลึกที่สุด ค้างไว้ 10 วินาทีต่อรอบ โดยไม่เกร็งไหล่'
+          },
+          {
+            id: 'd2_e2',
             name: 'เดินเร็วหรือเดินชัน (Brisk Walk / Incline Walk)',
             enName: 'Brisk Walk or Incline Walk',
             pose: 'incline_walk',
@@ -1678,7 +1677,7 @@
             instructions: 'เดินแกว่งแขนเบาๆ ระดับเอว ไม่เกร็งไหล่ เน้นก้าวเท้าให้กระฉับกระเฉงต่อเนื่อง'
           },
           {
-            id: 'd2_e2',
+            id: 'd2_e3',
             name: 'ปั่นจักรยานอากาศช้าๆ (Slow Bicycle Crunches)',
             enName: 'Slow Bicycle Crunches',
             pose: 'bicycle_crunches',
@@ -1688,42 +1687,18 @@
             targetReps: '20 ครั้ง/เซต',
             secondsPerSet: 40,
             instructions: 'นอนหงาย ประคองศีรษะเบาๆ ห้ามดึงคอ ใช้แรงบิดจากเอวและซี่โครงสลับซ้าย-ขวาช้าๆ'
-          },
-          {
-            id: 'd2_e3',
-            name: 'ก้าวแตะด้านข้างไร้แรงกระแทก (Low-Impact Step Jacks)',
-            enName: 'Low-Impact Step Jacks',
-            pose: 'step_jacks',
-            rhythmCue: 'ก้าวแตะซ้าย-ขวา • แกว่งแขนระดับไหล่',
-            sets: 3,
-            repsText: '3 เซต × 45 วินาที (เบิร์นไขมันทั่วร่าง)',
-            targetReps: 'ต่อเนื่อง 45 วินาที',
-            secondsPerSet: 45,
-            instructions: 'ก้าวเท้าแตะซ้าย-ขวาแทนการกระโดด ยกแขนขึ้นแค่ระดับหัวไหล่เพื่อไม่ให้บ่าทำงานหนัก'
           }
         ]
       },
       {
         day: 3,
         shortName: 'วันที่ 3',
-        title: 'กระชับต้นขาด้านใน & ยืดคลายกล้ามเนื้อคอ (Inner Thigh & Neck Release)',
-        desc: 'ปั้นเรียวขาให้กระชับและยืดคลายกล้ามเนื้อบ่าและคอที่ตึงสะสมให้ดูเรียวยาว',
+        title: 'ลดขนาดคอ & ปรับสรีระ (Neck Slimming & Posture)',
+        desc: 'ยืดคลายกล้ามเนื้อบ่าและคอที่ตึงสะสมให้ดูเรียวยาว พร้อมปั้นสะโพกข้างอย่างนุ่มนวล',
         badgeColor: 'bg-purple-100 text-purple-700',
         exercises: [
           {
             id: 'd3_e1',
-            name: 'สควอตกว้างกระชับต้นขาใน (Sumo Squats)',
-            enName: 'Sumo Squats',
-            pose: 'sumo_squat',
-            rhythmCue: 'ย่อลง 2 วิ • ค้างล่าง 1 วิ • ดันขึ้น 1 วิ',
-            sets: 3,
-            repsText: '3 เซต × 15 ครั้ง (45 วินาที/เซต)',
-            targetReps: '15 ครั้ง/เซต',
-            secondsPerSet: 45,
-            instructions: 'ยืนกางขากว้าง ปลายเท้าชี้เฉียงออก 45 องศา ย่อตัวลงตรงๆ ปล่อยแขนสบายหน้าลำตัว'
-          },
-          {
-            id: 'd3_e2',
             name: 'ยืดกล้ามเนื้อบ่าและคอข้าง (Upper Trapezius Stretch)',
             enName: 'Upper Trapezius Neck Stretch',
             pose: 'neck_stretch',
@@ -1736,8 +1711,8 @@
             instructions: 'นั่งหลังตรง เอียงศีรษะไปด้านข้างช้าๆ กดไหล่ฝั่งตรงข้ามลงต่ำ รู้สึกตึงเบาๆ ที่ข้างลำคอ'
           },
           {
-            id: 'd3_e3',
-            name: 'เก็บคางจัดแนวกระดูกคอ (Chin Tucks)',
+            id: 'd3_e2',
+            name: 'กดคางปรับบุคลิก (Chin Tucks / Posture Drill)',
             enName: 'Chin Tucks',
             pose: 'chin_tucks',
             rhythmCue: 'ดึงคางถอยหลัง 2 วิ • ค้าง 3 วิ • ผ่อนคลาย',
@@ -1748,9 +1723,9 @@
             instructions: 'มองตรงไปข้างหน้า ดึงคางถอยหลังตรงๆ คล้ายทำคางสองชั้น ช่วยปรับบุคลิกภาพให้คอระหง'
           },
           {
-            id: 'd3_e4',
-            name: 'ท่าแมว-วัวคลายกระดูกสันหลัง (Cat-Cow Mobility)',
-            enName: 'Cat-Cow Mobility',
+            id: 'd3_e3',
+            name: 'ท่าแมว-วัวคลายกระดูกสันหลัง (Cat-Cow Stretch)',
+            enName: 'Cat-Cow Stretch',
             pose: 'cat_cow',
             rhythmCue: 'หายใจเข้าแอ่นหลัง 3 วิ • หายใจออกโก่งหลัง 3 วิ',
             sets: 3,
@@ -1758,6 +1733,19 @@
             targetReps: 'ต่อเนื่อง 40 วินาที',
             secondsPerSet: 40,
             instructions: 'ตั้งท่าคลานเข่า เคลื่อนไหวกระดูกสันหลังช้าๆ ตามจังหวะลมหายใจเข้าและออก'
+          },
+          {
+            id: 'd3_e4',
+            name: 'ท่าหอยเชลล์ปั้นสะโพกข้าง (Clamshells)',
+            enName: 'Clamshells',
+            pose: 'clamshells',
+            rhythmCue: 'เปิดเข่า 1 วิ • ค้าง 2 วิ • หุบลงช้า 2 วิ',
+            sets: 3,
+            repsText: '3 เซต × 15 ครั้ง/ข้าง (40 วินาที/เซต)',
+            targetReps: '15 ครั้ง/ข้าง',
+            secondsPerSet: 40,
+            isAlternatingSide: true,
+            instructions: 'นอนตะแคงงอเข่า เปิดเข่าบนขึ้นโดยให้ส้นเท้าชิดกัน ปล่อยคอและหัวไหล่สบายๆ'
           }
         ]
       },
@@ -1770,7 +1758,7 @@
         exercises: [
           {
             id: 'd4_e1',
-            name: 'เดินผ่อนคลายรับแสงแดดอ่อนๆ (Light Brisk Walk)',
+            name: 'เดินเร็วกลางแจ้งผ่อนคลาย (Light Brisk Walk)',
             enName: 'Light Brisk Walk',
             pose: 'brisk_walk',
             rhythmCue: 'เดินสบายๆ • ผ่อนคลายไหล่และใบหน้า',
@@ -1786,15 +1774,15 @@
           },
           {
             id: 'd4_e2',
-            name: 'ยืดกล้ามเนื้อคอและอก (Neck & Chest Release)',
-            enName: 'Neck and Chest Release Stretch',
-            pose: 'neck_stretch',
-            rhythmCue: 'ยืดค้างนิ่ง • หายใจลึกๆ ผ่อนคลาย',
+            name: 'ท่าเด็กหมอบคลายแผ่นหลังและไหล่ (Child’s Pose)',
+            enName: 'Childs Pose',
+            pose: 'childs_pose',
+            rhythmCue: 'หายใจเข้าลึก 4 วิ • หายใจออกยาว 6 วิ',
             sets: 2,
-            repsText: '2 เซต × 40 วินาที',
-            targetReps: 'ค้าง 40 วินาที',
-            secondsPerSet: 40,
-            instructions: 'ประสานมือด้านหลังเบาๆ เปิดอก ผายไหล่ลงต่ำ และเอียงคอซ้าย-ขวาอย่างนุ่มนวล'
+            repsText: '2 เซต × 45 วินาที',
+            targetReps: 'ค้าง 45 วินาที',
+            secondsPerSet: 45,
+            instructions: 'นั่งทับส้นเท้า ก้มตัววางหน้าผากลงพื้น เหยียดแขนไปด้านหน้าสบายๆ ปล่อยบ่าและคอผ่อนคลายเต็มที่'
           }
         ]
       },
@@ -1802,7 +1790,7 @@
         day: 5,
         shortName: 'วันที่ 5',
         title: 'ปั้นสะโพกกลมมน & กระชับแกนกลาง (Glute Max & Core Burn)',
-        desc: 'เน้นกล้ามเนื้อก้นส่วนบนและหน้าท้องส่วนล่างให้กระชับเข้ารูป',
+        desc: 'เน้นกล้ามเนื้อก้นส่วนบนและสะโพกด้านข้างให้กระชับเข้ารูป',
         badgeColor: 'bg-pink-100 text-pink-700',
         exercises: [
           {
@@ -1830,18 +1818,6 @@
             secondsPerSet: 40,
             isAlternatingSide: true,
             instructions: 'ตั้งท่าคลานเข่า กางเข่าออกด้านข้างโดยรักษาระดับสะโพกให้นิ่ง ไม่เอียงตัว'
-          },
-          {
-            id: 'd5_e3',
-            name: 'แขม่วท้องท่าคลานเข่า (Quadruped Stomach Vacuums)',
-            enName: 'Quadruped Stomach Vacuums',
-            pose: 'stomach_vacuums',
-            rhythmCue: 'หายใจออกสุด • แขม่วท้องค้าง 10 วิ • ผ่อนคลาย',
-            sets: 3,
-            repsText: '3 เซต × 35 วินาที (สร้างเอวเอส)',
-            targetReps: 'ค้างรอบละ 10 วิ',
-            secondsPerSet: 35,
-            instructions: 'หายใจออกให้สุด แล้วดึงสะดือเข้าไปหาแผ่นหลังให้ลึกที่สุด ค้างไว้ 10 วินาทีต่อรอบ'
           }
         ]
       },
@@ -1854,22 +1830,6 @@
         exercises: [
           {
             id: 'd6_e1',
-            name: 'คาร์ดิโอต่อเนื่อง (เต้นแอโรบิกเบาๆ / ปั่นจักรยาน / เดินเร็ว)',
-            enName: 'Steady-State Cardio',
-            pose: 'brisk_walk',
-            rhythmCue: 'รักษาจังหวะสม่ำเสมอ • หายใจเป็นจังหวะ',
-            sets: 3,
-            repsText: 'เป้าหมาย 35–45 นาที (โหมดเช็ก 5 นาที/รอบ หรือจับเต็ม 40 นาที)',
-            targetReps: 'ต่อเนื่อง 40 นาที',
-            secondsPerSet: 300,
-            fullDurationSeconds: 2400,
-            fullDurationSets: 1,
-            fullDurationLabel: '40 นาทีเต็ม',
-            realGoalLabel: 'เป้าหมายจริง: 35–45 นาที',
-            instructions: 'เลือกคาร์ดิโอที่คุณชอบและทำได้ต่อเนื่อง 35–45 นาที เพื่อดึงไขมันสะสมมาใช้'
-          },
-          {
-            id: 'd6_e2',
             name: 'แพลงก์วางศอก (Forearm Plank - เน้นกดไหล่ลง)',
             enName: 'Forearm Plank',
             pose: 'forearm_plank',
@@ -1881,7 +1841,7 @@
             instructions: 'วางข้อศอกใต้หัวไหล่ ดันสะบักให้เต็ม อย่าให้ไหล่ห่อเข้าหาใบหู เกร็งหน้าท้องและก้นให้ลำตัวเป็นเส้นตรง'
           },
           {
-            id: 'd6_e3',
+            id: 'd6_e2',
             name: 'เหยียดแขนและขาสลับข้าง (Bird-Dog Core Balance)',
             enName: 'Bird-Dog Core Balance',
             pose: 'bird_dog',
@@ -1891,6 +1851,18 @@
             targetReps: '12 ครั้ง/ข้าง',
             secondsPerSet: 40,
             instructions: 'ตั้งท่าคลานเข่า เหยียดแขนขวาและขาซ้ายออกไปให้ขนานกับพื้น เกร็งหน้าท้องไม่ให้เอวบิด'
+          },
+          {
+            id: 'd6_e3',
+            name: 'ก้าวแตะด้านข้างไร้แรงกระแทก (Low-Impact Step Jacks)',
+            enName: 'Low-Impact Step Jacks',
+            pose: 'step_jacks',
+            rhythmCue: 'ก้าวแตะซ้าย-ขวา • แกว่งแขนระดับไหล่',
+            sets: 3,
+            repsText: '3 เซต × 45 วินาที (เบิร์นไขมันทั่วร่าง)',
+            targetReps: 'ต่อเนื่อง 45 วินาที',
+            secondsPerSet: 45,
+            instructions: 'ก้าวเท้าแตะซ้าย-ขวาแทนการกระโดด ยกแขนขึ้นแค่ระดับหัวไหล่เพื่อไม่ให้บ่าทำงานหนัก'
           }
         ]
       },
@@ -1903,18 +1875,6 @@
         exercises: [
           {
             id: 'd7_e1',
-            name: 'ท่าเด็กหมอบคลายแผ่นหลังและไหล่ (Child’s Pose)',
-            enName: 'Childs Pose',
-            pose: 'childs_pose',
-            rhythmCue: 'หายใจเข้าลึก 4 วิ • หายใจออกยาว 6 วิ',
-            sets: 2,
-            repsText: '2 เซต × 45 วินาที',
-            targetReps: 'ค้าง 45 วินาที',
-            secondsPerSet: 45,
-            instructions: 'นั่งทับส้นเท้า ก้มตัววางหน้าผากลงพื้น เหยียดแขนไปด้านหน้าสบายๆ ปล่อยบ่าและคอผ่อนคลายเต็มที่'
-          },
-          {
-            id: 'd7_e2',
             name: 'ยืดกล้ามเนื้อคอรอบทิศทาง (Gentle Neck Release)',
             enName: 'Gentle Neck Release',
             pose: 'neck_release_d7',
@@ -1924,6 +1884,18 @@
             targetReps: 'ค้าง 40 วินาที',
             secondsPerSet: 40,
             instructions: 'เอียงศีรษะซ้าย-ขวา และก้มคางชิดอกเบาๆ ช่วยให้กล้ามเนื้อคอคลายตัวและดูเรียวระหง'
+          },
+          {
+            id: 'd7_e2',
+            name: 'ก้มตัวท่านั่ง & ท่าเด็กหมอบ (Seated Forward Fold & Child’s Pose)',
+            enName: 'Seated Forward Fold and Childs Pose',
+            pose: 'forward_fold_child',
+            rhythmCue: 'หายใจเข้าลึก 4 วิ • หายใจออกยาว 6 วิ',
+            sets: 2,
+            repsText: '2 เซต × 45 วินาที',
+            targetReps: 'ค้าง 45 วินาที',
+            secondsPerSet: 45,
+            instructions: 'เหยียดขาไปด้านหน้าแล้วค่อยๆ พับตัวลงอย่างนุ่มนวล สลับกับท่าเด็กหมอบเพื่อคลายแผ่นหลังและไหล่'
           }
         ]
       }
@@ -2325,52 +2297,51 @@
     let autoCropCompleted = false;
 
     const POSE_CROP_MAP = {
-      // Day 1 Poster (images/day1.jpg)
-      glute_bridge:       { srcBase: 'images/day1', box: [0.06, 0.25, 0.43, 0.145] },
-      donkey_kicks:       { srcBase: 'images/day1', box: [0.06, 0.415, 0.43, 0.15] },
-      curtsy_lunges:      { srcBase: 'images/day1', box: [0.11, 0.585, 0.35, 0.185] },
-      clamshells:         { srcBase: 'images/day1', box: [0.06, 0.785, 0.43, 0.14] },
-      // Day 2 Poster (images/day2.jpg)
-      incline_walk:       { srcBase: 'images/day2', box: [0.10, 0.28, 0.36, 0.185] },
-      bicycle_crunches:   { srcBase: 'images/day2', box: [0.06, 0.515, 0.44, 0.145] },
-      step_jacks:         { srcBase: 'images/day2', box: [0.10, 0.695, 0.36, 0.195] },
-      // Day 3 Poster (images/day3.jpg)
-      sumo_squat:         { srcBase: 'images/day3', box: [0.11, 0.25, 0.35, 0.16] },
-      neck_stretch:       { srcBase: 'images/day3', box: [0.11, 0.425, 0.35, 0.165] },
-      chin_tucks:         { srcBase: 'images/day3', box: [0.10, 0.61, 0.36, 0.175] },
-      cat_cow:            { srcBase: 'images/day3', box: [0.06, 0.805, 0.43, 0.135] },
-      // Day 4 Poster (images/day4.jpg)
-      brisk_walk:         { srcBase: 'images/day4', box: [0.12, 0.32, 0.34, 0.27] },
+      // Day 1 Poster (images/day1.jpg - 3 vertical rows)
+      glute_bridge:       { srcBase: 'images/day1', box: [0.03, 0.19, 0.41, 0.20] },
+      donkey_kicks:       { srcBase: 'images/day1', box: [0.04, 0.42, 0.40, 0.23] },
+      curtsy_lunges:      { srcBase: 'images/day1', box: [0.12, 0.67, 0.24, 0.30] },
+      // Day 2 Poster (images/day2.jpg - 3 vertical rows)
+      stomach_vacuums:    { srcBase: 'images/day2', box: [0.03, 0.19, 0.41, 0.21] },
+      incline_walk:       { srcBase: 'images/day2', box: [0.07, 0.41, 0.36, 0.31] },
+      bicycle_crunches:   { srcBase: 'images/day2', box: [0.03, 0.76, 0.41, 0.19] },
+      // Day 3 Poster (images/day3.jpg - 4 vertical rows)
+      neck_stretch:       { srcBase: 'images/day3', box: [0.06, 0.17, 0.26, 0.21] },
+      chin_tucks:         { srcBase: 'images/day3', box: [0.09, 0.40, 0.22, 0.19] },
+      cat_cow:            { srcBase: 'images/day3', box: [0.03, 0.60, 0.36, 0.19] },
+      clamshells:         { srcBase: 'images/day3', box: [0.03, 0.80, 0.36, 0.16] },
+      // Day 4 Poster (images/day4.jpg - 2 vertical rows)
+      brisk_walk:         { srcBase: 'images/day4', box: [0.07, 0.25, 0.35, 0.34] },
+      childs_pose:        { srcBase: 'images/day4', box: [0.03, 0.72, 0.41, 0.14] },
       // Day 5 Poster (images/day5.jpg)
       hip_thrusts:        { srcBase: 'images/day5', box: [0.06, 0.31, 0.44, 0.175] },
       fire_hydrant:       { srcBase: 'images/day5', box: [0.06, 0.525, 0.43, 0.165] },
-      stomach_vacuums:    { srcBase: 'images/day5', box: [0.06, 0.725, 0.43, 0.165] },
-      // Day 6 Poster (images/day6.jpg)
-      forearm_plank:      { srcBase: 'images/day6', box: [0.06, 0.525, 0.44, 0.155] },
-      bird_dog:           { srcBase: 'images/day6', box: [0.06, 0.72, 0.44, 0.165] },
-      // Day 7 Poster (images/day7.jpg)
-      childs_pose:        { srcBase: 'images/day7', box: [0.06, 0.30, 0.44, 0.175] },
-      neck_release_d7:    { srcBase: 'images/day7', box: [0.11, 0.515, 0.36, 0.175] },
-      forward_fold_child: { srcBase: 'images/day7', box: [0.06, 0.725, 0.44, 0.175] },
+      // Day 6 Poster (images/day6.jpg - 3 vertical rows)
+      forearm_plank:      { srcBase: 'images/day6', box: [0.03, 0.24, 0.44, 0.16] },
+      bird_dog:           { srcBase: 'images/day6', box: [0.03, 0.47, 0.45, 0.18] },
+      step_jacks:         { srcBase: 'images/day6', box: [0.09, 0.68, 0.24, 0.30] },
+      // Day 7 Poster (images/day7.jpg - 2 horizontal side-by-side pairs)
+      neck_release_d7:    { srcBase: 'images/day7', box: [0.13, 0.22, 0.74, 0.23] },
+      forward_fold_child: { srcBase: 'images/day7', box: [0.08, 0.62, 0.84, 0.16] },
       // Pilates Slide Board Poster (images/slideboard_guide.jpg)
       sb_inner_thigh:     { srcBase: 'images/slideboard_guide', box: [0.06, 0.24, 0.43, 0.155] },
       sb_ski_glide:       { srcBase: 'images/slideboard_guide', box: [0.08, 0.415, 0.39, 0.165] },
       sb_squat_slide:     { srcBase: 'images/slideboard_guide', box: [0.07, 0.60, 0.41, 0.155] },
       sb_forearm_ab:      { srcBase: 'images/slideboard_guide', box: [0.06, 0.775, 0.43, 0.155] },
-      // Kettlebell 8 kg Poster (images/kettlebell.jpeg)
-      kb_goblet_squat:    { srcBase: 'images/kettlebell', box: [0.06, 0.24, 0.43, 0.16] },
-      kb_hip_swing:       { srcBase: 'images/kettlebell', box: [0.06, 0.42, 0.43, 0.16] },
-      kb_single_deadlift: { srcBase: 'images/kettlebell', box: [0.06, 0.60, 0.43, 0.16] },
-      kb_plank_drag:      { srcBase: 'images/kettlebell', box: [0.06, 0.78, 0.43, 0.155] },
-      // AB Crunch Machine Poster (images/ab_crunch.jpeg)
-      ac_assisted_situp:  { srcBase: 'images/ab_crunch', box: [0.06, 0.24, 0.43, 0.16] },
-      ac_isometric_hold:  { srcBase: 'images/ab_crunch', box: [0.06, 0.42, 0.43, 0.16] },
-      ac_oblique_twist:   { srcBase: 'images/ab_crunch', box: [0.06, 0.60, 0.43, 0.16] },
-      ac_slow_crunch:     { srcBase: 'images/ab_crunch', box: [0.06, 0.78, 0.43, 0.155] },
-      // Sliding Ab Glider Machine Poster (images/sliding ab glider machine.jpeg)
-      ag_short_tuck:      { srcBase: 'images/sliding ab glider machine', box: [0.06, 0.26, 0.43, 0.21] },
-      ag_gentle_glide:    { srcBase: 'images/sliding ab glider machine', box: [0.06, 0.49, 0.43, 0.21] },
-      ag_low_hold:        { srcBase: 'images/sliding ab glider machine', box: [0.06, 0.72, 0.43, 0.21] }
+      // Kettlebell 8 kg Poster (images/kettlebell.jpeg - 4 vertical rows)
+      kb_goblet_squat:    { srcBase: 'images/kettlebell', box: [0.12, 0.20, 0.23, 0.18] },
+      kb_hip_swing:       { srcBase: 'images/kettlebell', box: [0.10, 0.39, 0.27, 0.20] },
+      kb_single_deadlift: { srcBase: 'images/kettlebell', box: [0.07, 0.60, 0.30, 0.18] },
+      kb_plank_drag:      { srcBase: 'images/kettlebell', box: [0.05, 0.80, 0.34, 0.13] },
+      // AB Crunch Machine Poster (images/ab_crunch.jpeg - 4 vertical rows)
+      ac_assisted_situp:  { srcBase: 'images/ab_crunch', box: [0.06, 0.20, 0.38, 0.18] },
+      ac_isometric_hold:  { srcBase: 'images/ab_crunch', box: [0.06, 0.39, 0.38, 0.18] },
+      ac_oblique_twist:   { srcBase: 'images/ab_crunch', box: [0.06, 0.58, 0.38, 0.18] },
+      ac_slow_crunch:     { srcBase: 'images/ab_crunch', box: [0.06, 0.77, 0.38, 0.17] },
+      // Sliding Ab Glider Machine Poster (images/sliding ab glider machine.jpeg - 3 vertical rows)
+      ag_short_tuck:      { srcBase: 'images/sliding ab glider machine', box: [0.06, 0.20, 0.37, 0.22] },
+      ag_gentle_glide:    { srcBase: 'images/sliding ab glider machine', box: [0.06, 0.45, 0.37, 0.22] },
+      ag_low_hold:        { srcBase: 'images/sliding ab glider machine', box: [0.06, 0.70, 0.37, 0.23] }
     };
 
     function tryLoadPosterImage(srcBase) {
